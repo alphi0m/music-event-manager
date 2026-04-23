@@ -1,0 +1,3623 @@
+[
+  {
+    "_id": "Z59rmIYnyZae6",
+    "name": "ARCHERS - LOST IN HOLLYWOOD",
+    "date": "2026-04-23",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hT4f"
+    ],
+    "venue_id": "ZG9rmIYnyZevAv",
+    "genre": "Metal",
+    "sub_genre": "Metalcore",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/archers-lost-in-hollywood-milano-23-04-2026/event/6st0hcow0q89",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/91b/98e1b688-a230-4de5-b586-7a627f7a691b_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1d4/4b0e5371-1ebc-410b-91b5-d1b4c129a1d4_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1d4/4b0e5371-1ebc-410b-91b5-d1b4c129a1d4_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ77d",
+    "name": "okgiorgio",
+    "date": "2026-04-23",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "offsale",
+    "artist_ids": [
+      "K8vZ917jniV"
+    ],
+    "venue_id": "ZG9rmIYnyZe7vF",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/okgiorgio-napoli-pozzuoli-23-04-2026/event/aeaavfipmlvb",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7dk",
+    "name": "okgiorgio",
+    "date": "2026-04-24",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "offsale",
+    "artist_ids": [
+      "K8vZ917jniV"
+    ],
+    "venue_id": "ZG9rmIYnyZe666",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/okgiorgio-molfetta-24-04-2026/event/9hfi7whznhqh",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZaev",
+    "name": "1 2 6 9 SKIANTOS + RATS",
+    "date": "2026-04-25",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LkU7"
+    ],
+    "venue_id": "ZG9rmIYnyZdA11",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/1-2-6-9-skiantos-rats-cesena-25-04-2026/event/wf7sp5u2cd8u",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZdFe",
+    "name": "CHIELLO CLUB TOUR 2026",
+    "date": "2026-04-28",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q1Nf"
+    ],
+    "venue_id": "Z59rmIYnyZ1aF",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chiello-club-tour-2026-milano-28-04-2026/event/t8bnnhptzfrk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1vv",
+    "name": "Gianni Bismark",
+    "date": "2026-04-29",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917L520"
+    ],
+    "venue_id": "ZG9rmIYnyZevkv",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/gianni-bismark-roma-29-04-2026/event/5pafkkfvuonm",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZdF7",
+    "name": "CHIELLO CLUB TOUR 2026",
+    "date": "2026-04-29",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q1Nf"
+    ],
+    "venue_id": "ZG9rmIYnyZeeAk",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chiello-club-tour-2026-venaria-reale-29-04-2026/event/573vmlrolmnr",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZed16",
+    "name": "PIPPO POLLINA & QUARTETTO ACUSTICO LA VITA E’ BELLA COSI’ COME E’",
+    "date": "2026-04-30",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917olhV"
+    ],
+    "venue_id": "ZG9rmIYnyZeaFe",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/pippo-pollina-quartetto-acustico-la-vita-e-bella-cosi-come-e-bollate-30-04-2026/event/egdp55h0lhkv",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZed6a",
+    "name": "RANDOM",
+    "date": "2026-04-30",
+    "time": "23:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Qbuf"
+    ],
+    "venue_id": "ZG9rmIYnyZeeaa",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/random-nonantola-30-04-2026/event/81xflxu2xhpi",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedad",
+    "name": "GEGE' TELESFORO IN CONCERTO",
+    "date": "2026-05-01",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Lx-7"
+    ],
+    "venue_id": "ZG9rmIYnyZea6F",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/gege-telesforo-in-concerto-chiari-01-05-2026/event/1qs2tcr1nqtv",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZkv6",
+    "name": "CENTRODARTE26 - JIM O’ROURKE & CHRISTIAN FENNESZ",
+    "date": "2026-05-02",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QY7f"
+    ],
+    "venue_id": "ZG9rmIYnyZee1d",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/centrodarte26-jim-orourke-christian-fennesz-padova-02-05-2026/event/u36f4v1kzyyk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ761",
+    "name": "SHIVA",
+    "date": "2026-05-04",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "ZG9rmIYnyZevvF",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-mantova-04-05-2026/event/2akbztcub592",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZd1a",
+    "name": "TREDICI PIETRO - NON GUARDARE + GIÙ TOUR 2026",
+    "date": "2026-05-05",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "ZG9rmIYnyZeeaa",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-nonantola-05-05-2026/event/86zwj5lw6a4v",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7v7",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-06",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "Z59rmIYnyZ1aF",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-milano-06-05-2026/event/qf6u7zydgxiw",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAAA",
+    "name": "Ermal Meta Live 2026 – Club",
+    "date": "2026-05-06",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZeeAF",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-live-2026-club-firenze-06-05-2026/event/5loq53ds190i",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeAd",
+    "name": "ALLE ORIGINI - Orange County Season",
+    "date": "2026-05-07",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "offsale",
+    "artist_ids": [
+      "K8vZ917LQuV"
+    ],
+    "venue_id": "ZG9rmIYnyZevkv",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/alle-origini-orange-county-season-milano-07-05-2026/event/yo68lixbpo5e",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAd1",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-08",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZev67",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-club-2026-bologna-08-05-2026/event/1d3ev1vyms8c",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZa1F",
+    "name": "ROB - La mia storia Live",
+    "date": "2026-05-08",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917L5uf"
+    ],
+    "venue_id": "ZG9rmIYnyZev7e",
+    "genre": "Rock",
+    "sub_genre": "Punk",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/rob-la-mia-storia-live-milano-08-05-2026/event/gep5d1u7tg3m",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZed1e",
+    "name": "FEBBRE A 90",
+    "date": "2026-05-08",
+    "time": "22:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QhfV"
+    ],
+    "venue_id": "ZG9rmIYnyZeeaa",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/febbre-a-90-nonantola-08-05-2026/event/57fo2ehmnzww",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7F7",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-09",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "ZG9rmIYnyZev7d",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-roma-09-05-2026/event/ldo4wjy2qwnz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7vd",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-09",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "ZG9rmIYnyZeeAk",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-venaria-reale-09-05-2026/event/x8g1tjv55t3d",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZaA1",
+    "name": "Bambole di Pezza Tour",
+    "date": "2026-05-09",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rkl7"
+    ],
+    "venue_id": "ZG9rmIYnyZedAv",
+    "genre": "Rock",
+    "sub_genre": "Punk",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/bambole-di-pezza-napoli-09-05-2026/event/rzl3prf06m31",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeFa",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-11",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "ZG9rmIYnyZedAv",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-napoli-11-05-2026/event/697qb7hob9n5",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7ad",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-12",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "ZG9rmIYnyZevk1",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-firenze-12-05-2026/event/fo1timpu6a4g",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7ve",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-12",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "ZG9rmIYnyZeeA6",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-roma-12-05-2026/event/poz3357s6zzo",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAda",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-12",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZev7F",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-club-2026-milano-12-05-2026/event/flghhbgm5pun",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7dv",
+    "name": "MAD CADDIES - opening The Happys e MadAoki",
+    "date": "2026-05-13",
+    "time": "20:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9171_UV"
+    ],
+    "venue_id": "ZG9rmIYnyZevAv",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/mad-caddies-milano-13-05-2026/event/n03r0jp4ey1t",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAvF",
+    "name": "Tony Boy",
+    "date": "2026-05-13",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hoTf"
+    ],
+    "venue_id": "ZG9rmIYnyZev7d",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-boy-roma-13-05-2026/event/afaqc5pfrkf2",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7F6",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-14",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "ZG9rmIYnyZev16",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-napoli-14-05-2026/event/td6gnffm4yvz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedkF",
+    "name": "KRS-One",
+    "date": "2026-05-14",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ91715p7"
+    ],
+    "venue_id": "ZG9rmIYnyZdk7a",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/krs-one-milano-14-05-2026/event/o0kld66gy8tn",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_SOURCE",
+        "width": 2427,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAdF",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-15",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZev71",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-club-2026-padova-15-05-2026/event/o215e51ki6d7",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZekd6",
+    "name": "Non Farcela Party",
+    "date": "2026-05-15",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Oea0"
+    ],
+    "venue_id": "ZG9rmIYnyZe1kk",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/non-farcela-party-taneto-di-gattatico-re-15-06-2026/event/zekf4e4xzqct",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7A1",
+    "name": "KRS-One",
+    "date": "2026-05-15",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ91715p7"
+    ],
+    "venue_id": "ZG9rmIYnyZe1ke",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/krs-one-roma-15-05-2026/event/11vfm3ou3z67",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_SOURCE",
+        "width": 2427,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7Fv",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-16",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "Z59rmIYnyZ1a6",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-casalecchio-di-reno-16-05-2026/event/1t1vge224qmm",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7ke",
+    "name": "KRS-One",
+    "date": "2026-05-16",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ91715p7"
+    ],
+    "venue_id": "ZG9rmIYnyZdAaA",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/krs-one-castel-volturno-16-05-2026/event/xsy6lown885c",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_SOURCE",
+        "width": 2427,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZdak",
+    "name": "Silvana Estrada",
+    "date": "2026-05-17",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917brhf"
+    ],
+    "venue_id": "ZG9rmIYnyZev7e",
+    "genre": "Latin",
+    "sub_genre": "Latin",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/silvana-estrada-milano-17-05-2026/event/aqij57l2hbld",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeF1",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-17",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "Z59rmIYnyZ11A",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-brescia-17-05-2026/event/hgngc0vapv5l",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZA7d",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-18",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZeeAk",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-live-2026-club-venaria-reale-18-05-2026/event/6uz9k3pyzvvz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZd11",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-18",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "Z59rmIYnyZ117",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-padova-18-05-2026/event/jko0fys4odn2",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAea",
+    "name": "Tony Boy",
+    "date": "2026-05-19",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hoTf"
+    ],
+    "venue_id": "ZG9rmIYnyZev16",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-boy-napoli-19-05-2026/event/9jfy88mrn7s6",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7vv",
+    "name": "TREDICI PIETRO",
+    "date": "2026-05-20",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0G7"
+    ],
+    "venue_id": "ZG9rmIYnyZeeAF",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tredici-pietro-firenze-20-05-2026/event/htqd9czbg3du",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZA7F",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-20",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZeeA6",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-live-2026-club-roma-20-05-2026/event/cwrnhm3fto6j",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7Fd",
+    "name": "CHRIS GREY - PARADISE LOST TOUR",
+    "date": "2026-05-21",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hW2f"
+    ],
+    "venue_id": "ZG9rmIYnyZev7e",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chris-grey-paradise-lost-tour-milano-21-05-2026/event/dhd3ugmda7nh",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7Fe",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-21",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "Z59rmIYnyZ1ak",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-assago-21-05-2026/event/hmf2s93wr33n",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeAv",
+    "name": "PACIFICA",
+    "date": "2026-05-21",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rO4f"
+    ],
+    "venue_id": "ZG9rmIYnyZe1ke",
+    "genre": "Alternative",
+    "sub_genre": "Adult Alternative Pop/Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/pacifica-roma-21-05-2026/event/90kwn58yswbq",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZA7v",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-22",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZe666",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-club-2026-molfetta-22-05-2026/event/qeieox636x73",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAe1",
+    "name": "Tony Boy",
+    "date": "2026-05-22",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hoTf"
+    ],
+    "venue_id": "Z59rmIYnyZ1a6",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-boy-casalecchio-di-reno-22-05-2026/event/lxk7bst1q6r1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZFa6",
+    "name": "CENTRODARTE26 - MATS GUSTAFSSON SPECIAL PROJECT: RITE // COSMIC EAR",
+    "date": "2026-05-22",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QY7f"
+    ],
+    "venue_id": "ZG9rmIYnyZee1d",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/centrodarte26-mats-gustafsson-special-project-rite-fire-trio-padova-22-05-2026/event/zopwg9sk1ejy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZaee",
+    "name": "MATS GUSTAFSSON SPECIAL PROJECT",
+    "date": "2026-05-22",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QY7f"
+    ],
+    "venue_id": "ZG9rmIYnyZee1d",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/mats-gustafsson-special-project/event/xivh1pjh4c2b",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevaA",
+    "name": "K-POP The Live Experience",
+    "date": "2026-05-23",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917L9Uf"
+    ],
+    "venue_id": "ZG9rmIYnyZe1d6",
+    "genre": "Pop",
+    "sub_genre": "K-Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/k-pop-the-live-experience-caserta-23-05-2026/event/qy3wq7jiopiw",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7av",
+    "name": "SHIVA | LIVE 2026",
+    "date": "2026-05-23",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bSN7"
+    ],
+    "venue_id": "ZG9rmIYnyZe66e",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/shiva-torino-23-05-2026/event/a4ofvppeufkw",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZA7e",
+    "name": "Ermal Meta – Live 2026 Club",
+    "date": "2026-05-23",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917p8R0"
+    ],
+    "venue_id": "ZG9rmIYnyZedAv",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/ermal-meta-live-2026-club-napoli-23-05-2026/event/5n24akbqxfp0",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAev",
+    "name": "Tony Boy",
+    "date": "2026-05-23",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hoTf"
+    ],
+    "venue_id": "Z59rmIYnyZ1ak",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-boy-assago-15-05-2026/event/buef6lc7lp9w",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZFaF",
+    "name": "CENTRODARTE26 - MATS GUSTAFSSON SPECIAL PROJECT: CHRISTER BOTHÉN SOLO // FIRE! TRIO",
+    "date": "2026-05-23",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QY7f"
+    ],
+    "venue_id": "ZG9rmIYnyZee1d",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/centrodarte26-mats-gustafsson-special-project-christer-bothn-cosmic-ear-padova-23-05-2026/event/0sydlgs5psgk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedaa",
+    "name": "JESTO LIVE",
+    "date": "2026-05-23",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Lxo7"
+    ],
+    "venue_id": "ZG9rmIYnyZe1ke",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/jesto-live-roma-23-05-2026/event/fbp6ealppeds",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeke",
+    "name": "PACIFICA",
+    "date": "2026-05-23",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rO4f"
+    ],
+    "venue_id": "ZG9rmIYnyZdA11",
+    "genre": "Alternative",
+    "sub_genre": "Adult Alternative Pop/Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/pacifica-cesena-23-05-2026/event/fcil6swm7k2c",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeva1",
+    "name": "K-POP The Live Experience",
+    "date": "2026-05-24",
+    "time": "17:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917L9Uf"
+    ],
+    "venue_id": "ZG9rmIYnyZedAv",
+    "genre": "Pop",
+    "sub_genre": "K-Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/k-pop-the-live-experience-napoli-24-05-2026/event/y3fnexekkq2s",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeek6",
+    "name": "DECIBEL PRESENTS: FATBOY SLIM",
+    "date": "2026-05-24",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9175S80"
+    ],
+    "venue_id": "ZG9rmIYnyZed17",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/decibel-presents-fatboy-slim-firenze-24-05-2026/event/b2346859cfds",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeA1v",
+    "name": "TRAIETTORIE IMPERCETTIBILI - Viaggio attraverso la musica di Franco Battiato",
+    "date": "2026-05-25",
+    "time": "20:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LzNf"
+    ],
+    "venue_id": "ZG9rmIYnyZeFae",
+    "genre": "Other",
+    "sub_genre": "Other",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/traiettorie-impercettibili-viaggio-attraverso-la-musica-di-franco-battiato-milano-25-05-2026/event/7n3tp27j4md1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7ea",
+    "name": "Gianluca Grignani - VERDE SMERALDO - RESIDUI DI ROCK ’N’ ROLL",
+    "date": "2026-05-25",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "offsale",
+    "artist_ids": [
+      "K8vZ917_bU0"
+    ],
+    "venue_id": "Z59rmIYnyZ1aF",
+    "genre": "Rock",
+    "sub_genre": "Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/gianluca-grignani-verde-smeraldo-residui-di-rock-n-roll-milano-25-05-2026/event/k92x70lipde3",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZd6a",
+    "name": "Public Image Ltd",
+    "date": "2026-05-26",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9171Fz0"
+    ],
+    "venue_id": "Z59rmIYnyZ1aF",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/public-image-ltd-milano-26-05-2026/event/gvn2d4s7wnkv",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZed1v",
+    "name": "JESTO LIVE",
+    "date": "2026-05-27",
+    "time": "19:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Lxo7"
+    ],
+    "venue_id": "Z59rmIYnyZ1F1",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/jesto-live-segrate-27-05-2026/event/mwg04lljmyht",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ7e1",
+    "name": "Gianluca Grignani - VERDE SMERALDO - RESIDUI DI ROCK ’N’ ROLL",
+    "date": "2026-05-27",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "offsale",
+    "artist_ids": [
+      "K8vZ917_bU0"
+    ],
+    "venue_id": "ZG9rmIYnyZeeA6",
+    "genre": "Rock",
+    "sub_genre": "Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/gianluca-grignani-verde-smeraldo-residui-di-rock-n-roll-roma-27-05-2026/event/iz2fc0are5ho",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7e7",
+    "name": "Alessandro Cortini + Omar Pedrini",
+    "date": "2026-05-28",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LkU7",
+      "K8vZ917_d10"
+    ],
+    "venue_id": "ZG9rmIYnyZdA11",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/sandro-cortini-omar-pedrini-cesena-28-05-2026/event/l5ty3su4eehr",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZAdv",
+    "name": "Tony Boy",
+    "date": "2026-05-29",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hoTf"
+    ],
+    "venue_id": "ZG9rmIYnyZevA7",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-boy-padova-29-05-2026/event/nncyt16u7e3c",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedee",
+    "name": "BLACK COFFEE",
+    "date": "2026-05-29",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9172abV"
+    ],
+    "venue_id": "ZG9rmIYnyZev6v",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/black-coffee-sesto-san-giovanni-29-05-2026/event/55nei7yhved6",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeAaA",
+    "name": "Westside Gunn",
+    "date": "2026-05-30",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917pKZ7"
+    ],
+    "venue_id": "ZG9rmIYnyZee61",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/westside-gunn-milano-30-05-2026/event/nzzpqjmupzir",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ171",
+    "name": "SLAM DUNK ITALY 2026 - with KNOCKED LOOSE, BOSTON MANOR, FIKS, RAW POWER E WEL",
+    "date": "2026-06-01",
+    "time": "15:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9178ssV",
+      "K8vZ917KFS0",
+      "K8vZ917hL9V",
+      "K8vZ917GdU7",
+      "K8vZ9179d0f",
+      "K8vZ9175ww7",
+      "K8vZ917by4f",
+      "K8vZ917qVef",
+      "K8vZ917QNEf",
+      "K8vZ917p6kV"
+    ],
+    "venue_id": "Z59rmIYnyZ1F1",
+    "genre": "Rock",
+    "sub_genre": "Pop Punk",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/slam-dunk-italy-2026-with-knocked-loose-and-more-segrate-01-06-2026/event/yz9o9pi90lj7",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedvF",
+    "name": "DECIBEL PRESENTS: Cosmo - Matinée Tour 2026",
+    "date": "2026-06-02",
+    "time": "06:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917jPg0"
+    ],
+    "venue_id": "ZG9rmIYnyZed17",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/decibel-presents-cosmo-matinee-tour-2026-firenze-02-06-2026/event/9kyn4n0hzk06",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZaaA",
+    "name": "Big Opening Party | Pride Village 2026",
+    "date": "2026-06-05",
+    "time": "19:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q-UV"
+    ],
+    "venue_id": "ZG9rmIYnyZevA7",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/big-opening-party-padova-05-06-2026/event/f6gadvpvibac",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/d42/2d0dbfbf-d49b-46a9-93ed-dfcde4dfad42_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d42/2d0dbfbf-d49b-46a9-93ed-dfcde4dfad42_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d42/2d0dbfbf-d49b-46a9-93ed-dfcde4dfad42_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1aA",
+    "name": "TonyPitony - ESTATONY",
+    "date": "2026-06-05",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rD87"
+    ],
+    "venue_id": "ZG9rmIYnyZdkva",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/tony-pitony-estatony-cortona-05-06-2026/event/hhdifmrf9qkz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z7r9jZ1A7rek8",
+    "name": "Hayley Williams",
+    "date": "2026-06-05",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bV3f"
+    ],
+    "venue_id": "ZFr9jZaFd7",
+    "genre": "Other",
+    "sub_genre": "Other",
+    "ticketmaster_url": "https://www.ticketmaster.com/event/Z7r9jZ1A7rek8",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7ke",
+    "name": "Immanuel Casto - Concerto Live | Pride Village 2026",
+    "date": "2026-06-06",
+    "time": "19:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QfvV",
+      "K8vZ917Q-UV"
+    ],
+    "venue_id": "ZG9rmIYnyZevA7",
+    "genre": "Pop",
+    "sub_genre": "Adult Alternative Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/immanuel-casto-concerto-live-padova-06-06-2026/event/hpyhvtizwntx",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZee6d",
+    "name": "DOBRAWA CZOCHER duo (feat. Natalia Kotarba) | Rassegna Amaranta",
+    "date": "2026-06-07",
+    "time": "19:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LhS0",
+      "K8vZ917_wz0"
+    ],
+    "venue_id": "ZG9rmIYnyZdkve",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/dobrawa-czocher-duo-feat-natalia-kotarba-venezia-07-06-2026/event/xa1ztzyfz23s",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZa67",
+    "name": "ROBERT CRAY IN CONCERTO",
+    "date": "2026-06-07",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9175maV"
+    ],
+    "venue_id": "ZG9rmIYnyZee1A",
+    "genre": "Blues",
+    "sub_genre": "Blues",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/robert-cray-in-concerto-chiari-07-06-2026/event/tt4yxbvgs5y1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZee71",
+    "name": "BLACK VEIL BRIDES + The Funeral Portrait",
+    "date": "2026-06-08",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917GJC0"
+    ],
+    "venue_id": "Z59rmIYnyZ1F1",
+    "genre": "Metal",
+    "sub_genre": "Heavy Metal",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/black-veil-brides-the-funeral-portrait-segrate-08-06-2026/event/qrbc7101h8nr",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f30/c88b5c58-14dd-4673-88eb-e55672fcef30_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f30/c88b5c58-14dd-4673-88eb-e55672fcef30_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f7d/82a26e44-b08e-45d4-8b4a-99afa558ff7d_SOURCE",
+        "width": 2426,
+        "height": 1800,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7FF",
+    "name": "Xdinary Heroes <The New Xcene> Special Live in Europe & UK",
+    "date": "2026-06-09",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917hjc0"
+    ],
+    "venue_id": "ZG9rmIYnyZev7F",
+    "genre": "Pop",
+    "sub_genre": "K-Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/xdinary-heroes-milano-09-06-2026/event/7fz52uguqxdi",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0da/6f192dbc-5ab7-4dc1-b202-1e2a09e280da_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cc1/ffc76dcf-ae0d-4392-8a19-a5814bb1bcc1_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cc1/ffc76dcf-ae0d-4392-8a19-a5814bb1bcc1_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ76A",
+    "name": "Pippo Sowlo | Chroma Festival 2026 - Day 1",
+    "date": "2026-06-11",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LqK0",
+      "K8vZ917qPeV"
+    ],
+    "venue_id": "ZG9rmIYnyZea7F",
+    "genre": "Alternative",
+    "sub_genre": "Indie Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chroma-festival-2026-day-1-bastia-umbra-perugia-11-06-2026/event/kmpx1sz6ysc5",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ76F",
+    "name": "Abbonamento Chroma Festival 2026",
+    "date": "2026-06-11",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917qPeV"
+    ],
+    "venue_id": "ZG9rmIYnyZea7F",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/abbonamento-chroma-festival-2026/event/eq62rzvbt3q7",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1d6",
+    "name": "3 DAYS PASS - Adriatic Sound Festival",
+    "date": "2026-06-12",
+    "time": "16:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rn1V"
+    ],
+    "venue_id": "ZG9rmIYnyZdvvk",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/3-days-pass-adriatic-sound-festival/event/dknhj8io5dv1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1de",
+    "name": "Adriatic Sound Festival - DAY 1",
+    "date": "2026-06-12",
+    "time": "16:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rn1V",
+      "K8vZ917QF4f"
+    ],
+    "venue_id": "ZG9rmIYnyZdvvk",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/adriatic-sound-festival-day-1-fano-12-06-2026/event/3a67a69o7rjy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ76k",
+    "name": "Marlene Kuntz | Chroma Festival 2026 - Day 2",
+    "date": "2026-06-12",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917f2A0",
+      "K8vZ917qPeV"
+    ],
+    "venue_id": "ZG9rmIYnyZea7F",
+    "genre": "Alternative",
+    "sub_genre": "Adult Alternative Pop/Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chroma-festival-2026-day-2-bastia-umbra-perugia-12-06-2026/event/boz6c2eggydl",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeed1",
+    "name": "Grupo 5",
+    "date": "2026-06-12",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917bdu0"
+    ],
+    "venue_id": "ZG9rmIYnyZdkdA",
+    "genre": "World",
+    "sub_genre": "Cumbia",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/grupo-5-roma-12-07-2026/event/fn5p3rdxlff4",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1dd",
+    "name": "Adriatic Sound Festival - DAY 2",
+    "date": "2026-06-13",
+    "time": "16:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rn1V",
+      "K8vZ9179Xe0"
+    ],
+    "venue_id": "ZG9rmIYnyZdvvk",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/adriatic-sound-festival-day-2-fano-13-06-2026/event/2fihwp48782d",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ766",
+    "name": "Noyz Narcos | Chroma Festival 2026 - Day 3",
+    "date": "2026-06-13",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Q0d7",
+      "K8vZ917qPeV"
+    ],
+    "venue_id": "ZG9rmIYnyZea7F",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chroma-festival-2026-day-3-bastia-umbra-perugia-13-06-2026/event/mw9cwwm6i4o1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_SOURCE",
+        "width": 1333,
+        "height": 828
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevdk",
+    "name": "K-POP is coming",
+    "date": "2026-06-13",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917L957"
+    ],
+    "venue_id": "ZG9rmIYnyZdkev",
+    "genre": "Pop",
+    "sub_genre": "K-Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/k-pop-music-is-coming-soon-in-demon-hunters-and-soda-pop-capannori-lucca-13-06-2026/event/yd8hou7xoai7",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeAA7",
+    "name": "Texas Is the Reason",
+    "date": "2026-06-13",
+    "time": "22:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ9178ZT0"
+    ],
+    "venue_id": "ZG9rmIYnyZed7k",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/texas-is-the-reason-cervia-13-06-2025/event/ozphbjxv56bz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_SOURCE",
+        "width": 2048,
+        "height": 1321
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1d7",
+    "name": "Adriatic Sound Festival - DAY 3",
+    "date": "2026-06-14",
+    "time": "16:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917rn1V",
+      "K8vZ9171mPf"
+    ],
+    "venue_id": "ZG9rmIYnyZdvvk",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/adriatic-sound-festival-day-3-fano-14-06-2026/event/3qctk7jdfxnd",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedea",
+    "name": "Piccolo & many more | Chroma Festival 2026 - Day 4",
+    "date": "2026-06-14",
+    "time": "18:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917qPeV"
+    ],
+    "venue_id": "ZG9rmIYnyZea7F",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/chroma-festival-2026-day-4-bastia-umbra-perugia-14-06-2026/event/5d4zq7xygj3e",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeAed",
+    "name": "Escuela Grind",
+    "date": "2026-06-14",
+    "time": "20:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917QwVV"
+    ],
+    "venue_id": "ZG9rmIYnyZdkAk",
+    "genre": "Metal",
+    "sub_genre": "Metal",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/escuela-grind-erba-14-06-2026/event/331qt9i2l072",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZee67",
+    "name": "KETY FUSCO | Rassegna Amaranta",
+    "date": "2026-06-15",
+    "time": "19:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LhS0",
+      "K8vZ917rPt0"
+    ],
+    "venue_id": "ZG9rmIYnyZdkve",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/kety-fusco-rassegna-amaranta-venezia-15-06-2026/event/rqngul2imm80",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZakF",
+    "name": "Kneecap - Fenian Tour | Unaltrofestival 2026",
+    "date": "2026-06-15",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917boF0",
+      "K8vZ917b6jV"
+    ],
+    "venue_id": "Z59rmIYnyZ1F1",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/kneecap-unaltrofestival-2026-segrate-15-06-2026/event/nz8z05rtscfr",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_SOURCE",
+        "width": 2050,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/933/7ddad2cb-140c-4c3f-a6d5-03fca1e2e933_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7va",
+    "name": "Iron Maiden Warm Up Party: Children of the Damned with Dennis Stratton",
+    "date": "2026-06-16",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917LNJ7"
+    ],
+    "venue_id": "ZG9rmIYnyZea1A",
+    "genre": "Rock",
+    "sub_genre": "Punk Metal",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/iron-maiden-warm-up-party-children-of-the-damned-with-dennis-stratton-milano-16-06-2026/event/69fmkrz1olxy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ17A",
+    "name": "Kneecap - Fenian Tour",
+    "date": "2026-06-16",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917boF0",
+      "K8vZ917LtJV"
+    ],
+    "venue_id": "ZG9rmIYnyZev6a",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/kneecap-bologna-16-06-2026/event/rc46iafdkour",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_SOURCE",
+        "width": 2050,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/933/7ddad2cb-140c-4c3f-a6d5-03fca1e2e933_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZak1",
+    "name": "Kneecap - Fenian Tour | Roma Summer Fest 2026",
+    "date": "2026-06-17",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917boF0",
+      "K8vZ917b6OV"
+    ],
+    "venue_id": "ZG9rmIYnyZevva",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/-roma-17-06-2026/event/z26eqjbt63rb",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_SOURCE",
+        "width": 2050,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/933/7ddad2cb-140c-4c3f-a6d5-03fca1e2e933_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe76A",
+    "name": "Naïka - Eclesia Tour",
+    "date": "2026-06-17",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917Qnjf"
+    ],
+    "venue_id": "ZG9rmIYnyZev7F",
+    "genre": "World",
+    "sub_genre": "French Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/naika-eclesia-tour-milano-17-06-2026/event/q14s751smbs8",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b60/e0c31e82-38ba-4183-9044-434f9aa23b60_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7d6/cf1d8c71-cda1-4f59-9216-2a964365a7d6_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7d6/cf1d8c71-cda1-4f59-9216-2a964365a7d6_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZev1e",
+    "name": "SERENA BRANCALE",
+    "date": "2026-06-17",
+    "time": "21:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917r7XV"
+    ],
+    "venue_id": "ZG9rmIYnyZdkev",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/serena-brancale-capannori-lucca-17-06-2026/event/hq0xnlibme4i",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZa7k",
+    "name": "Kneecap - Fenian Tour | Locus Festival 2026",
+    "date": "2026-06-18",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917boF0",
+      "K8vZ917LaLf",
+      "K8vZ917qBGf"
+    ],
+    "venue_id": "ZG9rmIYnyZe6FF",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/kneecap-locus-festival-2026-bari-18-06-2026/event/gi9lnad5tutb",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_SOURCE",
+        "width": 2050,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/933/7ddad2cb-140c-4c3f-a6d5-03fca1e2e933_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7AF",
+    "name": "MILLE - Concerto Live | Pride Village 2026",
+    "date": "2026-06-19",
+    "time": "19:30:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917r5PV",
+      "K8vZ917Q-UV"
+    ],
+    "venue_id": "ZG9rmIYnyZevA7",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/mille-concerto-live-pride-village-2026-padova-19-06-2026/event/k6sxso26pqe1",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedkv",
+    "name": "UDINESTATE 2026",
+    "date": "2026-06-19",
+    "time": "21:00:00",
+    "timezone": "Europe/Rome",
+    "status": "onsale",
+    "artist_ids": [
+      "K8vZ917jniV"
+    ],
+    "venue_id": "ZG9rmIYnyZea76",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "ticketmaster_url": "https://www.ticketmaster.it/biglietti/udinestate-2026-udine-19-06-2026/event/aj22dlpx9of8",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  }
+]
