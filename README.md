@@ -38,6 +38,7 @@ Le relazioni vengono gestite tramite referencing e tramite operazioni di aggrega
 ## ⚙️ Tecnologie Utilizzate
 
 - MongoDB  
+- Python
 - Aggregation Framework  
 - Indici:
   - 2dsphere (geo-spaziali)
@@ -145,13 +146,39 @@ Il sistema segue un approccio ibrido:
 3. Testa le query nella cartella:
    - database/queries/  
 
+### Scaricare dati da Ticketmaster
+
+1. Installa le dipendenze Python:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Crea un file `.env` partendo da `.env.example` e inserisci la tua API key:
+
+```bash
+TICKETMASTER_API_KEY=la_tua_api_key
+```
+
+3. Esegui lo script per scaricare eventi musicali:
+
+```bash
+python3 scripts/fetch_ticketmaster_events.py --country IT --pages 2 --size 50
+```
+
+Lo script genera questi file nella cartella `dataset/`:
+
+- `ticketmaster_raw_events.json`
+- `artists.json`
+- `venues.json`
+- `events.json`
+
 ---
 
 ## 📄 Documentazione
 
 👉 Proposta di progetto: docs/proposta_progetto.pdf  
 
----
 
 ## 👤 Autori
 
