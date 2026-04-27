@@ -146,6 +146,20 @@ Il sistema segue un approccio ibrido:
 3. Testa le query nella cartella:
    - database/queries/  
 
+### Acquisto ticket e benchmark
+
+Esegui una demo di acquisto ticket atomico:
+
+```bash
+python3 -m database.tickets.demo_purchase_ticket
+```
+
+Esegui il benchmark degli indici:
+
+```bash
+python3 -m database.benchmark.benchmark_indexes
+```
+
 ### Scaricare dati da Ticketmaster
 
 1. Installa le dipendenze Python:
