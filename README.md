@@ -39,6 +39,7 @@ Le relazioni vengono gestite tramite referencing e tramite operazioni di aggrega
 
 - MongoDB  
 - Python
+- Flask
 - Aggregation Framework  
 - Indici:
   - 2dsphere (geo-spaziali)
@@ -140,11 +141,37 @@ Il sistema segue un approccio ibrido:
 ## ▶️ Come eseguire
 
 1. Avvia MongoDB  
-2. Esegui gli script:
-   - database/indexes/create_indexes.js  
-   - database/seed/seed_data.js  
-3. Testa le query nella cartella:
+2. Installa le dipendenze:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Esegui gli script:
+   - `python3 -m database.indexes.create_indexes`
+   - `python3 -m database.seed.seed_data`
+4. Testa le query nella cartella:
    - database/queries/  
+
+### Avviare le API Flask
+
+Avvia il backend locale:
+
+```bash
+python3 -m api.app
+```
+
+Verifica lo stato del servizio:
+
+```bash
+curl http://127.0.0.1:5000/api/health
+```
+
+Variabili principali nel file `.env`:
+
+```bash
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DB_NAME=music_event_manager
+MONGODB_TIMEOUT_MS=3000
+```
 
 ### Acquisto ticket e benchmark
 
