@@ -180,6 +180,20 @@ Endpoint venue vicine:
 curl "http://127.0.0.1:5000/api/venues/nearby?lng=9.19&lat=45.46&max_distance=50000&limit=10"
 ```
 
+Endpoint utenti:
+
+```bash
+curl "http://127.0.0.1:5000/api/users?limit=10"
+curl "http://127.0.0.1:5000/api/users/user_demo_001"
+curl -X POST "http://127.0.0.1:5000/api/users" \
+  -H "Content-Type: application/json" \
+  -d '{"_id":"user_demo_003","username":"matteo","email":"matteo@example.com","password_hash":"demo_hash_not_for_production","role":"user"}'
+curl -X PATCH "http://127.0.0.1:5000/api/users/user_demo_003" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"matteo.new@example.com"}'
+curl -X DELETE "http://127.0.0.1:5000/api/users/user_demo_003"
+```
+
 Variabili principali nel file `.env`:
 
 ```bash
