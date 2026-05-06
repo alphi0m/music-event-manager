@@ -174,6 +174,12 @@ curl "http://127.0.0.1:5000/api/events/Z59rmIYnyZae6"
 curl "http://127.0.0.1:5000/api/events/genres"
 ```
 
+Endpoint venue vicine:
+
+```bash
+curl "http://127.0.0.1:5000/api/venues/nearby?lng=9.19&lat=45.46&max_distance=50000&limit=10"
+```
+
 Variabili principali nel file `.env`:
 
 ```bash

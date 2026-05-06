@@ -1,4 +1,10 @@
-def find_nearby_venues(db, longitude: float, latitude: float, max_distance_meters: int = 5000):
+def find_nearby_venues(
+    db,
+    longitude: float,
+    latitude: float,
+    max_distance_meters: int = 5000,
+    limit: int = 10,
+):
     return db.Venues.find(
         {
             "location": {
@@ -11,5 +17,5 @@ def find_nearby_venues(db, longitude: float, latitude: float, max_distance_meter
                 }
             }
         },
-        {"name": 1, "address.city": 1, "location": 1},
-    ).limit(10)
+        {"name": 1, "address": 1, "capacity": 1, "location": 1},
+    ).limit(limit)
