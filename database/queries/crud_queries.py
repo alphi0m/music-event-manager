@@ -85,6 +85,89 @@ def get_ticket(db, ticket_id: str):
     return db.Tickets.find_one({"_id": ticket_id})
 
 
+def get_ticket_details(db, ticket_id: str):
+    results = db.Tickets.aggregate(
+        [
+            {"$match": {"_id": ticket_id}},
+            {
+                "$lookup": {
+                    "from": "Events",
+                    "localField": "event_id",
+                    "foreignField": "_id",
+                    "as": "event",
+                }
+            },
+            {"$unwind": {"path": "$event", "preserveNullAndEmptyArrays": True}},
+            {
+                "$lookup": {
+                    "from": "Venues",
+                    "localField": "event.venue_id",
+                    "foreignField": "_id",
+                    "as": "venue",
+                }
+            },
+            {"$unwind": {"path": "$venue", "preserveNullAndEmptyArrays": True}},
+            {
+                "$project": {
+                    "event_id": 1,
+                    "user_id": 1,
+                    "seat_info": 1,
+                    "price": 1,
+                    "status": 1,
+                    "purchased_at": 1,
+                    "event.title": 1,
+                    "event.date": 1,
+                    "event.status": 1,
+                    "venue.name": 1,
+                    "venue.address": 1,
+                }
+            },
+        ]
+    )
+    return next(results, None)
+
+
+def list_user_ticket_history(db, user_id: str, limit: int = 10):
+    return db.Tickets.aggregate(
+        [
+            {"$match": {"user_id": user_id}},
+            {"$sort": {"purchased_at": -1}},
+            {"$limit": limit},
+            {
+                "$lookup": {
+                    "from": "Events",
+                    "localField": "event_id",
+                    "foreignField": "_id",
+                    "as": "event",
+                }
+            },
+            {"$unwind": {"path": "$event", "preserveNullAndEmptyArrays": True}},
+            {
+                "$lookup": {
+                    "from": "Venues",
+                    "localField": "event.venue_id",
+                    "foreignField": "_id",
+                    "as": "venue",
+                }
+            },
+            {"$unwind": {"path": "$venue", "preserveNullAndEmptyArrays": True}},
+            {
+                "$project": {
+                    "event_id": 1,
+                    "seat_info": 1,
+                    "price": 1,
+                    "status": 1,
+                    "purchased_at": 1,
+                    "event.title": 1,
+                    "event.date": 1,
+                    "venue.name": 1,
+                    "venue.address.city": 1,
+                }
+            },
+        ]
+    )
+
+
 def update_ticket_status(db, ticket_id: str, status: str):
     return db.Tickets.find_one_and_update(
         {"_id": ticket_id},

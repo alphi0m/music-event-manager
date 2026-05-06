@@ -2,12 +2,16 @@ from flask import Flask, jsonify, request
 from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from api.serialization import serialize_document
-from database.config import DB_NAME, get_database
+from database.config import DB_NAME, get_client, get_database
 from database.queries.crud_queries import (
     create_user,
     delete_user,
+    delete_ticket,
     get_user,
+    get_ticket_details,
+    list_user_ticket_history,
     list_users,
+    update_ticket_status,
     update_user_fields,
 )
 from database.queries.event_queries import (
@@ -17,6 +21,7 @@ from database.queries.event_queries import (
     find_events_with_details,
 )
 from database.queries.geo_queries import find_nearby_venues
+from database.tickets.purchase_ticket import purchase_ticket
 
 
 DEFAULT_LIMIT = 10
@@ -24,6 +29,7 @@ MAX_LIMIT = 50
 DEFAULT_MAX_DISTANCE_METERS = 5000
 MAX_DISTANCE_METERS = 100000
 USER_ROLES = {"user", "admin"}
+TICKET_STATUSES = {"reserved", "paid", "cancelled"}
 
 
 def create_app() -> Flask:
@@ -293,6 +299,104 @@ def create_app() -> Flask:
             return jsonify({"error": "User not found."}), 404
 
         return jsonify({"deleted": True, "user_id": user_id})
+
+    @app.post("/api/tickets/purchase")
+    def purchase_api_ticket():
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+
+        required_fields = {"event_id", "user_id", "ticket_id", "seat_info"}
+        missing_fields = sorted(required_fields - body.keys())
+
+        if missing_fields:
+            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+
+        if not isinstance(body["seat_info"], dict):
+            return jsonify({"error": "Field 'seat_info' must be an object."}), 400
+
+        client = get_client()
+        db = client[DB_NAME]
+
+        try:
+            if get_user(db, body["user_id"]) is None:
+                return jsonify({"error": "User not found."}), 404
+
+            ticket = purchase_ticket(
+                client,
+                db,
+                event_id=body["event_id"],
+                user_id=body["user_id"],
+                ticket_id=body["ticket_id"],
+                seat_info=body["seat_info"],
+            )
+            return jsonify(serialize_document(ticket)), 201
+        except DuplicateKeyError:
+            return jsonify({"error": "A ticket with the same id already exists."}), 409
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 409
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+    @app.get("/api/tickets/<ticket_id>")
+    def get_api_ticket(ticket_id: str):
+        try:
+            ticket = get_ticket_details(get_database(), ticket_id)
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if ticket is None:
+            return jsonify({"error": "Ticket not found."}), 404
+
+        return jsonify(serialize_document(ticket))
+
+    @app.patch("/api/tickets/<ticket_id>")
+    def update_api_ticket(ticket_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+
+        status = body.get("status")
+        if status not in TICKET_STATUSES:
+            return jsonify({"error": "Field 'status' must be one of: cancelled, paid, reserved."}), 400
+
+        try:
+            ticket = update_ticket_status(get_database(), ticket_id, status)
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if ticket is None:
+            return jsonify({"error": "Ticket not found."}), 404
+
+        return jsonify(serialize_document(ticket))
+
+    @app.delete("/api/tickets/<ticket_id>")
+    def delete_api_ticket(ticket_id: str):
+        try:
+            result = delete_ticket(get_database(), ticket_id)
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if result.deleted_count == 0:
+            return jsonify({"error": "Ticket not found."}), 404
+
+        return jsonify({"deleted": True, "ticket_id": ticket_id})
+
+    @app.get("/api/users/<user_id>/tickets")
+    def list_api_user_tickets(user_id: str):
+        limit, error_response = parse_limit()
+        if error_response:
+            return error_response
+
+        try:
+            db = get_database()
+            if get_user(db, user_id) is None:
+                return jsonify({"error": "User not found."}), 404
+
+            tickets = list_user_ticket_history(db, user_id, limit=limit)
+            return jsonify(serialize_document(list(tickets)))
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
 
     @app.errorhandler(404)
     def not_found(_error):
