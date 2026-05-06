@@ -38,19 +38,21 @@ EVENT_STATUSES = {"onsale", "offsale", "cancelled", "postponed", "rescheduled"}
 def create_app() -> Flask:
     app = Flask(__name__)
 
+    def api_error(message: str, status_code: int, **extra):
+        payload = {"error": message}
+        payload.update(extra)
+        return jsonify(payload), status_code
+
     def parse_limit():
         raw_limit = request.args.get("limit", str(DEFAULT_LIMIT))
 
         try:
             limit = int(raw_limit)
         except ValueError:
-            return None, (jsonify({"error": "Query parameter 'limit' must be an integer."}), 400)
+            return None, api_error("Query parameter 'limit' must be an integer.", 400)
 
         if limit < 1 or limit > MAX_LIMIT:
-            return None, (
-                jsonify({"error": f"Query parameter 'limit' must be between 1 and {MAX_LIMIT}."}),
-                400,
-            )
+            return None, api_error(f"Query parameter 'limit' must be between 1 and {MAX_LIMIT}.", 400)
 
         return limit, None
 
@@ -58,12 +60,12 @@ def create_app() -> Flask:
         raw_value = request.args.get(name)
 
         if raw_value is None:
-            return None, (jsonify({"error": f"Missing required query parameter '{name}'."}), 400)
+            return None, api_error(f"Missing required query parameter '{name}'.", 400)
 
         try:
             return float(raw_value), None
         except ValueError:
-            return None, (jsonify({"error": f"Query parameter '{name}' must be a number."}), 400)
+            return None, api_error(f"Query parameter '{name}' must be a number.", 400)
 
     def parse_max_distance():
         raw_distance = request.args.get("max_distance", str(DEFAULT_MAX_DISTANCE_METERS))
@@ -71,18 +73,12 @@ def create_app() -> Flask:
         try:
             distance = int(raw_distance)
         except ValueError:
-            return None, (jsonify({"error": "Query parameter 'max_distance' must be an integer."}), 400)
+            return None, api_error("Query parameter 'max_distance' must be an integer.", 400)
 
         if distance < 1 or distance > MAX_DISTANCE_METERS:
-            return None, (
-                jsonify(
-                    {
-                        "error": (
-                            "Query parameter 'max_distance' must be between "
-                            f"1 and {MAX_DISTANCE_METERS} meters."
-                        )
-                    }
-                ),
+            return None, api_error(
+                "Query parameter 'max_distance' must be between "
+                f"1 and {MAX_DISTANCE_METERS} meters.",
                 400,
             )
 
@@ -92,9 +88,38 @@ def create_app() -> Flask:
         body = request.get_json(silent=True)
 
         if not isinstance(body, dict):
-            return None, (jsonify({"error": "Request body must be a JSON object."}), 400)
+            return None, api_error("Request body must be a JSON object.", 400)
 
         return body, None
+
+    def validate_required_fields(body: dict, required_fields: set[str]):
+        missing_fields = sorted(required_fields - body.keys())
+
+        if missing_fields:
+            return api_error("Missing required fields.", 400, fields=missing_fields)
+
+        empty_fields = sorted(
+            field
+            for field in required_fields
+            if isinstance(body.get(field), str) and not body[field].strip()
+        )
+
+        if empty_fields:
+            return api_error("Required fields cannot be empty.", 400, fields=empty_fields)
+
+        return None
+
+    def validate_non_empty_strings(body: dict, fields: set[str]):
+        empty_fields = sorted(
+            field
+            for field in fields
+            if field in body and isinstance(body[field], str) and not body[field].strip()
+        )
+
+        if empty_fields:
+            return api_error("Fields cannot be empty.", 400, fields=empty_fields)
+
+        return None
 
     def serialize_user(user: dict) -> dict:
         return serialize_document({key: value for key, value in user.items() if key != "password_hash"})
@@ -103,10 +128,10 @@ def create_app() -> Flask:
         admin = get_user(db, admin_user_id)
 
         if admin is None:
-            return None, (jsonify({"error": "Admin user not found."}), 404)
+            return None, api_error("Admin user not found.", 404)
 
         if admin.get("role") != "admin":
-            return None, (jsonify({"error": "Admin privileges required."}), 403)
+            return None, api_error("Admin privileges required.", 403)
 
         return admin, None
 
@@ -160,7 +185,7 @@ def create_app() -> Flask:
 
             return jsonify(serialize_document(list(events)))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.get("/api/events/genres")
     def list_event_genres():
@@ -168,17 +193,17 @@ def create_app() -> Flask:
             genres = count_events_by_genre(get_database())
             return jsonify(serialize_document(list(genres)))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.get("/api/events/<event_id>")
     def get_event_details(event_id: str):
         try:
             event = find_event_details_by_id(get_database(), event_id)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if event is None:
-            return jsonify({"error": "Event not found."}), 404
+            return api_error("Event not found.", 404)
 
         return jsonify(serialize_document(event))
 
@@ -195,10 +220,10 @@ def create_app() -> Flask:
         assert latitude is not None
 
         if longitude < -180 or longitude > 180:
-            return jsonify({"error": "Query parameter 'lng' must be between -180 and 180."}), 400
+            return api_error("Query parameter 'lng' must be between -180 and 180.", 400)
 
         if latitude < -90 or latitude > 90:
-            return jsonify({"error": "Query parameter 'lat' must be between -90 and 90."}), 400
+            return api_error("Query parameter 'lat' must be between -90 and 90.", 400)
 
         max_distance, error_response = parse_max_distance()
         if error_response:
@@ -220,7 +245,7 @@ def create_app() -> Flask:
             )
             return jsonify(serialize_document(list(venues)))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.get("/api/users")
     def list_api_users():
@@ -233,7 +258,7 @@ def create_app() -> Flask:
             users = list_users(get_database(), limit=limit)
             return jsonify(serialize_document(list(users)))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.post("/api/users")
     def create_api_user():
@@ -242,15 +267,13 @@ def create_app() -> Flask:
             return error_response
         assert body is not None
 
-        required_fields = {"_id", "username", "email", "password_hash"}
-        missing_fields = sorted(required_fields - body.keys())
-
-        if missing_fields:
-            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+        validation_error = validate_required_fields(body, {"_id", "username", "email", "password_hash"})
+        if validation_error:
+            return validation_error
 
         role = body.get("role", "user")
         if role not in USER_ROLES:
-            return jsonify({"error": "Field 'role' must be one of: admin, user."}), 400
+            return api_error("Field 'role' must be one of: admin, user.", 400)
 
         try:
             user = create_user(
@@ -263,19 +286,19 @@ def create_app() -> Flask:
             )
             return jsonify(serialize_user(user)), 201
         except DuplicateKeyError:
-            return jsonify({"error": "A user with the same username or email already exists."}), 409
+            return api_error("A user with the same username or email already exists.", 409)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.get("/api/users/<user_id>")
     def get_api_user(user_id: str):
         try:
             user = get_user(get_database(), user_id)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if user is None:
-            return jsonify({"error": "User not found."}), 404
+            return api_error("User not found.", 404)
 
         return jsonify(serialize_user(user))
 
@@ -290,23 +313,27 @@ def create_app() -> Flask:
         updates = {key: value for key, value in body.items() if key in allowed_fields}
 
         if not updates:
-            return jsonify({"error": "No supported fields provided."}), 400
+            return api_error("No supported fields provided.", 400)
+
+        validation_error = validate_non_empty_strings(updates, {"username", "email", "role"})
+        if validation_error:
+            return validation_error
 
         if "role" in updates and updates["role"] not in USER_ROLES:
-            return jsonify({"error": "Field 'role' must be one of: admin, user."}), 400
+            return api_error("Field 'role' must be one of: admin, user.", 400)
 
         if "favorites" in updates and not isinstance(updates["favorites"], list):
-            return jsonify({"error": "Field 'favorites' must be a list."}), 400
+            return api_error("Field 'favorites' must be a list.", 400)
 
         try:
             user = update_user_fields(get_database(), user_id, updates)
         except DuplicateKeyError:
-            return jsonify({"error": "A user with the same username or email already exists."}), 409
+            return api_error("A user with the same username or email already exists.", 409)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if user is None:
-            return jsonify({"error": "User not found."}), 404
+            return api_error("User not found.", 404)
 
         return jsonify(serialize_user(user))
 
@@ -315,10 +342,10 @@ def create_app() -> Flask:
         try:
             result = delete_user(get_database(), user_id)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if result.deleted_count == 0:
-            return jsonify({"error": "User not found."}), 404
+            return api_error("User not found.", 404)
 
         return jsonify({"deleted": True, "user_id": user_id})
 
@@ -329,21 +356,19 @@ def create_app() -> Flask:
             return error_response
         assert body is not None
 
-        required_fields = {"event_id", "user_id", "ticket_id", "seat_info"}
-        missing_fields = sorted(required_fields - body.keys())
-
-        if missing_fields:
-            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+        validation_error = validate_required_fields(body, {"event_id", "user_id", "ticket_id", "seat_info"})
+        if validation_error:
+            return validation_error
 
         if not isinstance(body["seat_info"], dict):
-            return jsonify({"error": "Field 'seat_info' must be an object."}), 400
+            return api_error("Field 'seat_info' must be an object.", 400)
 
         client = get_client()
         db = client[DB_NAME]
 
         try:
             if get_user(db, body["user_id"]) is None:
-                return jsonify({"error": "User not found."}), 404
+                return api_error("User not found.", 404)
 
             ticket = purchase_ticket(
                 client,
@@ -355,21 +380,21 @@ def create_app() -> Flask:
             )
             return jsonify(serialize_document(ticket)), 201
         except DuplicateKeyError:
-            return jsonify({"error": "A ticket with the same id already exists."}), 409
+            return api_error("A ticket with the same id already exists.", 409)
         except ValueError as error:
-            return jsonify({"error": str(error)}), 409
+            return api_error(str(error), 409)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.get("/api/tickets/<ticket_id>")
     def get_api_ticket(ticket_id: str):
         try:
             ticket = get_ticket_details(get_database(), ticket_id)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if ticket is None:
-            return jsonify({"error": "Ticket not found."}), 404
+            return api_error("Ticket not found.", 404)
 
         return jsonify(serialize_document(ticket))
 
@@ -382,15 +407,15 @@ def create_app() -> Flask:
 
         status = body.get("status")
         if status not in TICKET_STATUSES:
-            return jsonify({"error": "Field 'status' must be one of: cancelled, paid, reserved."}), 400
+            return api_error("Field 'status' must be one of: cancelled, paid, reserved.", 400)
 
         try:
             ticket = update_ticket_status(get_database(), ticket_id, status)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if ticket is None:
-            return jsonify({"error": "Ticket not found."}), 404
+            return api_error("Ticket not found.", 404)
 
         return jsonify(serialize_document(ticket))
 
@@ -399,10 +424,10 @@ def create_app() -> Flask:
         try:
             result = delete_ticket(get_database(), ticket_id)
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
         if result.deleted_count == 0:
-            return jsonify({"error": "Ticket not found."}), 404
+            return api_error("Ticket not found.", 404)
 
         return jsonify({"deleted": True, "ticket_id": ticket_id})
 
@@ -412,17 +437,16 @@ def create_app() -> Flask:
         if error_response:
             return error_response
         assert limit is not None
-        
 
         try:
             db = get_database()
             if get_user(db, user_id) is None:
-                return jsonify({"error": "User not found."}), 404
+                return api_error("User not found.", 404)
 
             tickets = list_user_ticket_history(db, user_id, limit=limit)
             return jsonify(serialize_document(list(tickets)))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.patch("/api/admin/events/<event_id>/status")
     def update_api_event_status(event_id: str):
@@ -431,23 +455,14 @@ def create_app() -> Flask:
             return error_response
         assert body is not None
 
-        required_fields = {"admin_user_id", "status"}
-        missing_fields = sorted(required_fields - body.keys())
-
-        if missing_fields:
-            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+        validation_error = validate_required_fields(body, {"admin_user_id", "status"})
+        if validation_error:
+            return validation_error
 
         status = body["status"]
         if status not in EVENT_STATUSES:
-            return (
-                jsonify(
-                    {
-                        "error": (
-                            "Field 'status' must be one of: "
-                            "cancelled, offsale, onsale, postponed, rescheduled."
-                        )
-                    }
-                ),
+            return api_error(
+                "Field 'status' must be one of: cancelled, offsale, onsale, postponed, rescheduled.",
                 400,
             )
 
@@ -458,20 +473,20 @@ def create_app() -> Flask:
                 return error_response
 
             if get_event(db, event_id) is None:
-                return jsonify({"error": "Event not found."}), 404
+                return api_error("Event not found.", 404)
 
             event = update_event_status(db, event_id, status)
             return jsonify(serialize_document(event))
         except PyMongoError as error:
-            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+            return api_error("Database query failed.", 503, details=str(error))
 
     @app.errorhandler(404)
     def not_found(_error):
-        return jsonify({"error": "Resource not found."}), 404
+        return api_error("Resource not found.", 404)
 
     @app.errorhandler(500)
     def internal_error(_error):
-        return jsonify({"error": "Internal server error."}), 500
+        return api_error("Internal server error.", 500)
 
     return app
 

@@ -216,6 +216,41 @@ curl -X PATCH "http://127.0.0.1:5000/api/admin/events/Z59rmIYnyZae6/status" \
   -d '{"admin_user_id":"user_demo_001","status":"offsale"}'
 ```
 
+### Smoke test backend
+
+Prima prepara il database e avvia Flask:
+
+```bash
+python3 -m database.setup_database
+python3 -m database.seed.seed_data
+python3 -m api.app
+```
+
+In un altro terminale verifica le route principali:
+
+```bash
+curl http://127.0.0.1:5000/api/health
+curl "http://127.0.0.1:5000/api/events?limit=5"
+curl "http://127.0.0.1:5000/api/events/Z59rmIYnyZae6"
+curl "http://127.0.0.1:5000/api/events/genres"
+curl "http://127.0.0.1:5000/api/venues/nearby?lng=9.19&lat=45.46&max_distance=50000&limit=5"
+curl "http://127.0.0.1:5000/api/users?limit=5"
+curl -X POST "http://127.0.0.1:5000/api/users" \
+  -H "Content-Type: application/json" \
+  -d '{"_id":"user_smoke_001","username":"smoke","email":"smoke@example.com","password_hash":"demo_hash_not_for_production","role":"user"}'
+curl -X POST "http://127.0.0.1:5000/api/tickets/purchase" \
+  -H "Content-Type: application/json" \
+  -d '{"event_id":"Z59rmIYnyZae6","user_id":"user_smoke_001","ticket_id":"ticket_smoke_001","seat_info":{"section":"A","row":"1","seat":"30"}}'
+curl "http://127.0.0.1:5000/api/tickets/ticket_smoke_001"
+curl "http://127.0.0.1:5000/api/users/user_smoke_001/tickets?limit=5"
+curl -X PATCH "http://127.0.0.1:5000/api/tickets/ticket_smoke_001" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"cancelled"}'
+curl -X PATCH "http://127.0.0.1:5000/api/admin/events/Z59rmIYnyZae6/status" \
+  -H "Content-Type: application/json" \
+  -d '{"admin_user_id":"user_demo_001","status":"offsale"}'
+```
+
 Variabili principali nel file `.env`:
 
 ```bash
