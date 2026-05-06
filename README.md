@@ -194,6 +194,20 @@ curl -X PATCH "http://127.0.0.1:5000/api/users/user_demo_003" \
 curl -X DELETE "http://127.0.0.1:5000/api/users/user_demo_003"
 ```
 
+Endpoint ticket:
+
+```bash
+curl -X POST "http://127.0.0.1:5000/api/tickets/purchase" \
+  -H "Content-Type: application/json" \
+  -d '{"event_id":"Z59rmIYnyZae6","user_id":"user_demo_001","ticket_id":"ticket_demo_999","seat_info":{"section":"A","row":"1","seat":"20"}}'
+curl "http://127.0.0.1:5000/api/tickets/ticket_demo_999"
+curl "http://127.0.0.1:5000/api/users/user_demo_001/tickets?limit=10"
+curl -X PATCH "http://127.0.0.1:5000/api/tickets/ticket_demo_999" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"cancelled"}'
+curl -X DELETE "http://127.0.0.1:5000/api/tickets/ticket_demo_999"
+```
+
 Variabili principali nel file `.env`:
 
 ```bash
