@@ -1,8 +1,15 @@
 from flask import Flask, jsonify, request
-from pymongo.errors import PyMongoError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from api.serialization import serialize_document
 from database.config import DB_NAME, get_database
+from database.queries.crud_queries import (
+    create_user,
+    delete_user,
+    get_user,
+    list_users,
+    update_user_fields,
+)
 from database.queries.event_queries import (
     count_events_by_genre,
     find_event_details_by_id,
@@ -16,6 +23,7 @@ DEFAULT_LIMIT = 10
 MAX_LIMIT = 50
 DEFAULT_MAX_DISTANCE_METERS = 5000
 MAX_DISTANCE_METERS = 100000
+USER_ROLES = {"user", "admin"}
 
 
 def create_app() -> Flask:
@@ -70,6 +78,17 @@ def create_app() -> Flask:
             )
 
         return distance, None
+
+    def get_json_body():
+        body = request.get_json(silent=True)
+
+        if not isinstance(body, dict):
+            return None, (jsonify({"error": "Request body must be a JSON object."}), 400)
+
+        return body, None
+
+    def serialize_user(user: dict) -> dict:
+        return serialize_document({key: value for key, value in user.items() if key != "password_hash"})
 
     @app.get("/api/health")
     def healthcheck():
@@ -177,6 +196,103 @@ def create_app() -> Flask:
             return jsonify(serialize_document(list(venues)))
         except PyMongoError as error:
             return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+    @app.get("/api/users")
+    def list_api_users():
+        limit, error_response = parse_limit()
+        if error_response:
+            return error_response
+
+        try:
+            users = list_users(get_database(), limit=limit)
+            return jsonify(serialize_document(list(users)))
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+    @app.post("/api/users")
+    def create_api_user():
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+
+        required_fields = {"_id", "username", "email", "password_hash"}
+        missing_fields = sorted(required_fields - body.keys())
+
+        if missing_fields:
+            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+
+        role = body.get("role", "user")
+        if role not in USER_ROLES:
+            return jsonify({"error": "Field 'role' must be one of: admin, user."}), 400
+
+        try:
+            user = create_user(
+                get_database(),
+                user_id=body["_id"],
+                username=body["username"],
+                email=body["email"],
+                password_hash=body["password_hash"],
+                role=role,
+            )
+            return jsonify(serialize_user(user)), 201
+        except DuplicateKeyError:
+            return jsonify({"error": "A user with the same username or email already exists."}), 409
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+    @app.get("/api/users/<user_id>")
+    def get_api_user(user_id: str):
+        try:
+            user = get_user(get_database(), user_id)
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if user is None:
+            return jsonify({"error": "User not found."}), 404
+
+        return jsonify(serialize_user(user))
+
+    @app.patch("/api/users/<user_id>")
+    def update_api_user(user_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+
+        allowed_fields = {"username", "email", "role", "favorites"}
+        updates = {key: value for key, value in body.items() if key in allowed_fields}
+
+        if not updates:
+            return jsonify({"error": "No supported fields provided."}), 400
+
+        if "role" in updates and updates["role"] not in USER_ROLES:
+            return jsonify({"error": "Field 'role' must be one of: admin, user."}), 400
+
+        if "favorites" in updates and not isinstance(updates["favorites"], list):
+            return jsonify({"error": "Field 'favorites' must be a list."}), 400
+
+        try:
+            user = update_user_fields(get_database(), user_id, updates)
+        except DuplicateKeyError:
+            return jsonify({"error": "A user with the same username or email already exists."}), 409
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if user is None:
+            return jsonify({"error": "User not found."}), 404
+
+        return jsonify(serialize_user(user))
+
+    @app.delete("/api/users/<user_id>")
+    def delete_api_user(user_id: str):
+        try:
+            result = delete_user(get_database(), user_id)
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+        if result.deleted_count == 0:
+            return jsonify({"error": "User not found."}), 404
+
+        return jsonify({"deleted": True, "user_id": user_id})
 
     @app.errorhandler(404)
     def not_found(_error):

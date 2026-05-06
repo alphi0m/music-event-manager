@@ -3,6 +3,10 @@ from datetime import datetime, timezone
 from pymongo import ReturnDocument
 
 
+def list_users(db, limit: int = 10):
+    return db.Users.find({}, {"password_hash": 0}).sort("username", 1).limit(limit)
+
+
 def create_user(db, user_id: str, username: str, email: str, password_hash: str, role: str = "user"):
     user = {
         "_id": user_id,
@@ -24,6 +28,16 @@ def update_user_email(db, user_id: str, email: str):
     return db.Users.find_one_and_update(
         {"_id": user_id},
         {"$set": {"email": email}},
+        {"password_hash": 0},
+        return_document=ReturnDocument.AFTER,
+    )
+
+
+def update_user_fields(db, user_id: str, fields: dict):
+    return db.Users.find_one_and_update(
+        {"_id": user_id},
+        {"$set": fields},
+        {"password_hash": 0},
         return_document=ReturnDocument.AFTER,
     )
 
