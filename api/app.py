@@ -7,10 +7,12 @@ from database.queries.crud_queries import (
     create_user,
     delete_user,
     delete_ticket,
+    get_event,
     get_user,
     get_ticket_details,
     list_user_ticket_history,
     list_users,
+    update_event_status,
     update_ticket_status,
     update_user_fields,
 )
@@ -30,6 +32,7 @@ DEFAULT_MAX_DISTANCE_METERS = 5000
 MAX_DISTANCE_METERS = 100000
 USER_ROLES = {"user", "admin"}
 TICKET_STATUSES = {"reserved", "paid", "cancelled"}
+EVENT_STATUSES = {"onsale", "offsale", "cancelled", "postponed", "rescheduled"}
 
 
 def create_app() -> Flask:
@@ -96,6 +99,17 @@ def create_app() -> Flask:
     def serialize_user(user: dict) -> dict:
         return serialize_document({key: value for key, value in user.items() if key != "password_hash"})
 
+    def get_admin_user(db, admin_user_id: str):
+        admin = get_user(db, admin_user_id)
+
+        if admin is None:
+            return None, (jsonify({"error": "Admin user not found."}), 404)
+
+        if admin.get("role") != "admin":
+            return None, (jsonify({"error": "Admin privileges required."}), 403)
+
+        return admin, None
+
     @app.get("/api/health")
     def healthcheck():
         mongo_status = "connected"
@@ -133,6 +147,7 @@ def create_app() -> Flask:
         limit, error_response = parse_limit()
         if error_response:
             return error_response
+        assert limit is not None
 
         city = request.args.get("city")
 
@@ -172,10 +187,12 @@ def create_app() -> Flask:
         longitude, error_response = parse_required_float("lng")
         if error_response:
             return error_response
+        assert longitude is not None
 
         latitude, error_response = parse_required_float("lat")
         if error_response:
             return error_response
+        assert latitude is not None
 
         if longitude < -180 or longitude > 180:
             return jsonify({"error": "Query parameter 'lng' must be between -180 and 180."}), 400
@@ -186,10 +203,12 @@ def create_app() -> Flask:
         max_distance, error_response = parse_max_distance()
         if error_response:
             return error_response
+        assert max_distance is not None
 
         limit, error_response = parse_limit()
         if error_response:
             return error_response
+        assert limit is not None
 
         try:
             venues = find_nearby_venues(
@@ -208,6 +227,7 @@ def create_app() -> Flask:
         limit, error_response = parse_limit()
         if error_response:
             return error_response
+        assert limit is not None
 
         try:
             users = list_users(get_database(), limit=limit)
@@ -220,6 +240,7 @@ def create_app() -> Flask:
         body, error_response = get_json_body()
         if error_response:
             return error_response
+        assert body is not None
 
         required_fields = {"_id", "username", "email", "password_hash"}
         missing_fields = sorted(required_fields - body.keys())
@@ -263,6 +284,7 @@ def create_app() -> Flask:
         body, error_response = get_json_body()
         if error_response:
             return error_response
+        assert body is not None
 
         allowed_fields = {"username", "email", "role", "favorites"}
         updates = {key: value for key, value in body.items() if key in allowed_fields}
@@ -305,6 +327,7 @@ def create_app() -> Flask:
         body, error_response = get_json_body()
         if error_response:
             return error_response
+        assert body is not None
 
         required_fields = {"event_id", "user_id", "ticket_id", "seat_info"}
         missing_fields = sorted(required_fields - body.keys())
@@ -355,6 +378,7 @@ def create_app() -> Flask:
         body, error_response = get_json_body()
         if error_response:
             return error_response
+        assert body is not None
 
         status = body.get("status")
         if status not in TICKET_STATUSES:
@@ -387,6 +411,8 @@ def create_app() -> Flask:
         limit, error_response = parse_limit()
         if error_response:
             return error_response
+        assert limit is not None
+        
 
         try:
             db = get_database()
@@ -395,6 +421,47 @@ def create_app() -> Flask:
 
             tickets = list_user_ticket_history(db, user_id, limit=limit)
             return jsonify(serialize_document(list(tickets)))
+        except PyMongoError as error:
+            return jsonify({"error": "Database query failed.", "details": str(error)}), 503
+
+    @app.patch("/api/admin/events/<event_id>/status")
+    def update_api_event_status(event_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+        assert body is not None
+
+        required_fields = {"admin_user_id", "status"}
+        missing_fields = sorted(required_fields - body.keys())
+
+        if missing_fields:
+            return jsonify({"error": "Missing required fields.", "fields": missing_fields}), 400
+
+        status = body["status"]
+        if status not in EVENT_STATUSES:
+            return (
+                jsonify(
+                    {
+                        "error": (
+                            "Field 'status' must be one of: "
+                            "cancelled, offsale, onsale, postponed, rescheduled."
+                        )
+                    }
+                ),
+                400,
+            )
+
+        try:
+            db = get_database()
+            _admin, error_response = get_admin_user(db, body["admin_user_id"])
+            if error_response:
+                return error_response
+
+            if get_event(db, event_id) is None:
+                return jsonify({"error": "Event not found."}), 404
+
+            event = update_event_status(db, event_id, status)
+            return jsonify(serialize_document(event))
         except PyMongoError as error:
             return jsonify({"error": "Database query failed.", "details": str(error)}), 503
 

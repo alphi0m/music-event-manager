@@ -208,6 +208,14 @@ curl -X PATCH "http://127.0.0.1:5000/api/tickets/ticket_demo_999" \
 curl -X DELETE "http://127.0.0.1:5000/api/tickets/ticket_demo_999"
 ```
 
+Endpoint admin:
+
+```bash
+curl -X PATCH "http://127.0.0.1:5000/api/admin/events/Z59rmIYnyZae6/status" \
+  -H "Content-Type: application/json" \
+  -d '{"admin_user_id":"user_demo_001","status":"offsale"}'
+```
+
 Variabili principali nel file `.env`:
 
 ```bash
