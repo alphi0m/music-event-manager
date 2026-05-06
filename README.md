@@ -165,6 +165,15 @@ Verifica lo stato del servizio:
 curl http://127.0.0.1:5000/api/health
 ```
 
+Endpoint eventi:
+
+```bash
+curl "http://127.0.0.1:5000/api/events?limit=10"
+curl "http://127.0.0.1:5000/api/events?city=Milano&limit=5"
+curl "http://127.0.0.1:5000/api/events/Z59rmIYnyZae6"
+curl "http://127.0.0.1:5000/api/events/genres"
+```
+
 Variabili principali nel file `.env`:
 
 ```bash
