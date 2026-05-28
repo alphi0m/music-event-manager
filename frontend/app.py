@@ -1,9 +1,16 @@
 import streamlit as st
 
 try:
-    from frontend.api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events
+    from frontend.api_client import (
+        ApiClientError,
+        get_api_base_url,
+        get_event_details,
+        get_health,
+        list_events,
+        list_nearby_venues,
+    )
 except ModuleNotFoundError:
-    from api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events
+    from api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events, list_nearby_venues
 
 
 PAGES = {
@@ -130,6 +137,32 @@ def get_event_address(event: dict) -> str:
     ]
     clean_parts = [str(part) for part in parts if part]
     return ", ".join(clean_parts) if clean_parts else "-"
+
+
+def format_address(address: dict) -> str:
+    if not isinstance(address, dict):
+        return "-"
+
+    parts = [
+        address.get("line1") or address.get("street"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return ", ".join(clean_parts) if clean_parts else "-"
+
+
+def get_coordinates(document: dict) -> tuple[float | None, float | None]:
+    coordinates = document.get("location", {}).get("coordinates")
+    if not isinstance(coordinates, list) or len(coordinates) < 2:
+        return None, None
+
+    longitude, latitude = coordinates[0], coordinates[1]
+    if not isinstance(longitude, (int, float)) or not isinstance(latitude, (int, float)):
+        return None, None
+
+    return float(longitude), float(latitude)
 
 
 def get_available_tickets(event: dict) -> int | None:
@@ -293,11 +326,96 @@ def render_events_page() -> None:
 
 
 def render_venues_page() -> None:
-    render_placeholder(
-        "Venue vicine",
-        "Ricerca venue tramite coordinate e distanza massima.",
-        ["GET /api/venues/nearby?lng=9.19&lat=45.46&max_distance=50000&limit=10"],
-    )
+    st.header("Venue vicine")
+
+    saved_lng = float(st.session_state.get("venues_lng", 9.19))
+    saved_lat = float(st.session_state.get("venues_lat", 45.46))
+    saved_distance = int(st.session_state.get("venues_max_distance", 50000))
+    saved_limit = int(st.session_state.get("venues_limit", 10))
+
+    with st.form("nearby-venues-form"):
+        lng_col, lat_col, distance_col, limit_col = st.columns([1, 1, 1, 1])
+        with lng_col:
+            longitude = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01)
+        with lat_col:
+            latitude = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01)
+        with distance_col:
+            max_distance = st.number_input(
+                "Distanza massima (m)",
+                min_value=1,
+                max_value=100000,
+                value=saved_distance,
+                step=1000,
+            )
+        with limit_col:
+            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+
+        submitted = st.form_submit_button("Cerca venue")
+
+    if submitted:
+        st.session_state["venues_lng"] = float(longitude)
+        st.session_state["venues_lat"] = float(latitude)
+        st.session_state["venues_max_distance"] = int(max_distance)
+        st.session_state["venues_limit"] = int(limit)
+
+    current_lng = float(st.session_state.get("venues_lng", 9.19))
+    current_lat = float(st.session_state.get("venues_lat", 45.46))
+    current_distance = int(st.session_state.get("venues_max_distance", 50000))
+    current_limit = int(st.session_state.get("venues_limit", 10))
+
+    params_col, endpoint_col = st.columns([1, 2])
+    with params_col:
+        st.caption("Parametri ricerca")
+        st.code(
+            f"lng={current_lng}\nlat={current_lat}\nmax_distance={current_distance}\nlimit={current_limit}",
+            language="text",
+        )
+    with endpoint_col:
+        st.caption("Endpoint")
+        st.code(
+            "/api/venues/nearby?"
+            f"lng={current_lng}&lat={current_lat}&max_distance={current_distance}&limit={current_limit}",
+            language="text",
+        )
+
+    try:
+        with st.spinner("Ricerca venue vicine..."):
+            venues = list_nearby_venues(
+                longitude=current_lng,
+                latitude=current_lat,
+                max_distance=current_distance,
+                limit=current_limit,
+            )
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not venues:
+        st.info("Nessuna venue trovata con i parametri selezionati.")
+        return
+
+    st.caption(f"Risultati: {len(venues)}")
+
+    for venue in venues:
+        venue_id = str(venue.get("_id", ""))
+        venue_lng, venue_lat = get_coordinates(venue)
+
+        with st.container(border=True):
+            st.subheader(str(venue.get("name") or "Venue senza nome"))
+
+            city_col, capacity_col, coords_col = st.columns(3)
+            city_col.metric("Citta", get_nested_value(venue, ["address", "city"]))
+            capacity_col.metric("Capacita", str(venue.get("capacity", "-")))
+            if venue_lng is not None and venue_lat is not None:
+                coords_col.metric("Coordinate", f"{venue_lng:.5f}, {venue_lat:.5f}")
+            else:
+                coords_col.metric("Coordinate", "-")
+
+            st.caption(format_address(venue.get("address", {})))
+            if venue.get("distance") is not None:
+                st.caption(f"Distanza: {venue['distance']} m")
+            if venue_id:
+                st.code(venue_id, language="text")
 
 
 def render_tickets_page() -> None:
