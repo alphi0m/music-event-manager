@@ -1,0 +1,72 @@
+import os
+from typing import Any
+
+import requests
+
+
+DEFAULT_API_BASE_URL = "http://127.0.0.1:5000"
+
+
+class ApiClientError(RuntimeError):
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def get_api_base_url() -> str:
+    return os.getenv("MUSIC_EVENT_API_URL", DEFAULT_API_BASE_URL).rstrip("/")
+
+
+def request_json(method: str, path: str, **kwargs) -> Any:
+    url = f"{get_api_base_url()}{path}"
+
+    try:
+        response = requests.request(method, url, timeout=5, **kwargs)
+    except requests.RequestException as error:
+        raise ApiClientError(f"Backend non raggiungibile: {error}") from error
+
+    try:
+        payload = response.json()
+    except ValueError as error:
+        raise ApiClientError("Il backend ha restituito una risposta non JSON.", response.status_code) from error
+
+    if response.status_code >= 400:
+        message = payload.get("error", "Richiesta API non riuscita.") if isinstance(payload, dict) else str(payload)
+        raise ApiClientError(message, response.status_code)
+
+    return payload
+
+
+def get_health() -> dict[str, Any]:
+    payload = request_json("GET", "/api/health")
+    return payload if isinstance(payload, dict) else {}
+
+
+def list_events(limit: int = 10, city: str | None = None) -> list[dict[str, Any]]:
+    params: dict[str, Any] = {"limit": limit}
+    if city:
+        params["city"] = city
+
+    payload = request_json("GET", "/api/events", params=params)
+    return payload if isinstance(payload, list) else []
+
+
+def get_event_details(event_id: str) -> dict[str, Any]:
+    payload = request_json("GET", f"/api/events/{event_id}")
+    return payload if isinstance(payload, dict) else {}
+
+
+def list_nearby_venues(
+    longitude: float,
+    latitude: float,
+    max_distance: int = 5000,
+    limit: int = 10,
+) -> list[dict[str, Any]]:
+    params = {
+        "lng": longitude,
+        "lat": latitude,
+        "max_distance": max_distance,
+        "limit": limit,
+    }
+    payload = request_json("GET", "/api/venues/nearby", params=params)
+    return payload if isinstance(payload, list) else []
