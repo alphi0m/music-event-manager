@@ -94,3 +94,15 @@ def get_ticket_details(ticket_id: str) -> dict[str, Any]:
 def list_user_tickets(user_id: str, limit: int = 10) -> list[dict[str, Any]]:
     payload = request_json("GET", f"/api/users/{user_id}/tickets", params={"limit": limit})
     return payload if isinstance(payload, list) else []
+
+
+def update_event_status(event_id: str, admin_user_id: str, status: str) -> dict[str, Any]:
+    payload = request_json(
+        "PATCH",
+        f"/api/admin/events/{event_id}/status",
+        json={
+            "admin_user_id": admin_user_id,
+            "status": status,
+        },
+    )
+    return payload if isinstance(payload, dict) else {}

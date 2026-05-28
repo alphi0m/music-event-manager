@@ -11,6 +11,7 @@ try:
         list_nearby_venues,
         list_user_tickets,
         purchase_ticket,
+        update_event_status,
     )
 except ModuleNotFoundError:
     from api_client import (
@@ -23,6 +24,7 @@ except ModuleNotFoundError:
         list_nearby_venues,
         list_user_tickets,
         purchase_ticket,
+        update_event_status,
     )
 
 
@@ -33,6 +35,8 @@ PAGES = {
     "Ticket utente": "tickets",
     "Admin": "admin",
 }
+
+EVENT_STATUSES = ["onsale", "offsale", "cancelled", "postponed", "rescheduled"]
 
 
 def configure_page() -> None:
@@ -625,11 +629,82 @@ def render_ticket_detail(ticket_id: str) -> None:
 
 
 def render_admin_page() -> None:
-    render_placeholder(
-        "Admin",
-        "Pannello demo per aggiornare lo stato di un evento.",
-        ["PATCH /api/admin/events/<event_id>/status"],
-    )
+    st.header("Admin")
+    st.write("Pannello demo per aggiornare lo stato di un evento.")
+
+    render_admin_event_status_form()
+
+    updated_event = st.session_state.get("admin_updated_event")
+    if isinstance(updated_event, dict):
+        st.subheader("Ultimo aggiornamento")
+        render_admin_event_summary(updated_event)
+
+
+def render_admin_event_status_form() -> None:
+    saved_event_id = str(st.session_state.get("admin_event_id", st.session_state.get("selected_event_id", "")))
+    saved_admin_user_id = str(st.session_state.get("admin_user_id", "user_demo_001"))
+    saved_status = str(st.session_state.get("admin_status", "offsale"))
+    status_index = EVENT_STATUSES.index(saved_status) if saved_status in EVENT_STATUSES else 1
+
+    with st.form("admin-event-status-form"):
+        event_col, admin_col, status_col = st.columns([2, 2, 1])
+        with event_col:
+            event_id = st.text_input("Event ID", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        with admin_col:
+            admin_user_id = st.text_input("Admin user ID", value=saved_admin_user_id)
+        with status_col:
+            status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
+
+        submitted = st.form_submit_button("Aggiorna stato evento")
+
+    if not submitted:
+        return
+
+    event_id = event_id.strip()
+    admin_user_id = admin_user_id.strip()
+
+    missing_fields = []
+    if not event_id:
+        missing_fields.append("event_id")
+    if not admin_user_id:
+        missing_fields.append("admin_user_id")
+
+    if missing_fields:
+        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
+        return
+
+    try:
+        with st.spinner("Aggiornamento stato evento..."):
+            event = update_event_status(event_id=event_id, admin_user_id=admin_user_id, status=status)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.success("Stato evento aggiornato correttamente.")
+    st.session_state["admin_event_id"] = event_id
+    st.session_state["admin_user_id"] = admin_user_id
+    st.session_state["admin_status"] = status
+    st.session_state["admin_updated_event"] = event
+    st.session_state["selected_event_id"] = event_id
+    render_admin_event_summary(event)
+
+
+def render_admin_event_summary(event: dict) -> None:
+    title = get_event_title(event)
+    event_id = str(event.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(title)
+        status_col, date_col, tickets_col = st.columns(3)
+        status_col.metric("Stato", get_event_status(event))
+        date_col.metric("Data", str(event.get("date") or "-"))
+        tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
+
+        st.code(event_id, language="text")
+
+        if st.button("Apri dettaglio evento", key=f"admin-open-event-{event_id}", disabled=event_id == "-"):
+            st.session_state["selected_event_id"] = event_id
+            st.rerun()
 
 
 def main() -> None:
