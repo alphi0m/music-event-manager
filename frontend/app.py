@@ -1,0 +1,727 @@
+import streamlit as st
+
+try:
+    from frontend.api_client import (
+        ApiClientError,
+        get_api_base_url,
+        get_event_details,
+        get_health,
+        get_ticket_details,
+        list_events,
+        list_nearby_venues,
+        list_user_tickets,
+        purchase_ticket,
+        update_event_status,
+    )
+except ModuleNotFoundError:
+    from api_client import (
+        ApiClientError,
+        get_api_base_url,
+        get_event_details,
+        get_health,
+        get_ticket_details,
+        list_events,
+        list_nearby_venues,
+        list_user_tickets,
+        purchase_ticket,
+        update_event_status,
+    )
+
+
+PAGES = {
+    "Dashboard": "dashboard",
+    "Eventi": "events",
+    "Venue vicine": "venues",
+    "Ticket utente": "tickets",
+    "Admin": "admin",
+}
+
+EVENT_STATUSES = ["onsale", "offsale", "cancelled", "postponed", "rescheduled"]
+
+
+def configure_page() -> None:
+    st.set_page_config(
+        page_title="MusicEvent Manager",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+
+
+def render_sidebar() -> str:
+    with st.sidebar:
+        st.title("MusicEvent Manager")
+        selected_page = st.radio("Navigazione", list(PAGES.keys()), label_visibility="collapsed")
+        st.divider()
+        st.caption("Backend Flask")
+        st.code(get_api_base_url(), language="text")
+
+    return PAGES[selected_page]
+
+
+def render_status_badge(label: str, value: str) -> None:
+    st.metric(label, value)
+
+
+def render_backend_status() -> None:
+    st.subheader("Stato backend")
+
+    try:
+        health = get_health()
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    database = health.get("database", {})
+    col_status, col_database = st.columns(2)
+    with col_status:
+        render_status_badge("API", health.get("status", "sconosciuto"))
+    with col_database:
+        render_status_badge("Database", database.get("status", "sconosciuto"))
+
+    if database.get("name"):
+        st.caption(f"Database: `{database['name']}`")
+
+
+def render_dashboard() -> None:
+    st.header("Dashboard")
+    st.write("Base frontend Streamlit per consultare eventi, venue, ticket e funzioni admin.")
+
+    col_events, col_venues, col_tickets, col_admin = st.columns(4)
+    col_events.info("Eventi")
+    col_venues.info("Venue vicine")
+    col_tickets.info("Ticket utente")
+    col_admin.info("Admin")
+
+    render_backend_status()
+
+
+def render_placeholder(title: str, description: str, endpoints: list[str]) -> None:
+    st.header(title)
+    st.write(description)
+
+    st.subheader("Endpoint previsti")
+    for endpoint in endpoints:
+        st.code(endpoint, language="text")
+
+    st.info("Schermata predisposta per la prossima issue frontend.")
+
+
+def get_nested_value(data: dict, path: list[str], default: str = "-") -> str:
+    value = data
+    for key in path:
+        if not isinstance(value, dict) or key not in value:
+            return default
+        value = value[key]
+
+    return str(value) if value not in (None, "") else default
+
+
+def get_event_title(event: dict) -> str:
+    return str(event.get("title") or event.get("name") or "Evento senza titolo")
+
+
+def get_event_artists(event: dict) -> str:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        return "-"
+
+    names = [artist.get("name") for artist in artists if isinstance(artist, dict) and artist.get("name")]
+    return ", ".join(names) if names else "-"
+
+
+def get_event_status(event: dict) -> str:
+    return str(event.get("status") or "sconosciuto")
+
+
+def get_event_city(event: dict) -> str:
+    return get_nested_value(event, ["venue", "address", "city"])
+
+
+def get_event_venue(event: dict) -> str:
+    return get_nested_value(event, ["venue", "name"])
+
+
+def get_event_address(event: dict) -> str:
+    address = event.get("venue", {}).get("address", {})
+    if not isinstance(address, dict):
+        return "-"
+
+    parts = [
+        address.get("street") or address.get("line1"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return ", ".join(clean_parts) if clean_parts else "-"
+
+
+def format_address(address: dict) -> str:
+    if not isinstance(address, dict):
+        return "-"
+
+    parts = [
+        address.get("line1") or address.get("street"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return ", ".join(clean_parts) if clean_parts else "-"
+
+
+def get_coordinates(document: dict) -> tuple[float | None, float | None]:
+    coordinates = document.get("location", {}).get("coordinates")
+    if not isinstance(coordinates, list) or len(coordinates) < 2:
+        return None, None
+
+    longitude, latitude = coordinates[0], coordinates[1]
+    if not isinstance(longitude, (int, float)) or not isinstance(latitude, (int, float)):
+        return None, None
+
+    return float(longitude), float(latitude)
+
+
+def format_price(price: dict) -> str:
+    if not isinstance(price, dict):
+        return "-"
+
+    amount = price.get("amount")
+    currency = price.get("currency", "EUR")
+    if amount is None:
+        return "-"
+
+    return f"{amount} {currency}"
+
+
+def format_seat(seat_info: dict) -> str:
+    if not isinstance(seat_info, dict):
+        return "-"
+
+    parts = [
+        seat_info.get("section"),
+        seat_info.get("row"),
+        seat_info.get("seat"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return " / ".join(clean_parts) if clean_parts else "-"
+
+
+def get_available_tickets(event: dict) -> int | None:
+    tickets = event.get("available_tickets")
+    return tickets if isinstance(tickets, int) else None
+
+
+def is_event_buyable(event: dict) -> bool:
+    available_tickets = get_available_tickets(event)
+    return get_event_status(event).lower() == "onsale" and (available_tickets is None or available_tickets > 0)
+
+
+def render_event_card(event: dict) -> None:
+    event_id = str(event.get("_id", ""))
+    title = get_event_title(event)
+    status = get_event_status(event)
+
+    with st.container(border=True):
+        header, status_col = st.columns([4, 1])
+        with header:
+            st.subheader(title)
+        with status_col:
+            st.caption("Stato")
+            st.code(status, language="text")
+
+        col_date, col_city, col_venue, col_tickets = st.columns(4)
+        col_date.metric("Data", str(event.get("date") or "-"))
+        col_city.metric("Citta", get_event_city(event))
+        col_venue.metric("Venue", get_event_venue(event))
+        col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
+
+        artists = get_event_artists(event)
+        if artists != "-":
+            st.caption(f"Artisti: {artists}")
+
+        action_col, id_col = st.columns([1, 3])
+        with action_col:
+            if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
+                st.session_state["selected_event_id"] = event_id
+                st.rerun()
+        with id_col:
+            if event_id:
+                st.code(event_id, language="text")
+
+
+def render_artist_details(event: dict) -> None:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        st.info("Nessun artista associato a questo evento.")
+        return
+
+    for artist in artists:
+        if not isinstance(artist, dict):
+            continue
+
+        with st.container(border=True):
+            st.write(artist.get("name", "Artista senza nome"))
+            genres = artist.get("genres")
+            if isinstance(genres, list) and genres:
+                st.caption(", ".join(str(genre) for genre in genres))
+
+
+def render_event_detail(event_id: str) -> None:
+    if st.button("Torna alla lista eventi"):
+        st.session_state.pop("selected_event_id", None)
+        st.rerun()
+
+    try:
+        with st.spinner("Caricamento dettaglio evento..."):
+            event = get_event_details(event_id)
+    except ApiClientError as error:
+        if error.status_code == 404:
+            st.error("Evento non trovato.")
+        else:
+            st.error(str(error))
+        return
+
+    title = get_event_title(event)
+    status = get_event_status(event)
+
+    st.header(title)
+    st.caption(event_id)
+
+    status_col, date_col, tickets_col, genre_col = st.columns(4)
+    status_col.metric("Stato", status)
+    date_col.metric("Data", str(event.get("date") or "-"))
+    tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
+    genre_col.metric("Genere", str(event.get("genre") or "-"))
+
+    if is_event_buyable(event):
+        st.success("Evento acquistabile.")
+    elif status.lower() in {"offsale", "cancelled"}:
+        st.warning("Evento non acquistabile.")
+    else:
+        st.info("Stato evento da verificare.")
+
+    st.subheader("Venue")
+    venue_col, city_col = st.columns(2)
+    venue_col.write(get_event_venue(event))
+    city_col.write(get_event_city(event))
+    st.caption(get_event_address(event))
+
+    st.subheader("Artisti")
+    render_artist_details(event)
+
+    st.subheader("Acquisto")
+    if is_event_buyable(event):
+        if st.button("Prepara acquisto ticket"):
+            st.session_state["ticket_event_id"] = event_id
+            st.success("Evento salvato per il flusso ticket.")
+    else:
+        st.info("Il ticket non puo essere acquistato per lo stato corrente dell'evento.")
+
+
+def render_events_page() -> None:
+    st.header("Eventi")
+
+    selected_event_id = st.session_state.get("selected_event_id")
+    if selected_event_id:
+        render_event_detail(str(selected_event_id))
+        return
+
+    saved_city = st.session_state.get("events_city", "")
+    saved_limit = int(st.session_state.get("events_limit", 10))
+
+    with st.form("events-filter-form"):
+        city, limit, submit = st.columns([2, 1, 1])
+        with city:
+            city_filter = st.text_input("Citta", value=saved_city, placeholder="Milano")
+        with limit:
+            result_limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+        with submit:
+            st.write("")
+            st.write("")
+            submitted = st.form_submit_button("Cerca")
+
+    if submitted:
+        st.session_state["events_city"] = city_filter.strip()
+        st.session_state["events_limit"] = int(result_limit)
+
+    current_city = st.session_state.get("events_city", "")
+    current_limit = int(st.session_state.get("events_limit", 10))
+
+    try:
+        with st.spinner("Caricamento eventi..."):
+            events = list_events(limit=current_limit, city=current_city or None)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not events:
+        st.info("Nessun evento trovato con i filtri selezionati.")
+        return
+
+    st.caption(f"Risultati: {len(events)}")
+    if current_city:
+        st.caption(f"Filtro citta: {current_city}")
+
+    for event in events:
+        render_event_card(event)
+
+
+def render_venues_page() -> None:
+    st.header("Venue vicine")
+
+    saved_lng = float(st.session_state.get("venues_lng", 9.19))
+    saved_lat = float(st.session_state.get("venues_lat", 45.46))
+    saved_distance = int(st.session_state.get("venues_max_distance", 50000))
+    saved_limit = int(st.session_state.get("venues_limit", 10))
+
+    with st.form("nearby-venues-form"):
+        lng_col, lat_col, distance_col, limit_col = st.columns([1, 1, 1, 1])
+        with lng_col:
+            longitude = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01)
+        with lat_col:
+            latitude = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01)
+        with distance_col:
+            max_distance = st.number_input(
+                "Distanza massima (m)",
+                min_value=1,
+                max_value=100000,
+                value=saved_distance,
+                step=1000,
+            )
+        with limit_col:
+            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+
+        submitted = st.form_submit_button("Cerca venue")
+
+    if submitted:
+        st.session_state["venues_lng"] = float(longitude)
+        st.session_state["venues_lat"] = float(latitude)
+        st.session_state["venues_max_distance"] = int(max_distance)
+        st.session_state["venues_limit"] = int(limit)
+
+    current_lng = float(st.session_state.get("venues_lng", 9.19))
+    current_lat = float(st.session_state.get("venues_lat", 45.46))
+    current_distance = int(st.session_state.get("venues_max_distance", 50000))
+    current_limit = int(st.session_state.get("venues_limit", 10))
+
+    params_col, endpoint_col = st.columns([1, 2])
+    with params_col:
+        st.caption("Parametri ricerca")
+        st.code(
+            f"lng={current_lng}\nlat={current_lat}\nmax_distance={current_distance}\nlimit={current_limit}",
+            language="text",
+        )
+    with endpoint_col:
+        st.caption("Endpoint")
+        st.code(
+            "/api/venues/nearby?"
+            f"lng={current_lng}&lat={current_lat}&max_distance={current_distance}&limit={current_limit}",
+            language="text",
+        )
+
+    try:
+        with st.spinner("Ricerca venue vicine..."):
+            venues = list_nearby_venues(
+                longitude=current_lng,
+                latitude=current_lat,
+                max_distance=current_distance,
+                limit=current_limit,
+            )
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not venues:
+        st.info("Nessuna venue trovata con i parametri selezionati.")
+        return
+
+    st.caption(f"Risultati: {len(venues)}")
+
+    for venue in venues:
+        venue_id = str(venue.get("_id", ""))
+        venue_lng, venue_lat = get_coordinates(venue)
+
+        with st.container(border=True):
+            st.subheader(str(venue.get("name") or "Venue senza nome"))
+
+            city_col, capacity_col, coords_col = st.columns(3)
+            city_col.metric("Citta", get_nested_value(venue, ["address", "city"]))
+            capacity_col.metric("Capacita", str(venue.get("capacity", "-")))
+            if venue_lng is not None and venue_lat is not None:
+                coords_col.metric("Coordinate", f"{venue_lng:.5f}, {venue_lat:.5f}")
+            else:
+                coords_col.metric("Coordinate", "-")
+
+            st.caption(format_address(venue.get("address", {})))
+            if venue.get("distance") is not None:
+                st.caption(f"Distanza: {venue['distance']} m")
+            if venue_id:
+                st.code(venue_id, language="text")
+
+
+def render_tickets_page() -> None:
+    st.header("Ticket utente")
+
+    purchase_tab, history_tab = st.tabs(["Acquisto", "Storico utente"])
+
+    with purchase_tab:
+        render_ticket_purchase_form()
+
+    with history_tab:
+        render_ticket_history()
+
+
+def render_ticket_purchase_form() -> None:
+    st.subheader("Acquisto ticket")
+
+    prepared_event_id = st.session_state.get("ticket_event_id", "")
+
+    with st.form("ticket-purchase-form"):
+        event_id = st.text_input("Event ID", value=str(prepared_event_id), placeholder="Z59rmIYnyZae6")
+        user_id = st.text_input("User ID", value="user_demo_001")
+        ticket_id = st.text_input("Ticket ID", placeholder="ticket_demo_999")
+
+        seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
+        with seat_col_1:
+            section = st.text_input("Sezione", value="A")
+        with seat_col_2:
+            row = st.text_input("Fila", value="1")
+        with seat_col_3:
+            seat = st.text_input("Posto", value="20")
+
+        submitted = st.form_submit_button("Acquista ticket")
+
+    if not submitted:
+        return
+
+    required_values = {
+        "event_id": event_id.strip(),
+        "user_id": user_id.strip(),
+        "ticket_id": ticket_id.strip(),
+        "section": section.strip(),
+        "row": row.strip(),
+        "seat": seat.strip(),
+    }
+    missing_fields = [field for field, value in required_values.items() if not value]
+
+    if missing_fields:
+        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
+        return
+
+    seat_info = {
+        "section": required_values["section"],
+        "row": required_values["row"],
+        "seat": required_values["seat"],
+    }
+
+    try:
+        with st.spinner("Acquisto ticket in corso..."):
+            ticket = purchase_ticket(
+                event_id=required_values["event_id"],
+                user_id=required_values["user_id"],
+                ticket_id=required_values["ticket_id"],
+                seat_info=seat_info,
+            )
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.success("Ticket acquistato correttamente.")
+    st.session_state["last_ticket_id"] = str(ticket.get("_id", required_values["ticket_id"]))
+    st.session_state["ticket_history_user_id"] = required_values["user_id"]
+    render_ticket_summary(ticket)
+
+
+def render_ticket_summary(ticket: dict) -> None:
+    ticket_id = str(ticket.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(ticket_id)
+        status_col, event_col, seat_col, price_col = st.columns(4)
+        status_col.metric("Stato", str(ticket.get("status", "-")))
+        event_col.metric("Evento", str(ticket.get("event_id", "-")))
+        seat_col.metric("Posto", format_seat(ticket.get("seat_info", {})))
+        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+
+        if ticket.get("purchased_at"):
+            st.caption(f"Acquistato: {ticket['purchased_at']}")
+
+
+def render_ticket_history() -> None:
+    st.subheader("Storico ticket")
+
+    saved_user_id = st.session_state.get("ticket_history_user_id", "user_demo_001")
+    saved_limit = int(st.session_state.get("ticket_history_limit", 10))
+
+    with st.form("ticket-history-form"):
+        user_col, limit_col, submit_col = st.columns([2, 1, 1])
+        with user_col:
+            user_id = st.text_input("User ID", value=str(saved_user_id), key="ticket-history-user-input")
+        with limit_col:
+            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+        with submit_col:
+            st.write("")
+            st.write("")
+            submitted = st.form_submit_button("Carica storico")
+
+    if submitted:
+        st.session_state["ticket_history_user_id"] = user_id.strip()
+        st.session_state["ticket_history_limit"] = int(limit)
+
+    current_user_id = str(st.session_state.get("ticket_history_user_id", "user_demo_001")).strip()
+    current_limit = int(st.session_state.get("ticket_history_limit", 10))
+
+    if not current_user_id:
+        st.error("User ID obbligatorio.")
+        return
+
+    try:
+        with st.spinner("Caricamento storico ticket..."):
+            tickets = list_user_tickets(current_user_id, limit=current_limit)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not tickets:
+        st.info("Nessun ticket trovato per questo utente.")
+        return
+
+    st.caption(f"Ticket trovati: {len(tickets)}")
+    for ticket in tickets:
+        render_ticket_history_card(ticket)
+
+
+def render_ticket_history_card(ticket: dict) -> None:
+    event = ticket.get("event", {}) if isinstance(ticket.get("event"), dict) else {}
+    venue = ticket.get("venue", {}) if isinstance(ticket.get("venue"), dict) else {}
+    ticket_id = str(ticket.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(str(event.get("title") or ticket.get("event_id") or "Evento non disponibile"))
+
+        status_col, date_col, venue_col, price_col = st.columns(4)
+        status_col.metric("Ticket", str(ticket.get("status", "-")))
+        date_col.metric("Data", str(event.get("date", "-")))
+        venue_col.metric("Venue", str(venue.get("name", "-")))
+        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+
+        detail_col, seat_col = st.columns([1, 3])
+        with detail_col:
+            if st.button("Dettaglio ticket", key=f"ticket-detail-{ticket_id}", disabled=ticket_id == "-"):
+                render_ticket_detail(ticket_id)
+        with seat_col:
+            city = get_nested_value(venue, ["address", "city"])
+            st.caption(f"Posto: {format_seat(ticket.get('seat_info', {}))} | Citta: {city}")
+            st.code(ticket_id, language="text")
+
+
+def render_ticket_detail(ticket_id: str) -> None:
+    try:
+        with st.spinner("Caricamento dettaglio ticket..."):
+            ticket = get_ticket_details(ticket_id)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.session_state["last_ticket_id"] = ticket_id
+    render_ticket_summary(ticket)
+
+
+def render_admin_page() -> None:
+    st.header("Admin")
+    st.write("Pannello demo per aggiornare lo stato di un evento.")
+
+    render_admin_event_status_form()
+
+    updated_event = st.session_state.get("admin_updated_event")
+    if isinstance(updated_event, dict):
+        st.subheader("Ultimo aggiornamento")
+        render_admin_event_summary(updated_event)
+
+
+def render_admin_event_status_form() -> None:
+    saved_event_id = str(st.session_state.get("admin_event_id", st.session_state.get("selected_event_id", "")))
+    saved_admin_user_id = str(st.session_state.get("admin_user_id", "user_demo_001"))
+    saved_status = str(st.session_state.get("admin_status", "offsale"))
+    status_index = EVENT_STATUSES.index(saved_status) if saved_status in EVENT_STATUSES else 1
+
+    with st.form("admin-event-status-form"):
+        event_col, admin_col, status_col = st.columns([2, 2, 1])
+        with event_col:
+            event_id = st.text_input("Event ID", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        with admin_col:
+            admin_user_id = st.text_input("Admin user ID", value=saved_admin_user_id)
+        with status_col:
+            status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
+
+        submitted = st.form_submit_button("Aggiorna stato evento")
+
+    if not submitted:
+        return
+
+    event_id = event_id.strip()
+    admin_user_id = admin_user_id.strip()
+
+    missing_fields = []
+    if not event_id:
+        missing_fields.append("event_id")
+    if not admin_user_id:
+        missing_fields.append("admin_user_id")
+
+    if missing_fields:
+        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
+        return
+
+    try:
+        with st.spinner("Aggiornamento stato evento..."):
+            event = update_event_status(event_id=event_id, admin_user_id=admin_user_id, status=status)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.success("Stato evento aggiornato correttamente.")
+    st.session_state["admin_event_id"] = event_id
+    st.session_state["admin_user_id"] = admin_user_id
+    st.session_state["admin_status"] = status
+    st.session_state["admin_updated_event"] = event
+    st.session_state["selected_event_id"] = event_id
+    render_admin_event_summary(event)
+
+
+def render_admin_event_summary(event: dict) -> None:
+    title = get_event_title(event)
+    event_id = str(event.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(title)
+        status_col, date_col, tickets_col = st.columns(3)
+        status_col.metric("Stato", get_event_status(event))
+        date_col.metric("Data", str(event.get("date") or "-"))
+        tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
+
+        st.code(event_id, language="text")
+
+        if st.button("Apri dettaglio evento", key=f"admin-open-event-{event_id}", disabled=event_id == "-"):
+            st.session_state["selected_event_id"] = event_id
+            st.rerun()
+
+
+def main() -> None:
+    configure_page()
+    page = render_sidebar()
+
+    if page == "dashboard":
+        render_dashboard()
+    elif page == "events":
+        render_events_page()
+    elif page == "venues":
+        render_venues_page()
+    elif page == "tickets":
+        render_tickets_page()
+    elif page == "admin":
+        render_admin_page()
+
+
+if __name__ == "__main__":
+    main()
