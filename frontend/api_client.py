@@ -40,3 +40,12 @@ def request_json(method: str, path: str, **kwargs) -> Any:
 def get_health() -> dict[str, Any]:
     payload = request_json("GET", "/api/health")
     return payload if isinstance(payload, dict) else {}
+
+
+def list_events(limit: int = 10, city: str | None = None) -> list[dict[str, Any]]:
+    params: dict[str, Any] = {"limit": limit}
+    if city:
+        params["city"] = city
+
+    payload = request_json("GET", "/api/events", params=params)
+    return payload if isinstance(payload, list) else []

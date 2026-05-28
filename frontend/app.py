@@ -1,6 +1,9 @@
 import streamlit as st
 
-from frontend.api_client import ApiClientError, get_api_base_url, get_health
+try:
+    from frontend.api_client import ApiClientError, get_api_base_url, get_health, list_events
+except ModuleNotFoundError:
+    from api_client import ApiClientError, get_api_base_url, get_health, list_events
 
 
 PAGES = {
@@ -79,16 +82,115 @@ def render_placeholder(title: str, description: str, endpoints: list[str]) -> No
     st.info("Schermata predisposta per la prossima issue frontend.")
 
 
+def get_nested_value(data: dict, path: list[str], default: str = "-") -> str:
+    value = data
+    for key in path:
+        if not isinstance(value, dict) or key not in value:
+            return default
+        value = value[key]
+
+    return str(value) if value not in (None, "") else default
+
+
+def get_event_title(event: dict) -> str:
+    return str(event.get("title") or event.get("name") or "Evento senza titolo")
+
+
+def get_event_artists(event: dict) -> str:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        return "-"
+
+    names = [artist.get("name") for artist in artists if isinstance(artist, dict) and artist.get("name")]
+    return ", ".join(names) if names else "-"
+
+
+def get_event_status(event: dict) -> str:
+    return str(event.get("status") or "sconosciuto")
+
+
+def get_event_city(event: dict) -> str:
+    return get_nested_value(event, ["venue", "address", "city"])
+
+
+def get_event_venue(event: dict) -> str:
+    return get_nested_value(event, ["venue", "name"])
+
+
+def render_event_card(event: dict) -> None:
+    event_id = str(event.get("_id", ""))
+    title = get_event_title(event)
+    status = get_event_status(event)
+
+    with st.container(border=True):
+        header, status_col = st.columns([4, 1])
+        with header:
+            st.subheader(title)
+        with status_col:
+            st.caption("Stato")
+            st.code(status, language="text")
+
+        col_date, col_city, col_venue, col_tickets = st.columns(4)
+        col_date.metric("Data", str(event.get("date") or "-"))
+        col_city.metric("Citta", get_event_city(event))
+        col_venue.metric("Venue", get_event_venue(event))
+        col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
+
+        artists = get_event_artists(event)
+        if artists != "-":
+            st.caption(f"Artisti: {artists}")
+
+        action_col, id_col = st.columns([1, 3])
+        with action_col:
+            if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
+                st.session_state["selected_event_id"] = event_id
+                st.info("Evento selezionato. Il dettaglio completo sara implementato nella prossima issue.")
+        with id_col:
+            if event_id:
+                st.code(event_id, language="text")
+
+
 def render_events_page() -> None:
-    render_placeholder(
-        "Eventi",
-        "Lista eventi con filtri principali.",
-        [
-            "GET /api/events?limit=10",
-            "GET /api/events?city=Milano&limit=5",
-            "GET /api/events/<event_id>",
-        ],
-    )
+    st.header("Eventi")
+
+    saved_city = st.session_state.get("events_city", "")
+    saved_limit = int(st.session_state.get("events_limit", 10))
+
+    with st.form("events-filter-form"):
+        city, limit, submit = st.columns([2, 1, 1])
+        with city:
+            city_filter = st.text_input("Citta", value=saved_city, placeholder="Milano")
+        with limit:
+            result_limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+        with submit:
+            st.write("")
+            st.write("")
+            submitted = st.form_submit_button("Cerca")
+
+    if submitted:
+        st.session_state["events_city"] = city_filter.strip()
+        st.session_state["events_limit"] = int(result_limit)
+
+    current_city = st.session_state.get("events_city", "")
+    current_limit = int(st.session_state.get("events_limit", 10))
+
+    try:
+        with st.spinner("Caricamento eventi..."):
+            events = list_events(limit=current_limit, city=current_city or None)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not events:
+        st.info("Nessun evento trovato con i filtri selezionati.")
+        return
+
+    st.caption(f"Risultati: {len(events)}")
+    if current_city:
+        st.caption(f"Filtro citta: {current_city}")
+
+    for event in events:
+        render_event_card(event)
 
 
 def render_venues_page() -> None:
