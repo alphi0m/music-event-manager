@@ -6,11 +6,24 @@ try:
         get_api_base_url,
         get_event_details,
         get_health,
+        get_ticket_details,
         list_events,
         list_nearby_venues,
+        list_user_tickets,
+        purchase_ticket,
     )
 except ModuleNotFoundError:
-    from api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events, list_nearby_venues
+    from api_client import (
+        ApiClientError,
+        get_api_base_url,
+        get_event_details,
+        get_health,
+        get_ticket_details,
+        list_events,
+        list_nearby_venues,
+        list_user_tickets,
+        purchase_ticket,
+    )
 
 
 PAGES = {
@@ -163,6 +176,31 @@ def get_coordinates(document: dict) -> tuple[float | None, float | None]:
         return None, None
 
     return float(longitude), float(latitude)
+
+
+def format_price(price: dict) -> str:
+    if not isinstance(price, dict):
+        return "-"
+
+    amount = price.get("amount")
+    currency = price.get("currency", "EUR")
+    if amount is None:
+        return "-"
+
+    return f"{amount} {currency}"
+
+
+def format_seat(seat_info: dict) -> str:
+    if not isinstance(seat_info, dict):
+        return "-"
+
+    parts = [
+        seat_info.get("section"),
+        seat_info.get("row"),
+        seat_info.get("seat"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return " / ".join(clean_parts) if clean_parts else "-"
 
 
 def get_available_tickets(event: dict) -> int | None:
@@ -419,15 +457,171 @@ def render_venues_page() -> None:
 
 
 def render_tickets_page() -> None:
-    render_placeholder(
-        "Ticket utente",
-        "Acquisto ticket e storico dei ticket di un utente demo.",
-        [
-            "POST /api/tickets/purchase",
-            "GET /api/tickets/<ticket_id>",
-            "GET /api/users/<user_id>/tickets?limit=10",
-        ],
-    )
+    st.header("Ticket utente")
+
+    purchase_tab, history_tab = st.tabs(["Acquisto", "Storico utente"])
+
+    with purchase_tab:
+        render_ticket_purchase_form()
+
+    with history_tab:
+        render_ticket_history()
+
+
+def render_ticket_purchase_form() -> None:
+    st.subheader("Acquisto ticket")
+
+    prepared_event_id = st.session_state.get("ticket_event_id", "")
+
+    with st.form("ticket-purchase-form"):
+        event_id = st.text_input("Event ID", value=str(prepared_event_id), placeholder="Z59rmIYnyZae6")
+        user_id = st.text_input("User ID", value="user_demo_001")
+        ticket_id = st.text_input("Ticket ID", placeholder="ticket_demo_999")
+
+        seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
+        with seat_col_1:
+            section = st.text_input("Sezione", value="A")
+        with seat_col_2:
+            row = st.text_input("Fila", value="1")
+        with seat_col_3:
+            seat = st.text_input("Posto", value="20")
+
+        submitted = st.form_submit_button("Acquista ticket")
+
+    if not submitted:
+        return
+
+    required_values = {
+        "event_id": event_id.strip(),
+        "user_id": user_id.strip(),
+        "ticket_id": ticket_id.strip(),
+        "section": section.strip(),
+        "row": row.strip(),
+        "seat": seat.strip(),
+    }
+    missing_fields = [field for field, value in required_values.items() if not value]
+
+    if missing_fields:
+        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
+        return
+
+    seat_info = {
+        "section": required_values["section"],
+        "row": required_values["row"],
+        "seat": required_values["seat"],
+    }
+
+    try:
+        with st.spinner("Acquisto ticket in corso..."):
+            ticket = purchase_ticket(
+                event_id=required_values["event_id"],
+                user_id=required_values["user_id"],
+                ticket_id=required_values["ticket_id"],
+                seat_info=seat_info,
+            )
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.success("Ticket acquistato correttamente.")
+    st.session_state["last_ticket_id"] = str(ticket.get("_id", required_values["ticket_id"]))
+    st.session_state["ticket_history_user_id"] = required_values["user_id"]
+    render_ticket_summary(ticket)
+
+
+def render_ticket_summary(ticket: dict) -> None:
+    ticket_id = str(ticket.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(ticket_id)
+        status_col, event_col, seat_col, price_col = st.columns(4)
+        status_col.metric("Stato", str(ticket.get("status", "-")))
+        event_col.metric("Evento", str(ticket.get("event_id", "-")))
+        seat_col.metric("Posto", format_seat(ticket.get("seat_info", {})))
+        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+
+        if ticket.get("purchased_at"):
+            st.caption(f"Acquistato: {ticket['purchased_at']}")
+
+
+def render_ticket_history() -> None:
+    st.subheader("Storico ticket")
+
+    saved_user_id = st.session_state.get("ticket_history_user_id", "user_demo_001")
+    saved_limit = int(st.session_state.get("ticket_history_limit", 10))
+
+    with st.form("ticket-history-form"):
+        user_col, limit_col, submit_col = st.columns([2, 1, 1])
+        with user_col:
+            user_id = st.text_input("User ID", value=str(saved_user_id), key="ticket-history-user-input")
+        with limit_col:
+            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+        with submit_col:
+            st.write("")
+            st.write("")
+            submitted = st.form_submit_button("Carica storico")
+
+    if submitted:
+        st.session_state["ticket_history_user_id"] = user_id.strip()
+        st.session_state["ticket_history_limit"] = int(limit)
+
+    current_user_id = str(st.session_state.get("ticket_history_user_id", "user_demo_001")).strip()
+    current_limit = int(st.session_state.get("ticket_history_limit", 10))
+
+    if not current_user_id:
+        st.error("User ID obbligatorio.")
+        return
+
+    try:
+        with st.spinner("Caricamento storico ticket..."):
+            tickets = list_user_tickets(current_user_id, limit=current_limit)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not tickets:
+        st.info("Nessun ticket trovato per questo utente.")
+        return
+
+    st.caption(f"Ticket trovati: {len(tickets)}")
+    for ticket in tickets:
+        render_ticket_history_card(ticket)
+
+
+def render_ticket_history_card(ticket: dict) -> None:
+    event = ticket.get("event", {}) if isinstance(ticket.get("event"), dict) else {}
+    venue = ticket.get("venue", {}) if isinstance(ticket.get("venue"), dict) else {}
+    ticket_id = str(ticket.get("_id", "-"))
+
+    with st.container(border=True):
+        st.subheader(str(event.get("title") or ticket.get("event_id") or "Evento non disponibile"))
+
+        status_col, date_col, venue_col, price_col = st.columns(4)
+        status_col.metric("Ticket", str(ticket.get("status", "-")))
+        date_col.metric("Data", str(event.get("date", "-")))
+        venue_col.metric("Venue", str(venue.get("name", "-")))
+        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+
+        detail_col, seat_col = st.columns([1, 3])
+        with detail_col:
+            if st.button("Dettaglio ticket", key=f"ticket-detail-{ticket_id}", disabled=ticket_id == "-"):
+                render_ticket_detail(ticket_id)
+        with seat_col:
+            city = get_nested_value(venue, ["address", "city"])
+            st.caption(f"Posto: {format_seat(ticket.get('seat_info', {}))} | Citta: {city}")
+            st.code(ticket_id, language="text")
+
+
+def render_ticket_detail(ticket_id: str) -> None:
+    try:
+        with st.spinner("Caricamento dettaglio ticket..."):
+            ticket = get_ticket_details(ticket_id)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.session_state["last_ticket_id"] = ticket_id
+    render_ticket_summary(ticket)
 
 
 def render_admin_page() -> None:

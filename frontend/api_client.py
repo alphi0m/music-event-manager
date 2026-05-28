@@ -70,3 +70,27 @@ def list_nearby_venues(
     }
     payload = request_json("GET", "/api/venues/nearby", params=params)
     return payload if isinstance(payload, list) else []
+
+
+def purchase_ticket(event_id: str, user_id: str, ticket_id: str, seat_info: dict[str, Any]) -> dict[str, Any]:
+    payload = request_json(
+        "POST",
+        "/api/tickets/purchase",
+        json={
+            "event_id": event_id,
+            "user_id": user_id,
+            "ticket_id": ticket_id,
+            "seat_info": seat_info,
+        },
+    )
+    return payload if isinstance(payload, dict) else {}
+
+
+def get_ticket_details(ticket_id: str) -> dict[str, Any]:
+    payload = request_json("GET", f"/api/tickets/{ticket_id}")
+    return payload if isinstance(payload, dict) else {}
+
+
+def list_user_tickets(user_id: str, limit: int = 10) -> list[dict[str, Any]]:
+    payload = request_json("GET", f"/api/users/{user_id}/tickets", params={"limit": limit})
+    return payload if isinstance(payload, list) else []
