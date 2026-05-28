@@ -40,6 +40,7 @@ Le relazioni vengono gestite tramite referencing e tramite operazioni di aggrega
 - MongoDB  
 - Python
 - Flask
+- Streamlit
 - Aggregation Framework  
 - Indici:
   - 2dsphere (geo-spaziali)
@@ -59,6 +60,7 @@ music-event-manager/
 │   ├── indexes/        # Creazione indici  
 │   ├── seed/           # Dati iniziali  
 │   └── queries/        # Query (CRUD, GEO, Aggregation)  
+├── frontend/           # Interfaccia Streamlit
 ├── dataset/            # Dataset utilizzati  
 ├── report/             # Relazione finale  
 
@@ -157,6 +159,21 @@ Avvia il backend locale:
 
 ```bash
 python3 -m api.app
+```
+
+### Avviare il frontend Streamlit
+
+In un secondo terminale, con il backend Flask gia avviato:
+
+```bash
+streamlit run frontend/app.py
+```
+
+Di default il frontend chiama `http://127.0.0.1:5000`.
+Per usare un backend diverso:
+
+```bash
+MUSIC_EVENT_API_URL=http://127.0.0.1:5000 streamlit run frontend/app.py
 ```
 
 Verifica lo stato del servizio:
