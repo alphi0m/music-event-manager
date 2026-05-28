@@ -1,9 +1,9 @@
 import streamlit as st
 
 try:
-    from frontend.api_client import ApiClientError, get_api_base_url, get_health, list_events
+    from frontend.api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events
 except ModuleNotFoundError:
-    from api_client import ApiClientError, get_api_base_url, get_health, list_events
+    from api_client import ApiClientError, get_api_base_url, get_event_details, get_health, list_events
 
 
 PAGES = {
@@ -117,6 +117,31 @@ def get_event_venue(event: dict) -> str:
     return get_nested_value(event, ["venue", "name"])
 
 
+def get_event_address(event: dict) -> str:
+    address = event.get("venue", {}).get("address", {})
+    if not isinstance(address, dict):
+        return "-"
+
+    parts = [
+        address.get("street") or address.get("line1"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(part) for part in parts if part]
+    return ", ".join(clean_parts) if clean_parts else "-"
+
+
+def get_available_tickets(event: dict) -> int | None:
+    tickets = event.get("available_tickets")
+    return tickets if isinstance(tickets, int) else None
+
+
+def is_event_buyable(event: dict) -> bool:
+    available_tickets = get_available_tickets(event)
+    return get_event_status(event).lower() == "onsale" and (available_tickets is None or available_tickets > 0)
+
+
 def render_event_card(event: dict) -> None:
     event_id = str(event.get("_id", ""))
     title = get_event_title(event)
@@ -144,14 +169,88 @@ def render_event_card(event: dict) -> None:
         with action_col:
             if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
                 st.session_state["selected_event_id"] = event_id
-                st.info("Evento selezionato. Il dettaglio completo sara implementato nella prossima issue.")
+                st.rerun()
         with id_col:
             if event_id:
                 st.code(event_id, language="text")
 
 
+def render_artist_details(event: dict) -> None:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        st.info("Nessun artista associato a questo evento.")
+        return
+
+    for artist in artists:
+        if not isinstance(artist, dict):
+            continue
+
+        with st.container(border=True):
+            st.write(artist.get("name", "Artista senza nome"))
+            genres = artist.get("genres")
+            if isinstance(genres, list) and genres:
+                st.caption(", ".join(str(genre) for genre in genres))
+
+
+def render_event_detail(event_id: str) -> None:
+    if st.button("Torna alla lista eventi"):
+        st.session_state.pop("selected_event_id", None)
+        st.rerun()
+
+    try:
+        with st.spinner("Caricamento dettaglio evento..."):
+            event = get_event_details(event_id)
+    except ApiClientError as error:
+        if error.status_code == 404:
+            st.error("Evento non trovato.")
+        else:
+            st.error(str(error))
+        return
+
+    title = get_event_title(event)
+    status = get_event_status(event)
+
+    st.header(title)
+    st.caption(event_id)
+
+    status_col, date_col, tickets_col, genre_col = st.columns(4)
+    status_col.metric("Stato", status)
+    date_col.metric("Data", str(event.get("date") or "-"))
+    tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
+    genre_col.metric("Genere", str(event.get("genre") or "-"))
+
+    if is_event_buyable(event):
+        st.success("Evento acquistabile.")
+    elif status.lower() in {"offsale", "cancelled"}:
+        st.warning("Evento non acquistabile.")
+    else:
+        st.info("Stato evento da verificare.")
+
+    st.subheader("Venue")
+    venue_col, city_col = st.columns(2)
+    venue_col.write(get_event_venue(event))
+    city_col.write(get_event_city(event))
+    st.caption(get_event_address(event))
+
+    st.subheader("Artisti")
+    render_artist_details(event)
+
+    st.subheader("Acquisto")
+    if is_event_buyable(event):
+        if st.button("Prepara acquisto ticket"):
+            st.session_state["ticket_event_id"] = event_id
+            st.success("Evento salvato per il flusso ticket.")
+    else:
+        st.info("Il ticket non puo essere acquistato per lo stato corrente dell'evento.")
+
+
 def render_events_page() -> None:
     st.header("Eventi")
+
+    selected_event_id = st.session_state.get("selected_event_id")
+    if selected_event_id:
+        render_event_detail(str(selected_event_id))
+        return
 
     saved_city = st.session_state.get("events_city", "")
     saved_limit = int(st.session_state.get("events_limit", 10))

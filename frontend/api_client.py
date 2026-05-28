@@ -49,3 +49,8 @@ def list_events(limit: int = 10, city: str | None = None) -> list[dict[str, Any]
 
     payload = request_json("GET", "/api/events", params=params)
     return payload if isinstance(payload, list) else []
+
+
+def get_event_details(event_id: str) -> dict[str, Any]:
+    payload = request_json("GET", f"/api/events/{event_id}")
+    return payload if isinstance(payload, dict) else {}
