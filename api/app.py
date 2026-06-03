@@ -4,12 +4,14 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 from api.serialization import serialize_document
 from database.config import DB_NAME, get_client, get_database
 from database.queries.crud_queries import (
+    add_favorite,
     create_user,
     delete_user,
     delete_ticket,
     get_event,
     get_user,
     get_ticket_details,
+    list_user_favorites,
     list_user_ticket_history,
     list_users,
     update_event_poster,
@@ -468,6 +470,59 @@ def create_app() -> Flask:
 
             tickets = list_user_ticket_history(db, user_id, limit=limit)
             return jsonify(serialize_document(list(tickets)))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.get("/api/users/<user_id>/favorites")
+    def list_api_user_favorites(user_id: str):
+        limit, error_response = parse_limit()
+        if error_response:
+            return error_response
+        assert limit is not None
+
+        try:
+            db = get_database()
+            if get_user(db, user_id) is None:
+                return api_error("User not found.", 404)
+
+            favorites = list_user_favorites(db, user_id, limit=limit)
+            return jsonify(serialize_document(list(favorites)))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.post("/api/users/<user_id>/favorites")
+    def add_api_user_favorite(user_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+        assert body is not None
+
+        validation_error = validate_required_fields(body, {"event_id"})
+        if validation_error:
+            return validation_error
+
+        try:
+            db = get_database()
+            if get_event(db, body["event_id"]) is None:
+                return api_error("Event not found.", 404)
+
+            user = add_favorite(db, user_id, body["event_id"])
+            if user is None:
+                return api_error("User not found.", 404)
+
+            return jsonify(serialize_user(user)), 200
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.delete("/api/users/<user_id>/favorites/<event_id>")
+    def remove_api_user_favorite(user_id: str, event_id: str):
+        try:
+            db = get_database()
+            user = remove_favorite(db, user_id, event_id)
+            if user is None:
+                return api_error("User not found.", 404)
+
+            return jsonify(serialize_user(user)), 200
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
 

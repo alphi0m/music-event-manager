@@ -40,6 +40,10 @@ def update_user_fields(db, user_id: str, updates: dict):
     )
 
 
+def update_user_email(db, user_id: str, email: str):
+    return update_user_fields(db, user_id, {"email": email})
+
+
 def delete_user(db, user_id: str):
     return db.Users.delete_one({"_id": user_id})
 
@@ -166,3 +170,61 @@ def update_ticket_status(db, ticket_id: str, status: str):
 
 def delete_ticket(db, ticket_id: str):
     return db.Tickets.delete_one({"_id": ticket_id})
+
+
+def add_favorite(db, user_id: str, event_id: str):
+    return db.Users.find_one_and_update(
+        {"_id": user_id},
+        {"$addToSet": {"favorites": event_id}},
+        return_document=ReturnDocument.AFTER,
+    )
+
+
+def remove_favorite(db, user_id: str, event_id: str):
+    return db.Users.find_one_and_update(
+        {"_id": user_id},
+        {"$pull": {"favorites": event_id}},
+        return_document=ReturnDocument.AFTER,
+    )
+
+
+def list_user_favorites(db, user_id: str, limit: int = 20):
+    return db.Users.aggregate(
+        [
+            {"$match": {"_id": user_id}},
+            {"$unwind": {"path": "$favorites", "preserveNullAndEmptyArrays": False}},
+            {"$limit": limit},
+            {
+                "$lookup": {
+                    "from": "Events",
+                    "localField": "favorites",
+                    "foreignField": "_id",
+                    "as": "event",
+                }
+            },
+            {"$unwind": {"path": "$event", "preserveNullAndEmptyArrays": True}},
+            {
+                "$lookup": {
+                    "from": "Venues",
+                    "localField": "event.venue_id",
+                    "foreignField": "_id",
+                    "as": "venue",
+                }
+            },
+            {"$unwind": {"path": "$venue", "preserveNullAndEmptyArrays": True}},
+            {
+                "$project": {
+                    "_id": "$event._id",
+                    "title": "$event.title",
+                    "date": "$event.date",
+                    "status": "$event.status",
+                    "genre": "$event.genre",
+                    "available_tickets": "$event.available_tickets",
+                    "venue": {
+                        "name": "$venue.name",
+                        "address": "$venue.address",
+                    },
+                }
+            },
+        ]
+    )
