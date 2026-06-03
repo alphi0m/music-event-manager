@@ -54,10 +54,33 @@ COLLECTIONS = {
                 "venue_id": {"bsonType": ["string", "null"]},
                 "date": {"bsonType": "date"},
                 "status": {"bsonType": "string"},
+                "poster_url": {"bsonType": ["string", "null"]},
                 "price_tiers": {"bsonType": "object"},
                 "setlist": {"bsonType": "array", "items": {"bsonType": "string"}},
                 "total_tickets": {"bsonType": ["int", "long"]},
                 "available_tickets": {"bsonType": ["int", "long"]},
+                "artists": {
+                    "bsonType": "array",
+                    "items": {
+                        "bsonType": "object",
+                        "required": ["name"],
+                        "properties": {
+                            "name": {"bsonType": "string"}
+                        }
+                    }
+                },
+                "venue": {
+                    "bsonType": ["object", "null"],
+                    "properties": {
+                        "name": {"bsonType": "string"},
+                        "address": {
+                            "bsonType": "object",
+                            "properties": {
+                                "city": {"bsonType": "string"}
+                            }
+                        }
+                    }
+                }
             },
         }
     },
@@ -127,6 +150,8 @@ def create_indexes(db) -> None:
     db.Events.create_index([("date", ASCENDING), ("status", ASCENDING)], name="idx_events_date_status")
     db.Events.create_index([("artist_ids", ASCENDING)], name="idx_events_artist_ids")
     db.Events.create_index([("venue_id", ASCENDING)], name="idx_events_venue_id")
+    db.Events.create_index([("artists.name", ASCENDING)], name="idx_events_artists_name")
+    db.Events.create_index([("venue.address.city", ASCENDING)], name="idx_events_venue_city")
 
     db.Users.create_index([("username", ASCENDING)], unique=True, name="ux_users_username")
     db.Users.create_index([("email", ASCENDING)], unique=True, name="ux_users_email")

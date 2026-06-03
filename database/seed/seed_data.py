@@ -13,7 +13,11 @@ def main() -> None:
 
     artists = [map_artist(item) for item in read_json(DATASET_DIR / "artists.json")]
     venues = [map_venue(item) for item in read_json(DATASET_DIR / "venues.json")]
-    events = [map_event(item) for item in read_json(DATASET_DIR / "events.json")]
+
+    artist_dict = {a["_id"]: a for a in artists}
+    venue_dict = {v["_id"]: v for v in venues}
+
+    events = [map_event(item, artist_dict, venue_dict) for item in read_json(DATASET_DIR / "events.json")]
     users = build_demo_users(events)
     tickets = build_demo_tickets(events, users)
 
@@ -85,12 +89,33 @@ def map_venue(item: dict) -> dict:
     }
 
 
-def map_event(item: dict) -> dict:
+def map_event(item: dict, artist_dict: dict, venue_dict: dict) -> dict:
     price = item.get("price") or {}
     min_price = price.get("min") or 25
     max_price = price.get("max") or max(min_price, 80)
     currency = price.get("currency") or "EUR"
     total_tickets = estimate_total_tickets(item["_id"])
+    images = item.get("images", [])
+
+    # Denormalized artists details
+    event_artists = []
+    for a_id in item.get("artist_ids", []):
+        if a_id in artist_dict:
+            event_artists.append({
+                "name": artist_dict[a_id]["name"]
+            })
+
+    # Denormalized venue details
+    event_venue = None
+    v_id = item.get("venue_id")
+    if v_id in venue_dict:
+        v_doc = venue_dict[v_id]
+        event_venue = {
+            "name": v_doc["name"],
+            "address": {
+                "city": v_doc["address"]["city"]
+            }
+        }
 
     return {
         "_id": item["_id"],
@@ -99,6 +124,7 @@ def map_event(item: dict) -> dict:
         "venue_id": item.get("venue_id"),
         "date": parse_event_datetime(item.get("date"), item.get("time")),
         "status": normalize_status(item.get("status")),
+        "poster_url": pick_poster_url(images),
         "price_tiers": {
             "standard": {
                 "min": float(min_price),
@@ -109,14 +135,41 @@ def map_event(item: dict) -> dict:
         "setlist": [],
         "genre": item.get("genre"),
         "sub_genre": item.get("sub_genre"),
-        "images": item.get("images", []),
+        "images": images,
         "total_tickets": total_tickets,
         "available_tickets": total_tickets,
         "source": item.get("source", "ticketmaster"),
         "external_links": {
             "ticketmaster": item.get("ticketmaster_url"),
         },
+        "artists": event_artists,
+        "venue": event_venue,
     }
+
+
+def pick_poster_url(images: list[dict]) -> str | None:
+    """Select the best image URL to use as event poster.
+
+    Prefers 16:9 ratio images with the largest width, then falls back
+    to any image with the largest width.
+    """
+    if not images:
+        return None
+
+    best_16_9 = sorted(
+        [img for img in images if isinstance(img, dict) and img.get("ratio") == "16_9"],
+        key=lambda img: img.get("width", 0),
+        reverse=True,
+    )
+    if best_16_9:
+        return best_16_9[0].get("url")
+
+    best_any = sorted(
+        [img for img in images if isinstance(img, dict) and img.get("url")],
+        key=lambda img: img.get("width", 0),
+        reverse=True,
+    )
+    return best_any[0].get("url") if best_any else None
 
 
 def parse_event_datetime(local_date: str | None, local_time: str | None) -> datetime:
