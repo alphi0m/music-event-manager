@@ -9,6 +9,7 @@ try:
         get_health,
         get_ticket_details,
         list_events,
+        list_event_genres,
         list_nearby_venues,
         list_user_favorites,
         list_user_tickets,
@@ -26,6 +27,7 @@ except ModuleNotFoundError:
         get_health,
         get_ticket_details,
         list_events,
+        list_event_genres,
         list_nearby_venues,
         list_user_favorites,
         list_user_tickets,
@@ -418,7 +420,7 @@ def render_event_card(event: dict) -> None:
             if artists != "-":
                 st.caption(f"Artisti: {artists}")
 
-        action_col, fav_col, id_col = st.columns([1, 1, 2])
+        action_col, id_col = st.columns([1, 3])
         with action_col:
             if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
                 st.session_state["selected_event_id"] = event_id
@@ -508,6 +510,8 @@ def render_event_detail(event_id: str) -> None:
 
 
 def render_events_page() -> None:
+    import datetime
+
     st.header("Eventi")
 
     selected_event_id = st.session_state.get("selected_event_id")
@@ -515,30 +519,123 @@ def render_events_page() -> None:
         render_event_detail(str(selected_event_id))
         return
 
+    # Recupera generi per il dropdown
+    try:
+        genres_data = list_event_genres()
+        genres = ["Tutti"] + [g["_id"] for g in genres_data if g.get("_id")]
+    except Exception:
+        genres = ["Tutti"]
+
     saved_city = st.session_state.get("events_city", "")
+    saved_artist = st.session_state.get("events_artist", "")
+    saved_genre = st.session_state.get("events_genre", "Tutti")
     saved_limit = int(st.session_state.get("events_limit", 10))
 
+    # Costruisci i valori di default delle date
+    default_date_val = []
+    if st.session_state.get("events_date_from"):
+        try:
+            d_from = datetime.datetime.fromisoformat(st.session_state["events_date_from"]).date()
+            default_date_val.append(d_from)
+        except ValueError:
+            pass
+    if st.session_state.get("events_date_to"):
+        try:
+            d_to = datetime.datetime.fromisoformat(st.session_state["events_date_to"]).date()
+            default_date_val.append(d_to)
+        except ValueError:
+            pass
+
     with st.form("events-filter-form"):
-        city, limit, submit = st.columns([2, 1, 1])
-        with city:
-            city_filter = st.text_input("Citta", value=saved_city, placeholder="Milano")
-        with limit:
+        col_city, col_artist, col_genre = st.columns([1, 1, 1])
+        with col_city:
+            city_filter = st.text_input("Città", value=saved_city, placeholder="Milano, Roma...")
+        with col_artist:
+            artist_filter = st.text_input("Artista", value=saved_artist, placeholder="Coldplay, Muse...")
+        with col_genre:
+            default_index = 0
+            if saved_genre in genres:
+                default_index = genres.index(saved_genre)
+            genre_filter = st.selectbox("Genere", options=genres, index=default_index)
+
+        col_dates, col_limit, col_submit = st.columns([2, 1, 1])
+        with col_dates:
+            date_range = st.date_input(
+                "Intervallo date",
+                value=default_date_val,
+                help="Seleziona una data di inizio e una di fine",
+            )
+        with col_limit:
             result_limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
-        with submit:
+        with col_submit:
             st.write("")
             st.write("")
-            submitted = st.form_submit_button("Cerca")
+            submitted = st.form_submit_button("🔍 Cerca con Smart Finder", use_container_width=True)
 
     if submitted:
         st.session_state["events_city"] = city_filter.strip()
+        st.session_state["events_artist"] = artist_filter.strip()
+        st.session_state["events_genre"] = genre_filter
         st.session_state["events_limit"] = int(result_limit)
 
+        date_from_val = None
+        date_to_val = None
+        if isinstance(date_range, (list, tuple)):
+            if len(date_range) >= 1:
+                date_from_val = date_range[0].isoformat()
+            if len(date_range) == 2:
+                date_to_val = date_range[1].isoformat()
+        st.session_state["events_date_from"] = date_from_val
+        st.session_state["events_date_to"] = date_to_val
+        st.rerun()
+
     current_city = st.session_state.get("events_city", "")
+    current_artist = st.session_state.get("events_artist", "")
+    current_genre = st.session_state.get("events_genre", "Tutti")
+    current_date_from = st.session_state.get("events_date_from", None)
+    current_date_to = st.session_state.get("events_date_to", None)
     current_limit = int(st.session_state.get("events_limit", 10))
+
+    has_active_filters = (
+        current_city or current_artist or current_genre != "Tutti" or current_date_from or current_date_to
+    )
+
+    if has_active_filters:
+        cols = st.columns([5, 1])
+        with cols[0]:
+            badges = []
+            if current_city:
+                badges.append(f"📍 Città: **{current_city}**")
+            if current_artist:
+                badges.append(f"🎸 Artista: **{current_artist}**")
+            if current_genre != "Tutti":
+                badges.append(f"🎵 Genere: **{current_genre}**")
+            if current_date_from:
+                if current_date_to:
+                    badges.append(f"📅 Date: **{current_date_from}** a **{current_date_to}**")
+                else:
+                    badges.append(f"📅 Da: **{current_date_from}**")
+            st.markdown("Filtri attivi: " + " | ".join(badges))
+        with cols[1]:
+            if st.button("Resetta filtri 🗑️", use_container_width=True):
+                st.session_state["events_city"] = ""
+                st.session_state["events_artist"] = ""
+                st.session_state["events_genre"] = "Tutti"
+                st.session_state["events_date_from"] = None
+                st.session_state["events_date_to"] = None
+                st.session_state["events_limit"] = 10
+                st.rerun()
 
     try:
         with st.spinner("Caricamento eventi..."):
-            events = list_events(limit=current_limit, city=current_city or None)
+            events = list_events(
+                limit=current_limit,
+                city=current_city or None,
+                artist=current_artist or None,
+                genre=None if current_genre == "Tutti" else current_genre,
+                date_from=current_date_from,
+                date_to=current_date_to,
+            )
     except ApiClientError as error:
         st.error(str(error))
         return
@@ -547,9 +644,7 @@ def render_events_page() -> None:
         st.info("Nessun evento trovato con i filtri selezionati.")
         return
 
-    st.caption(f"Risultati: {len(events)}")
-    if current_city:
-        st.caption(f"Filtro citta: {current_city}")
+    st.caption(f"Risultati trovati: {len(events)}")
 
     for event in events:
         render_event_card(event)

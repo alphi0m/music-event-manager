@@ -24,6 +24,7 @@ from database.queries.event_queries import (
     find_event_details_by_id,
     find_events_by_city,
     find_events_with_details,
+    search_events,
 )
 from database.queries.geo_queries import find_nearby_venues
 from database.tickets.purchase_ticket import purchase_ticket
@@ -178,13 +179,22 @@ def create_app() -> Flask:
         assert limit is not None
 
         city = request.args.get("city")
+        artist = request.args.get("artist")
+        genre = request.args.get("genre")
+        date_from = request.args.get("date_from")
+        date_to = request.args.get("date_to")
 
         try:
             db = get_database()
-            if city:
-                events = find_events_by_city(db, city, limit=limit)
-            else:
-                events = find_events_with_details(db, limit=limit)
+            events = search_events(
+                db,
+                artist=artist or None,
+                genre=genre or None,
+                date_from=date_from or None,
+                date_to=date_to or None,
+                city=city or None,
+                limit=limit,
+            )
 
             return jsonify(serialize_document(list(events)))
         except PyMongoError as error:
