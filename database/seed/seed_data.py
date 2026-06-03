@@ -13,7 +13,11 @@ def main() -> None:
 
     artists = [map_artist(item) for item in read_json(DATASET_DIR / "artists.json")]
     venues = [map_venue(item) for item in read_json(DATASET_DIR / "venues.json")]
-    events = [map_event(item) for item in read_json(DATASET_DIR / "events.json")]
+
+    artist_dict = {a["_id"]: a for a in artists}
+    venue_dict = {v["_id"]: v for v in venues}
+
+    events = [map_event(item, artist_dict, venue_dict) for item in read_json(DATASET_DIR / "events.json")]
     users = build_demo_users(events)
     tickets = build_demo_tickets(events, users)
 
@@ -85,13 +89,33 @@ def map_venue(item: dict) -> dict:
     }
 
 
-def map_event(item: dict) -> dict:
+def map_event(item: dict, artist_dict: dict, venue_dict: dict) -> dict:
     price = item.get("price") or {}
     min_price = price.get("min") or 25
     max_price = price.get("max") or max(min_price, 80)
     currency = price.get("currency") or "EUR"
     total_tickets = estimate_total_tickets(item["_id"])
     images = item.get("images", [])
+
+    # Denormalized artists details
+    event_artists = []
+    for a_id in item.get("artist_ids", []):
+        if a_id in artist_dict:
+            event_artists.append({
+                "name": artist_dict[a_id]["name"]
+            })
+
+    # Denormalized venue details
+    event_venue = None
+    v_id = item.get("venue_id")
+    if v_id in venue_dict:
+        v_doc = venue_dict[v_id]
+        event_venue = {
+            "name": v_doc["name"],
+            "address": {
+                "city": v_doc["address"]["city"]
+            }
+        }
 
     return {
         "_id": item["_id"],
@@ -118,6 +142,8 @@ def map_event(item: dict) -> dict:
         "external_links": {
             "ticketmaster": item.get("ticketmaster_url"),
         },
+        "artists": event_artists,
+        "venue": event_venue,
     }
 
 

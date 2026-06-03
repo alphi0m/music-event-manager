@@ -4,23 +4,6 @@ def find_events_with_details(db, limit: int = 10):
             {"$sort": {"date": 1}},
             {"$limit": limit},
             {
-                "$lookup": {
-                    "from": "Artists",
-                    "localField": "artist_ids",
-                    "foreignField": "_id",
-                    "as": "artists",
-                }
-            },
-            {
-                "$lookup": {
-                    "from": "Venues",
-                    "localField": "venue_id",
-                    "foreignField": "_id",
-                    "as": "venue",
-                }
-            },
-            {"$unwind": {"path": "$venue", "preserveNullAndEmptyArrays": True}},
-            {
                 "$project": {
                     "title": 1,
                     "date": 1,
@@ -86,15 +69,6 @@ def find_event_details_by_id(db, event_id: str):
 def find_events_by_city(db, city: str, limit: int = 10):
     return db.Events.aggregate(
         [
-            {
-                "$lookup": {
-                    "from": "Venues",
-                    "localField": "venue_id",
-                    "foreignField": "_id",
-                    "as": "venue",
-                }
-            },
-            {"$unwind": "$venue"},
             {"$match": {"venue.address.city": {"$regex": f"^{city}$", "$options": "i"}}},
             {"$sort": {"date": 1}},
             {"$limit": limit},
@@ -115,19 +89,19 @@ def search_events(
     """Search events with optional filters combined dynamically.
 
     Filters:
-        artist: partial match (case-insensitive regex) on joined artist name
+        artist: partial match (case-insensitive regex) on denormalized artist name
         genre: exact match (case-insensitive) on event genre field
         date_from / date_to: ISO date strings for date range filtering
-        city: partial match (case-insensitive regex) on joined venue city
+        city: partial match (case-insensitive regex) on denormalized venue city
     """
     from datetime import datetime, time, timezone
 
     pipeline: list[dict] = []
 
-    # Pre-match on event-level fields before $lookup for better performance
-    pre_match: dict = {}
+    # Match all fields directly on the Events collection
+    match_criteria: dict = {}
     if genre:
-        pre_match["genre"] = {"$regex": f"^{genre}$", "$options": "i"}
+        match_criteria["genre"] = {"$regex": f"^{genre}$", "$options": "i"}
     if date_from or date_to:
         date_filter: dict = {}
         if date_from:
@@ -137,43 +111,16 @@ def search_events(
             if parsed_to.time() == time.min:
                 parsed_to = datetime.combine(parsed_to.date(), time.max)
             date_filter["$lte"] = parsed_to.replace(tzinfo=timezone.utc)
-        pre_match["date"] = date_filter
-    if pre_match:
-        pipeline.append({"$match": pre_match})
-
-    # Lookups
-    pipeline.extend(
-        [
-            {
-                "$lookup": {
-                    "from": "Artists",
-                    "localField": "artist_ids",
-                    "foreignField": "_id",
-                    "as": "artists",
-                }
-            },
-            {
-                "$lookup": {
-                    "from": "Venues",
-                    "localField": "venue_id",
-                    "foreignField": "_id",
-                    "as": "venue",
-                }
-            },
-            {"$unwind": {"path": "$venue", "preserveNullAndEmptyArrays": True}},
-        ]
-    )
-
-    # Post-lookup match on joined fields
-    post_match: dict = {}
+        match_criteria["date"] = date_filter
     if artist:
-        post_match["artists.name"] = {"$regex": artist, "$options": "i"}
+        match_criteria["artists.name"] = {"$regex": artist, "$options": "i"}
     if city:
-        post_match["venue.address.city"] = {"$regex": f"^{city}$", "$options": "i"}
-    if post_match:
-        pipeline.append({"$match": post_match})
+        match_criteria["venue.address.city"] = {"$regex": f"^{city}$", "$options": "i"}
 
-    # Sort, limit, project
+    if match_criteria:
+        pipeline.append({"$match": match_criteria})
+
+    # Sort, limit, project directly from Events
     pipeline.extend(
         [
             {"$sort": {"date": 1}},
