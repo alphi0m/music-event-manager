@@ -146,3 +146,38 @@ def get_admin_sales_stats(admin_user_id: str) -> dict[str, Any]:
     payload = request_json("GET", "/api/admin/stats/sales", params={"admin_user_id": admin_user_id})
     return payload if isinstance(payload, dict) else {}
 
+
+def list_user_notifications(user_id: str) -> dict[str, Any]:
+    payload = request_json("GET", f"/api/users/{user_id}/notifications")
+    return payload if isinstance(payload, dict) else {"notifications": [], "unread_count": 0}
+
+
+def mark_notification_read(user_id: str, notification_id: str) -> dict[str, Any]:
+    payload = request_json("PATCH", f"/api/users/{user_id}/notifications/{notification_id}/read")
+    return payload if isinstance(payload, dict) else {}
+
+
+def delete_admin_event(event_id: str, admin_user_id: str) -> dict[str, Any]:
+    payload = request_json("DELETE", f"/api/admin/events/{event_id}", params={"admin_user_id": admin_user_id})
+    return payload if isinstance(payload, dict) else {}
+
+
+def list_users(limit: int = 10) -> list[dict[str, Any]]:
+    payload = request_json("GET", "/api/users", params={"limit": limit})
+    return payload if isinstance(payload, list) else []
+
+
+def add_favorite(user_id: str, event_id: str) -> dict[str, Any]:
+    payload = request_json("POST", f"/api/users/{user_id}/favorites/{event_id}")
+    return payload if isinstance(payload, dict) else {}
+
+
+def remove_favorite(user_id: str, event_id: str) -> dict[str, Any]:
+    payload = request_json("DELETE", f"/api/users/{user_id}/favorites/{event_id}")
+    return payload if isinstance(payload, dict) else {}
+
+
+def list_user_favorites(user_id: str, limit: int = 50) -> list[dict[str, Any]]:
+    payload = request_json("GET", f"/api/users/{user_id}/favorites", params={"limit": limit})
+    return payload if isinstance(payload, list) else []
+

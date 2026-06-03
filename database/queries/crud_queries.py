@@ -28,10 +28,6 @@ def list_users(db, limit: int = 10):
     ).sort("username", 1).limit(limit)
 
 
-def update_user_email(db, user_id: str, email: str):
-    return update_user_fields(db, user_id, {"email": email})
-
-
 def update_user_fields(db, user_id: str, updates: dict):
     return db.Users.find_one_and_update(
         {"_id": user_id},
@@ -228,3 +224,33 @@ def list_user_favorites(db, user_id: str, limit: int = 20):
             },
         ]
     )
+
+
+def create_notification(db, notification_id: str, user_id: str, event_id: str, message: str, type_val: str):
+    notification = {
+        "_id": notification_id,
+        "user_id": user_id,
+        "event_id": event_id,
+        "message": message,
+        "type": type_val,
+        "read": False,
+        "created_at": datetime.now(timezone.utc),
+    }
+    db.Notifications.insert_one(notification)
+    return notification
+
+
+def list_user_notifications(db, user_id: str, limit: int = 20):
+    return db.Notifications.find({"user_id": user_id}).sort("created_at", -1).limit(limit)
+
+
+def mark_notification_as_read(db, notification_id: str):
+    return db.Notifications.find_one_and_update(
+        {"_id": notification_id},
+        {"$set": {"read": True}},
+        return_document=ReturnDocument.AFTER,
+    )
+
+
+def count_unread_notifications(db, user_id: str) -> int:
+    return db.Notifications.count_documents({"user_id": user_id, "read": False})
