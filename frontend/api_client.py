@@ -42,12 +42,32 @@ def get_health() -> dict[str, Any]:
     return payload if isinstance(payload, dict) else {}
 
 
-def list_events(limit: int = 10, city: str | None = None) -> list[dict[str, Any]]:
+def list_events(
+    limit: int = 10,
+    city: str | None = None,
+    artist: str | None = None,
+    genre: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> list[dict[str, Any]]:
     params: dict[str, Any] = {"limit": limit}
     if city:
         params["city"] = city
+    if artist:
+        params["artist"] = artist
+    if genre:
+        params["genre"] = genre
+    if date_from:
+        params["date_from"] = date_from
+    if date_to:
+        params["date_to"] = date_to
 
     payload = request_json("GET", "/api/events", params=params)
+    return payload if isinstance(payload, list) else []
+
+
+def list_event_genres() -> list[dict[str, Any]]:
+    payload = request_json("GET", "/api/events/genres")
     return payload if isinstance(payload, list) else []
 
 
@@ -106,3 +126,13 @@ def update_event_status(event_id: str, admin_user_id: str, status: str) -> dict[
         },
     )
     return payload if isinstance(payload, dict) else {}
+
+
+def update_event_poster(event_id: str, poster_url: str | None) -> dict[str, Any]:
+    payload = request_json(
+        "PATCH",
+        f"/api/events/{event_id}/poster",
+        json={"poster_url": poster_url},
+    )
+    return payload if isinstance(payload, dict) else {}
+
