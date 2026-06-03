@@ -12,6 +12,7 @@ from database.queries.crud_queries import (
     get_ticket_details,
     list_user_ticket_history,
     list_users,
+    update_event_poster,
     update_event_status,
     update_ticket_status,
     update_user_fields,
@@ -21,6 +22,7 @@ from database.queries.event_queries import (
     find_event_details_by_id,
     find_events_by_city,
     find_events_with_details,
+    search_events,
 )
 from database.queries.geo_queries import find_nearby_venues
 from database.tickets.purchase_ticket import purchase_ticket
@@ -175,13 +177,22 @@ def create_app() -> Flask:
         assert limit is not None
 
         city = request.args.get("city")
+        artist = request.args.get("artist")
+        genre = request.args.get("genre")
+        date_from = request.args.get("date_from")
+        date_to = request.args.get("date_to")
 
         try:
             db = get_database()
-            if city:
-                events = find_events_by_city(db, city, limit=limit)
-            else:
-                events = find_events_with_details(db, limit=limit)
+            events = search_events(
+                db,
+                artist=artist or None,
+                genre=genre or None,
+                date_from=date_from or None,
+                date_to=date_to or None,
+                city=city or None,
+                limit=limit,
+            )
 
             return jsonify(serialize_document(list(events)))
         except PyMongoError as error:
@@ -476,6 +487,30 @@ def create_app() -> Flask:
                 return api_error("Event not found.", 404)
 
             event = update_event_status(db, event_id, status)
+            return jsonify(serialize_document(event))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.patch("/api/events/<event_id>/poster")
+    def update_api_event_poster(event_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+        assert body is not None
+
+        poster_url = body.get("poster_url")
+        if poster_url is not None and not isinstance(poster_url, str):
+            return api_error("Field 'poster_url' must be a string or null.", 400)
+
+        if isinstance(poster_url, str) and not poster_url.strip():
+            return api_error("Field 'poster_url' cannot be empty.", 400)
+
+        try:
+            db = get_database()
+            event = update_event_poster(db, event_id, poster_url)
+            if event is None:
+                return api_error("Event not found.", 404)
+
             return jsonify(serialize_document(event))
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
