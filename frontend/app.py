@@ -3,13 +3,16 @@ import streamlit as st
 try:
     from frontend.api_client import (
         ApiClientError,
+        add_favorite,
         get_api_base_url,
         get_event_details,
         get_health,
         get_ticket_details,
         list_events,
         list_nearby_venues,
+        list_user_favorites,
         list_user_tickets,
+        list_users,
         purchase_ticket,
         update_event_poster,
         update_event_status,
@@ -17,13 +20,16 @@ try:
 except ModuleNotFoundError:
     from api_client import (
         ApiClientError,
+        add_favorite,
         get_api_base_url,
         get_event_details,
         get_health,
         get_ticket_details,
         list_events,
         list_nearby_venues,
+        list_user_favorites,
         list_user_tickets,
+        list_users,
         purchase_ticket,
         update_event_poster,
         update_event_status,
@@ -33,6 +39,7 @@ except ModuleNotFoundError:
 PAGES = {
     "Dashboard": "dashboard",
     "Eventi": "events",
+    "Preferiti": "favorites",
     "Venue vicine": "venues",
     "Ticket utente": "tickets",
     "Admin": "admin",
@@ -49,10 +56,101 @@ def configure_page() -> None:
     )
 
 
+def get_active_user_id() -> str:
+    return str(st.session_state.get("active_user_id", "user_demo_001"))
+
+
+def get_active_user_role() -> str:
+    return str(st.session_state.get("active_user_role", "user"))
+
+
+def get_active_user_favorites() -> list[str]:
+    favorites = st.session_state.get("active_user_favorites", [])
+    return favorites if isinstance(favorites, list) else []
+
+
+def refresh_active_user_favorites() -> None:
+    """Reload favorites list from backend for the active user."""
+    user_id = get_active_user_id()
+    try:
+        favorites = list_user_favorites(user_id, limit=50)
+        st.session_state["active_user_favorites"] = [
+            str(fav.get("_id", "")) for fav in favorites if fav.get("_id")
+        ]
+    except ApiClientError:
+        st.session_state["active_user_favorites"] = []
+
+
 def render_sidebar() -> str:
     with st.sidebar:
         st.title("MusicEvent Manager")
-        selected_page = st.radio("Navigazione", list(PAGES.keys()), label_visibility="collapsed")
+
+        # --- Demo session switcher ---
+        st.subheader("Sessione demo")
+        try:
+            users = list_users(limit=50)
+        except ApiClientError:
+            users = []
+
+        if users:
+            user_options = {
+                f"{u.get('username', u['_id'])} ({u.get('role', 'user')})": u
+                for u in users
+                if isinstance(u, dict) and u.get("_id")
+            }
+            option_labels = list(user_options.keys())
+
+            # Find current selection index
+            current_id = get_active_user_id()
+            current_index = 0
+            for i, label in enumerate(option_labels):
+                if user_options[label]["_id"] == current_id:
+                    current_index = i
+                    break
+
+            selected_label = st.selectbox(
+                "Utente attivo",
+                option_labels,
+                index=current_index,
+                key="session_user_select",
+            )
+
+            selected_user = user_options[selected_label]
+            new_user_id = selected_user["_id"]
+
+            # Update session state when user changes
+            if new_user_id != st.session_state.get("active_user_id"):
+                st.session_state["active_user_id"] = new_user_id
+                st.session_state["active_user_role"] = selected_user.get("role", "user")
+                st.session_state["active_username"] = selected_user.get("username", new_user_id)
+                refresh_active_user_favorites()
+                st.rerun()
+
+            # Ensure state is set on first load
+            if "active_user_id" not in st.session_state:
+                st.session_state["active_user_id"] = new_user_id
+                st.session_state["active_user_role"] = selected_user.get("role", "user")
+                st.session_state["active_username"] = selected_user.get("username", new_user_id)
+                refresh_active_user_favorites()
+
+            role = get_active_user_role()
+            role_badge = "🔑 Admin" if role == "admin" else "👤 User"
+            st.caption(f"{role_badge} — `{get_active_user_id()}`")
+        else:
+            st.warning("Impossibile caricare la lista utenti.")
+            st.session_state.setdefault("active_user_id", "user_demo_001")
+            st.session_state.setdefault("active_user_role", "admin")
+            st.session_state.setdefault("active_username", "alfio")
+
+        st.divider()
+
+        # --- Navigation ---
+        page_labels = list(PAGES.keys())
+        role = get_active_user_role()
+        if role != "admin":
+            page_labels = [label for label in page_labels if label != "Admin"]
+
+        selected_page = st.radio("Navigazione", page_labels, label_visibility="collapsed")
         st.divider()
         st.caption("Backend Flask")
         st.code(get_api_base_url(), language="text")
@@ -86,13 +184,14 @@ def render_backend_status() -> None:
 
 def render_dashboard() -> None:
     st.header("Dashboard")
-    st.write("Base frontend Streamlit per consultare eventi, venue, ticket e funzioni admin.")
+    username = st.session_state.get("active_username", "utente")
+    st.write(f"Benvenuto, **{username}**! Base frontend Streamlit per consultare eventi, venue, ticket e funzioni admin.")
 
-    col_events, col_venues, col_tickets, col_admin = st.columns(4)
+    col_events, col_favorites, col_venues, col_tickets = st.columns(4)
     col_events.info("Eventi")
+    col_favorites.info("Preferiti")
     col_venues.info("Venue vicine")
     col_tickets.info("Ticket utente")
-    col_admin.info("Admin")
 
     render_backend_status()
 
@@ -246,6 +345,32 @@ def is_event_buyable(event: dict) -> bool:
     return get_event_status(event).lower() == "onsale" and (available_tickets is None or available_tickets > 0)
 
 
+def render_favorite_toggle(event_id: str, key_suffix: str = "") -> None:
+    """Render a heart toggle button for adding/removing an event from favorites."""
+    if not event_id:
+        return
+
+    user_id = get_active_user_id()
+    favorites = get_active_user_favorites()
+    is_favorite = event_id in favorites
+
+    button_label = "❤️ Nei preferiti" if is_favorite else "🤍 Aggiungi ai preferiti"
+    button_key = f"fav-toggle-{event_id}-{key_suffix}"
+
+    if st.button(button_label, key=button_key):
+        try:
+            if is_favorite:
+                remove_favorite(user_id, event_id)
+                st.toast("Rimosso dai preferiti.")
+            else:
+                add_favorite(user_id, event_id)
+                st.toast("Aggiunto ai preferiti!")
+            refresh_active_user_favorites()
+            st.rerun()
+        except ApiClientError as error:
+            st.error(str(error))
+
+
 def render_event_card(event: dict) -> None:
     event_id = str(event.get("_id", ""))
     title = get_event_title(event)
@@ -293,11 +418,13 @@ def render_event_card(event: dict) -> None:
             if artists != "-":
                 st.caption(f"Artisti: {artists}")
 
-        action_col, id_col = st.columns([1, 3])
+        action_col, fav_col, id_col = st.columns([1, 1, 2])
         with action_col:
             if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
                 st.session_state["selected_event_id"] = event_id
                 st.rerun()
+        with fav_col:
+            render_favorite_toggle(event_id, key_suffix="card")
         with id_col:
             if event_id:
                 st.code(event_id, language="text")
@@ -351,6 +478,9 @@ def render_event_detail(event_id: str) -> None:
     date_col.metric("Data", str(event.get("date") or "-"))
     tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
     genre_col.metric("Genere", str(event.get("genre") or "-"))
+
+    # Favorite toggle in detail view
+    render_favorite_toggle(event_id, key_suffix="detail")
 
     if is_event_buyable(event):
         st.success("Evento acquistabile.")
@@ -423,6 +553,65 @@ def render_events_page() -> None:
 
     for event in events:
         render_event_card(event)
+
+
+def render_favorites_page() -> None:
+    st.header("Preferiti")
+
+    user_id = get_active_user_id()
+    username = st.session_state.get("active_username", user_id)
+    st.write(f"Eventi preferiti di **{username}**.")
+
+    try:
+        with st.spinner("Caricamento preferiti..."):
+            favorites = list_user_favorites(user_id, limit=50)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    if not favorites:
+        st.info("Nessun evento nei preferiti. Aggiungi eventi dalla pagina Eventi!")
+        return
+
+    st.caption(f"Preferiti: {len(favorites)}")
+
+    for fav_event in favorites:
+        fav_event_id = str(fav_event.get("_id", ""))
+        title = get_event_title(fav_event)
+        status = get_event_status(fav_event)
+
+        with st.container(border=True):
+            header, status_col = st.columns([4, 1])
+            with header:
+                st.subheader(title)
+            with status_col:
+                st.caption("Stato")
+                st.code(status, language="text")
+
+            col_date, col_city, col_venue, col_tickets = st.columns(4)
+            col_date.metric("Data", str(fav_event.get("date") or "-"))
+            col_city.metric("Citta", get_nested_value(fav_event, ["venue", "address", "city"]))
+            col_venue.metric("Venue", get_nested_value(fav_event, ["venue", "name"]))
+            col_tickets.metric("Ticket", str(fav_event.get("available_tickets", "-")))
+
+            action_col, remove_col, id_col = st.columns([1, 1, 2])
+            with action_col:
+                if st.button("Apri dettaglio", key=f"fav-detail-{fav_event_id}", disabled=not fav_event_id):
+                    st.session_state["selected_event_id"] = fav_event_id
+                    st.session_state[st.session_state.get("_page_radio_key", "")] = "Eventi"
+                    st.rerun()
+            with remove_col:
+                if st.button("❌ Rimuovi", key=f"fav-remove-{fav_event_id}", disabled=not fav_event_id):
+                    try:
+                        remove_favorite(user_id, fav_event_id)
+                        refresh_active_user_favorites()
+                        st.toast("Rimosso dai preferiti.")
+                        st.rerun()
+                    except ApiClientError as error:
+                        st.error(str(error))
+            with id_col:
+                if fav_event_id:
+                    st.code(fav_event_id, language="text")
 
 
 def render_venues_page() -> None:
@@ -534,10 +723,11 @@ def render_ticket_purchase_form() -> None:
     st.subheader("Acquisto ticket")
 
     prepared_event_id = st.session_state.get("ticket_event_id", "")
+    active_user_id = get_active_user_id()
 
     with st.form("ticket-purchase-form"):
         event_id = st.text_input("Event ID", value=str(prepared_event_id), placeholder="Z59rmIYnyZae6")
-        user_id = st.text_input("User ID", value="user_demo_001")
+        user_id = st.text_input("User ID", value=active_user_id)
         ticket_id = st.text_input("Ticket ID", placeholder="ticket_demo_999")
 
         seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
@@ -609,7 +799,8 @@ def render_ticket_summary(ticket: dict) -> None:
 def render_ticket_history() -> None:
     st.subheader("Storico ticket")
 
-    saved_user_id = st.session_state.get("ticket_history_user_id", "user_demo_001")
+    active_user_id = get_active_user_id()
+    saved_user_id = st.session_state.get("ticket_history_user_id", active_user_id)
     saved_limit = int(st.session_state.get("ticket_history_limit", 10))
 
     with st.form("ticket-history-form"):
@@ -627,7 +818,7 @@ def render_ticket_history() -> None:
         st.session_state["ticket_history_user_id"] = user_id.strip()
         st.session_state["ticket_history_limit"] = int(limit)
 
-    current_user_id = str(st.session_state.get("ticket_history_user_id", "user_demo_001")).strip()
+    current_user_id = str(st.session_state.get("ticket_history_user_id", active_user_id)).strip()
     current_limit = int(st.session_state.get("ticket_history_limit", 10))
 
     if not current_user_id:
@@ -687,6 +878,12 @@ def render_ticket_detail(ticket_id: str) -> None:
 
 
 def render_admin_page() -> None:
+    role = get_active_user_role()
+    if role != "admin":
+        st.header("Admin")
+        st.warning("Accesso riservato agli amministratori. Seleziona un utente admin dalla sidebar.")
+        return
+
     st.header("Admin")
     st.write("Pannello demo per aggiornare lo stato di un evento e la locandina.")
 
@@ -762,7 +959,7 @@ def render_admin_event_poster_form() -> None:
 
 def render_admin_event_status_form() -> None:
     saved_event_id = str(st.session_state.get("admin_event_id", st.session_state.get("selected_event_id", "")))
-    saved_admin_user_id = str(st.session_state.get("admin_user_id", "user_demo_001"))
+    saved_admin_user_id = str(st.session_state.get("admin_user_id", get_active_user_id()))
     saved_status = str(st.session_state.get("admin_status", "offsale"))
     status_index = EVENT_STATUSES.index(saved_status) if saved_status in EVENT_STATUSES else 1
 
@@ -831,10 +1028,16 @@ def main() -> None:
     configure_page()
     page = render_sidebar()
 
+    # Load favorites on first run
+    if "active_user_favorites" not in st.session_state:
+        refresh_active_user_favorites()
+
     if page == "dashboard":
         render_dashboard()
     elif page == "events":
         render_events_page()
+    elif page == "favorites":
+        render_favorites_page()
     elif page == "venues":
         render_venues_page()
     elif page == "tickets":
