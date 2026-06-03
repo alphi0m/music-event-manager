@@ -26,6 +26,8 @@ def find_events_with_details(db, limit: int = 10):
                     "date": 1,
                     "status": 1,
                     "available_tickets": 1,
+                    "images": 1,
+                    "poster_url": 1,
                     "artists.name": 1,
                     "venue.name": 1,
                     "venue.address.city": 1,
@@ -96,7 +98,7 @@ def find_events_by_city(db, city: str, limit: int = 10):
             {"$match": {"venue.address.city": {"$regex": f"^{city}$", "$options": "i"}}},
             {"$sort": {"date": 1}},
             {"$limit": limit},
-            {"$project": {"title": 1, "date": 1, "venue.name": 1, "venue.address.city": 1}},
+            {"$project": {"title": 1, "date": 1, "status": 1, "available_tickets": 1, "images": 1, "poster_url": 1, "venue.name": 1, "venue.address.city": 1}},
         ]
     )
 

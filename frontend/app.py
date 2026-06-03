@@ -14,7 +14,7 @@ try:
         list_user_tickets,
         list_users,
         purchase_ticket,
-        remove_favorite,
+        update_event_poster,
         update_event_status,
     )
 except ModuleNotFoundError:
@@ -31,7 +31,7 @@ except ModuleNotFoundError:
         list_user_tickets,
         list_users,
         purchase_ticket,
-        remove_favorite,
+        update_event_poster,
         update_event_status,
     )
 
@@ -234,6 +234,33 @@ def get_event_status(event: dict) -> str:
     return str(event.get("status") or "sconosciuto")
 
 
+def get_event_poster_url(event: dict) -> str | None:
+    """Return the poster URL for the event.
+
+    Prefers the dedicated poster_url field, then falls back to the
+    first suitable image in the images array (16:9 ratio preferred).
+    """
+    poster_url = event.get("poster_url")
+    if poster_url and isinstance(poster_url, str):
+        return poster_url
+
+    images = event.get("images")
+    if not isinstance(images, list) or not images:
+        return None
+
+    # Prefer 16:9 ratio images
+    for img in images:
+        if isinstance(img, dict) and img.get("ratio") == "16_9" and img.get("url"):
+            return str(img["url"])
+
+    # Fallback to any image with a URL
+    for img in images:
+        if isinstance(img, dict) and img.get("url"):
+            return str(img["url"])
+
+    return None
+
+
 def get_event_city(event: dict) -> str:
     return get_nested_value(event, ["venue", "address", "city"])
 
@@ -348,24 +375,48 @@ def render_event_card(event: dict) -> None:
     event_id = str(event.get("_id", ""))
     title = get_event_title(event)
     status = get_event_status(event)
+    poster_url = get_event_poster_url(event)
 
     with st.container(border=True):
-        header, status_col = st.columns([4, 1])
-        with header:
-            st.subheader(title)
-        with status_col:
-            st.caption("Stato")
-            st.code(status, language="text")
+        # Layout: poster thumbnail on the left, info on the right
+        if poster_url:
+            poster_col, info_col = st.columns([1, 3])
+            with poster_col:
+                st.image(poster_url, use_container_width=True)
+            with info_col:
+                header, status_col = st.columns([4, 1])
+                with header:
+                    st.subheader(title)
+                with status_col:
+                    st.caption("Stato")
+                    st.code(status, language="text")
 
-        col_date, col_city, col_venue, col_tickets = st.columns(4)
-        col_date.metric("Data", str(event.get("date") or "-"))
-        col_city.metric("Citta", get_event_city(event))
-        col_venue.metric("Venue", get_event_venue(event))
-        col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
+                col_date, col_city, col_venue, col_tickets = st.columns(4)
+                col_date.metric("Data", str(event.get("date") or "-"))
+                col_city.metric("Citta", get_event_city(event))
+                col_venue.metric("Venue", get_event_venue(event))
+                col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
 
-        artists = get_event_artists(event)
-        if artists != "-":
-            st.caption(f"Artisti: {artists}")
+                artists = get_event_artists(event)
+                if artists != "-":
+                    st.caption(f"Artisti: {artists}")
+        else:
+            header, status_col = st.columns([4, 1])
+            with header:
+                st.subheader(title)
+            with status_col:
+                st.caption("Stato")
+                st.code(status, language="text")
+
+            col_date, col_city, col_venue, col_tickets = st.columns(4)
+            col_date.metric("Data", str(event.get("date") or "-"))
+            col_city.metric("Citta", get_event_city(event))
+            col_venue.metric("Venue", get_event_venue(event))
+            col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
+
+            artists = get_event_artists(event)
+            if artists != "-":
+                st.caption(f"Artisti: {artists}")
 
         action_col, fav_col, id_col = st.columns([1, 1, 2])
         with action_col:
@@ -413,9 +464,14 @@ def render_event_detail(event_id: str) -> None:
 
     title = get_event_title(event)
     status = get_event_status(event)
+    poster_url = get_event_poster_url(event)
 
     st.header(title)
     st.caption(event_id)
+
+    # Show poster at top of detail view
+    if poster_url:
+        st.image(poster_url, use_container_width=True)
 
     status_col, date_col, tickets_col, genre_col = st.columns(4)
     status_col.metric("Stato", status)
@@ -829,14 +885,76 @@ def render_admin_page() -> None:
         return
 
     st.header("Admin")
-    st.write("Pannello demo per aggiornare lo stato di un evento.")
+    st.write("Pannello demo per aggiornare lo stato di un evento e la locandina.")
 
-    render_admin_event_status_form()
+    status_tab, poster_tab = st.tabs(["Stato evento", "Locandina evento"])
 
-    updated_event = st.session_state.get("admin_updated_event")
-    if isinstance(updated_event, dict):
-        st.subheader("Ultimo aggiornamento")
-        render_admin_event_summary(updated_event)
+    with status_tab:
+        render_admin_event_status_form()
+
+        updated_event = st.session_state.get("admin_updated_event")
+        if isinstance(updated_event, dict):
+            st.subheader("Ultimo aggiornamento")
+            render_admin_event_summary(updated_event)
+
+    with poster_tab:
+        render_admin_event_poster_form()
+
+
+def render_admin_event_poster_form() -> None:
+    st.subheader("Aggiorna locandina evento")
+
+    saved_event_id = str(st.session_state.get("poster_event_id", st.session_state.get("selected_event_id", "")))
+
+    with st.form("admin-event-poster-form"):
+        event_id = st.text_input("Event ID", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        poster_url = st.text_input("URL locandina", placeholder="https://example.com/poster.jpg")
+        st.caption("Lascia vuoto e premi Rimuovi per eliminare la locandina personalizzata.")
+
+        col_update, col_remove = st.columns(2)
+        with col_update:
+            submitted_update = st.form_submit_button("Aggiorna locandina")
+        with col_remove:
+            submitted_remove = st.form_submit_button("Rimuovi locandina")
+
+    if not submitted_update and not submitted_remove:
+        return
+
+    event_id = event_id.strip()
+    if not event_id:
+        st.error("Event ID obbligatorio.")
+        return
+
+    if submitted_update:
+        poster_url = poster_url.strip()
+        if not poster_url:
+            st.error("URL locandina obbligatorio per l'aggiornamento.")
+            return
+
+        try:
+            with st.spinner("Aggiornamento locandina..."):
+                event = update_event_poster(event_id=event_id, poster_url=poster_url)
+        except ApiClientError as error:
+            st.error(str(error))
+            return
+
+        st.success("Locandina aggiornata correttamente.")
+        st.session_state["poster_event_id"] = event_id
+
+        poster_display = get_event_poster_url(event)
+        if poster_display:
+            st.image(poster_display, caption=get_event_title(event), use_container_width=True)
+
+    elif submitted_remove:
+        try:
+            with st.spinner("Rimozione locandina..."):
+                event = update_event_poster(event_id=event_id, poster_url=None)
+        except ApiClientError as error:
+            st.error(str(error))
+            return
+
+        st.success("Locandina rimossa. Verra usata l'immagine di default dal dataset.")
+        st.session_state["poster_event_id"] = event_id
 
 
 def render_admin_event_status_form() -> None:

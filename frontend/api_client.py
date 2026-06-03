@@ -108,22 +108,11 @@ def update_event_status(event_id: str, admin_user_id: str, status: str) -> dict[
     return payload if isinstance(payload, dict) else {}
 
 
-def list_users(limit: int = 50) -> list[dict[str, Any]]:
-    payload = request_json("GET", "/api/users", params={"limit": limit})
-    return payload if isinstance(payload, list) else []
-
-
-def list_user_favorites(user_id: str, limit: int = 20) -> list[dict[str, Any]]:
-    payload = request_json("GET", f"/api/users/{user_id}/favorites", params={"limit": limit})
-    return payload if isinstance(payload, list) else []
-
-
-def add_favorite(user_id: str, event_id: str) -> dict[str, Any]:
-    payload = request_json("POST", f"/api/users/{user_id}/favorites", json={"event_id": event_id})
-    return payload if isinstance(payload, dict) else {}
-
-
-def remove_favorite(user_id: str, event_id: str) -> dict[str, Any]:
-    payload = request_json("DELETE", f"/api/users/{user_id}/favorites/{event_id}")
+def update_event_poster(event_id: str, poster_url: str | None) -> dict[str, Any]:
+    payload = request_json(
+        "PATCH",
+        f"/api/events/{event_id}/poster",
+        json={"poster_url": poster_url},
+    )
     return payload if isinstance(payload, dict) else {}
 
