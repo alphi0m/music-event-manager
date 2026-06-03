@@ -7,6 +7,7 @@ from database.queries.crud_queries import (
     add_favorite,
     create_user,
     delete_user,
+    delete_event,
     delete_ticket,
     get_event,
     get_user,
@@ -14,16 +15,19 @@ from database.queries.crud_queries import (
     list_user_favorites,
     list_user_ticket_history,
     list_users,
+    remove_favorite,
     update_event_poster,
     update_event_status,
     update_ticket_status,
     update_user_fields,
+    create_notification,
+    list_user_notifications,
+    mark_notification_as_read,
+    count_unread_notifications,
 )
 from database.queries.event_queries import (
     count_events_by_genre,
     find_event_details_by_id,
-    find_events_by_city,
-    find_events_with_details,
     search_events,
 )
 from database.queries.geo_queries import find_nearby_venues
@@ -327,6 +331,38 @@ def create_app() -> Flask:
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
 
+    @app.get("/api/users/<user_id>/notifications")
+    def get_api_user_notifications(user_id: str):
+        try:
+            db = get_database()
+            if get_user(db, user_id) is None:
+                return api_error("User not found.", 404)
+            
+            notifications = list_user_notifications(db, user_id)
+            unread_count = count_unread_notifications(db, user_id)
+            
+            return jsonify({
+                "notifications": serialize_document(list(notifications)),
+                "unread_count": unread_count
+            })
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.patch("/api/users/<user_id>/notifications/<notification_id>/read")
+    def mark_api_notification_read(user_id: str, notification_id: str):
+        try:
+            db = get_database()
+            if get_user(db, user_id) is None:
+                return api_error("User not found.", 404)
+            
+            notification = mark_notification_as_read(db, notification_id)
+            if notification is None:
+                return api_error("Notification not found.", 404)
+            
+            return jsonify(serialize_document(notification))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
     @app.patch("/api/users/<user_id>")
     def update_api_user(user_id: str):
         body, error_response = get_json_body()
@@ -554,7 +590,90 @@ def create_app() -> Flask:
                 return api_error("Event not found.", 404)
 
             event = update_event_status(db, event_id, status)
+            
+            if event is None:
+                return api_error("Event not found.", 404)
+
+            # Cascade updates and notifications for cancelled or postponed events
+            if status in {"cancelled", "postponed"}:
+                import uuid
+                # Find all tickets for this event (not already cancelled)
+                tickets = list(db.Tickets.find({"event_id": event_id, "status": {"$ne": "cancelled"}}))
+
+                # Update ticket status in DB if event cancelled
+                if status == "cancelled":
+                    db.Tickets.update_many(
+                        {"event_id": event_id, "status": {"$ne": "cancelled"}},
+                        {"$set": {"status": "cancelled"}}
+                    )
+
+                # Notify users
+                for ticket in tickets:
+                    u_id = ticket.get("user_id")
+                    if u_id:
+                        event_title = event.get("title", "Evento")
+                        if status == "cancelled":
+                            message = f"L'evento '{event_title}' è stato ANNULLATO. Il tuo biglietto {ticket.get('_id')} è stato rimborsato/annullato."
+                        else:
+                            message = f"L'evento '{event_title}' è stato POSTICIPATO. Il tuo biglietto {ticket.get('_id')} rimane valido per la nuova data."
+
+                        create_notification(
+                            db,
+                            notification_id=f"notif_{uuid.uuid4().hex[:12]}",
+                            user_id=u_id,
+                            event_id=event_id,
+                            message=message,
+                            type_val=f"event_{status}"
+                        )
+
             return jsonify(serialize_document(event))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.delete("/api/admin/events/<event_id>")
+    def delete_api_event(event_id: str):
+        admin_user_id = request.args.get("admin_user_id")
+        if not admin_user_id:
+            return api_error("Query parameter 'admin_user_id' is required.", 400)
+
+        try:
+            db = get_database()
+            _admin, error_response = get_admin_user(db, admin_user_id)
+            if error_response:
+                return error_response
+
+            event = get_event(db, event_id)
+            if event is None:
+                return api_error("Event not found.", 404)
+
+            # Cascade: notify users and cancel tickets before deleting
+            import uuid
+            tickets = list(db.Tickets.find({"event_id": event_id, "status": {"$ne": "cancelled"}}))
+
+            # Cancel all tickets
+            db.Tickets.update_many(
+                {"event_id": event_id, "status": {"$ne": "cancelled"}},
+                {"$set": {"status": "cancelled"}}
+            )
+
+            # Send notifications
+            for ticket in tickets:
+                u_id = ticket.get("user_id")
+                if u_id:
+                    event_title = event.get("title", "Evento")
+                    message = f"L'evento '{event_title}' è stato ELIMINATO dall'amministratore. Il tuo biglietto {ticket.get('_id')} è stato annullato."
+                    create_notification(
+                        db,
+                        notification_id=f"notif_{uuid.uuid4().hex[:12]}",
+                        user_id=u_id,
+                        event_id=event_id,
+                        message=message,
+                        type_val="event_deleted"
+                    )
+
+            # Finally delete the event
+            delete_event(db, event_id)
+            return jsonify({"deleted": True, "event_id": event_id, "notified_users": len(tickets)})
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
 

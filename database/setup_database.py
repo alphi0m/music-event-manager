@@ -113,6 +113,21 @@ COLLECTIONS = {
             },
         }
     },
+    "Notifications": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "required": ["_id", "user_id", "event_id", "message", "type", "read", "created_at"],
+            "properties": {
+                "_id": {"bsonType": "string"},
+                "user_id": {"bsonType": "string"},
+                "event_id": {"bsonType": "string"},
+                "message": {"bsonType": "string"},
+                "type": {"bsonType": "string"},
+                "read": {"bsonType": "bool"},
+                "created_at": {"bsonType": "date"},
+            },
+        }
+    },
 }
 
 
@@ -158,6 +173,8 @@ def create_indexes(db) -> None:
 
     db.Tickets.create_index([("event_id", ASCENDING), ("status", ASCENDING)], name="idx_tickets_event_status")
     db.Tickets.create_index([("user_id", ASCENDING), ("purchased_at", ASCENDING)], name="idx_tickets_user_date")
+
+    db.Notifications.create_index([("user_id", ASCENDING), ("read", ASCENDING)], name="idx_notifications_user_read")
 
     try:
         db.command("ping")

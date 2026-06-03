@@ -152,4 +152,3 @@ def count_events_by_genre(db):
             {"$sort": {"events": -1}},
         ]
     )
-

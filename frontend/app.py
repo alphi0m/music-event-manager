@@ -15,10 +15,14 @@ try:
         list_user_tickets,
         list_users,
         purchase_ticket,
+        remove_favorite,
         update_event_poster,
         update_event_status,
         get_user_stats,
         get_admin_sales_stats,
+        list_user_notifications,
+        mark_notification_read,
+        delete_admin_event,
     )
 except ModuleNotFoundError:
     from api_client import (
@@ -35,10 +39,14 @@ except ModuleNotFoundError:
         list_user_tickets,
         list_users,
         purchase_ticket,
+        remove_favorite,
         update_event_poster,
         update_event_status,
         get_user_stats,
         get_admin_sales_stats,
+        list_user_notifications,
+        mark_notification_read,
+        delete_admin_event,
     )
 
 
@@ -88,6 +96,28 @@ def refresh_active_user_favorites() -> None:
 
 
 def render_sidebar() -> str:
+    active_uid = st.session_state.get("active_user_id", "user_demo_001")
+    unread_count = 0
+    try:
+        notif_res = list_user_notifications(active_uid)
+        unread_count = notif_res.get("unread_count", 0)
+    except Exception:
+        pass
+
+    sidebar_pages = {
+        "Dashboard": "dashboard",
+        "Eventi": "events",
+        "Preferiti": "favorites",
+        "Venue vicine": "venues",
+        "Ticket utente": "tickets",
+    }
+    role = st.session_state.get("active_user_role", "user")
+    if role == "admin":
+        sidebar_pages["Admin"] = "admin"
+        
+    notif_label = f"Notifiche ({unread_count}) 🔔" if unread_count > 0 else "Notifiche 🔔"
+    sidebar_pages[notif_label] = "notifications"
+
     with st.sidebar:
         st.title("MusicEvent Manager")
 
@@ -139,7 +169,6 @@ def render_sidebar() -> str:
                 st.session_state["active_username"] = selected_user.get("username", new_user_id)
                 refresh_active_user_favorites()
 
-            role = get_active_user_role()
             role_badge = "🔑 Admin" if role == "admin" else "👤 User"
             st.caption(f"{role_badge} — `{get_active_user_id()}`")
         else:
@@ -151,43 +180,13 @@ def render_sidebar() -> str:
         st.divider()
 
         # --- Navigation ---
-        page_labels = list(PAGES.keys())
-        role = get_active_user_role()
-        if role != "admin":
-            page_labels = [label for label in page_labels if label != "Admin"]
-
-        selected_page = st.radio("Navigazione", page_labels, label_visibility="collapsed")
+        selected_page = st.radio("Navigazione", list(sidebar_pages.keys()), label_visibility="collapsed")
         st.divider()
 
-        # Session Switcher
-        st.subheader("👤 Sessione Utente")
-        session_users = {
-            "user_demo_001": {"username": "alfio", "role": "admin", "emoji": "🔑"},
-            "user_demo_002": {"username": "andrea", "role": "user", "emoji": "👤"}
-        }
-
-        # Save previous index if exists
-        saved_uid = st.session_state.get("active_user_id", "user_demo_001")
-        default_idx = 0
-        if saved_uid in session_users:
-            default_idx = list(session_users.keys()).index(saved_uid)
-
-        selected_user_id = st.selectbox(
-            "Seleziona Utente Demo",
-            options=list(session_users.keys()),
-            index=default_idx,
-            format_func=lambda uid: f"{session_users[uid]['emoji']} {session_users[uid]['username']} ({session_users[uid]['role']})"
-        )
-
-        st.session_state["active_user_id"] = selected_user_id
-        st.session_state["active_user_role"] = session_users[selected_user_id]["role"]
-        st.session_state["active_username"] = session_users[selected_user_id]["username"]
-
-        st.divider()
         st.caption("Backend Flask")
         st.code(get_api_base_url(), language="text")
 
-    return PAGES[selected_page]
+    return sidebar_pages[selected_page]
 
 
 def render_status_badge(label: str, value: str) -> None:
@@ -552,7 +551,7 @@ def render_event_card(event: dict) -> None:
             if artists != "-":
                 st.caption(f"Artisti: {artists}")
 
-        action_col, id_col = st.columns([1, 3])
+        action_col, fav_col, id_col = st.columns([1, 1, 2])
         with action_col:
             if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
                 st.session_state["selected_event_id"] = event_id
@@ -1044,7 +1043,7 @@ def render_ticket_history() -> None:
         st.session_state["ticket_history_user_id"] = user_id.strip()
         st.session_state["ticket_history_limit"] = int(limit)
 
-    current_user_id = str(st.session_state.get("ticket_history_user_id", active_user_id)).strip()
+    current_user_id = str(st.session_state.get("ticket_history_user_id", st.session_state.get("active_user_id", "user_demo_001"))).strip()
     current_limit = int(st.session_state.get("ticket_history_limit", 10))
 
     if not current_user_id:
@@ -1117,9 +1116,9 @@ def render_admin_page() -> None:
         st.info("Usa lo switcher nella barra laterale per selezionare l'utente demo 'alfio' (admin).")
         return
 
-    st.write("Pannello demo per aggiornare lo stato di un evento e la locandina.")
+    st.write("Pannello demo per aggiornare lo stato di un evento, la locandina ed eliminare eventi.")
 
-    status_tab, poster_tab = st.tabs(["Stato evento", "Locandina evento"])
+    status_tab, poster_tab, delete_tab = st.tabs(["Stato evento", "Locandina evento", "Elimina evento"])
 
     with status_tab:
         render_admin_event_status_form()
@@ -1131,6 +1130,41 @@ def render_admin_page() -> None:
 
     with poster_tab:
         render_admin_event_poster_form()
+
+    with delete_tab:
+        render_admin_event_delete_form()
+
+
+def render_admin_event_delete_form() -> None:
+    st.subheader("Elimina definitivamente un evento")
+    st.warning("⚠️ ATTENZIONE: Questa azione è irreversibile. Eliminerà l'evento dal database, annullerà tutti i ticket ad esso associati e invierà una notifica a tutti gli utenti interessati.")
+
+    saved_event_id = str(st.session_state.get("selected_event_id", ""))
+
+    with st.form("admin-event-delete-form"):
+        event_id = st.text_input("Event ID da eliminare", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        confirm = st.checkbox("Confermo di voler eliminare definitivamente questo evento e annullare tutti i biglietti collegati.")
+        submitted = st.form_submit_button("💥 ELIMINA EVENTO", use_container_width=True)
+
+    if submitted:
+        event_id = event_id.strip()
+        if not event_id:
+            st.error("Inserisci l'Event ID.")
+            return
+        if not confirm:
+            st.error("Devi selezionare la casella di conferma prima di procedere.")
+            return
+
+        active_uid = st.session_state.get("active_user_id", "user_demo_001")
+        try:
+            with st.spinner("Eliminazione evento in corso..."):
+                res = delete_admin_event(event_id, active_uid)
+                st.success(f"Evento {event_id} eliminato con successo. Annullati in cascata {res.get('notified_users', 0)} ticket e inviate le notifiche.")
+                # Clear selected event if deleted
+                if st.session_state.get("selected_event_id") == event_id:
+                    st.session_state["selected_event_id"] = ""
+        except ApiClientError as error:
+            st.error(str(error))
 
 
 def render_admin_event_poster_form() -> None:
@@ -1256,6 +1290,50 @@ def render_admin_event_summary(event: dict) -> None:
             st.rerun()
 
 
+def render_notifications_page() -> None:
+    st.header("Notifiche 🔔")
+
+    active_uid = st.session_state.get("active_user_id", "user_demo_001")
+
+    try:
+        with st.spinner("Caricamento notifiche..."):
+            notif_res = list_user_notifications(active_uid)
+            notifications = notif_res.get("notifications", [])
+            unread_count = notif_res.get("unread_count", 0)
+    except ApiClientError as error:
+        st.error(f"Errore nel caricamento delle notifiche: {error}")
+        return
+
+    if unread_count > 0:
+        st.info(f"Hai {unread_count} notifiche non lette.")
+    else:
+        st.success("Tutte le notifiche sono state lette! 🎉")
+
+    if not notifications:
+        st.info("Nessuna notifica presente.")
+        return
+
+    for notif in notifications:
+        is_unread = not notif.get("read", False)
+
+        with st.container(border=True):
+            cols = st.columns([5, 1])
+            with cols[0]:
+                title_prefix = "🟢 [NUOVA] " if is_unread else "⚪ "
+                st.markdown(f"#### {title_prefix}{notif.get('type', 'Notifica').replace('event_', 'Evento ').upper()}")
+                st.write(notif.get("message", "-"))
+                st.caption(f"Data: {notif.get('created_at', '-')}")
+            with cols[1]:
+                if is_unread:
+                    st.write("")
+                    if st.button("Segna come letta 👁️", key=f"read-{notif.get('_id')}", use_container_width=True):
+                        try:
+                            mark_notification_read(active_uid, notif["_id"])
+                            st.rerun()
+                        except ApiClientError as error:
+                            st.error(str(error))
+
+
 def main() -> None:
     configure_page()
     page = render_sidebar()
@@ -1276,6 +1354,8 @@ def main() -> None:
         render_tickets_page()
     elif page == "admin":
         render_admin_page()
+    elif page == "notifications":
+        render_notifications_page()
 
 
 if __name__ == "__main__":
