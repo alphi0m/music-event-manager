@@ -12,6 +12,7 @@ from database.queries.crud_queries import (
     get_ticket_details,
     list_user_ticket_history,
     list_users,
+    update_event_poster,
     update_event_status,
     update_ticket_status,
     update_user_fields,
@@ -476,6 +477,30 @@ def create_app() -> Flask:
                 return api_error("Event not found.", 404)
 
             event = update_event_status(db, event_id, status)
+            return jsonify(serialize_document(event))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.patch("/api/events/<event_id>/poster")
+    def update_api_event_poster(event_id: str):
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+        assert body is not None
+
+        poster_url = body.get("poster_url")
+        if poster_url is not None and not isinstance(poster_url, str):
+            return api_error("Field 'poster_url' must be a string or null.", 400)
+
+        if isinstance(poster_url, str) and not poster_url.strip():
+            return api_error("Field 'poster_url' cannot be empty.", 400)
+
+        try:
+            db = get_database()
+            event = update_event_poster(db, event_id, poster_url)
+            if event is None:
+                return api_error("Event not found.", 404)
+
             return jsonify(serialize_document(event))
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))

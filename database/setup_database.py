@@ -54,6 +54,7 @@ COLLECTIONS = {
                 "venue_id": {"bsonType": ["string", "null"]},
                 "date": {"bsonType": "date"},
                 "status": {"bsonType": "string"},
+                "poster_url": {"bsonType": ["string", "null"]},
                 "price_tiers": {"bsonType": "object"},
                 "setlist": {"bsonType": "array", "items": {"bsonType": "string"}},
                 "total_tickets": {"bsonType": ["int", "long"]},

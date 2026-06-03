@@ -54,6 +54,14 @@ def delete_event(db, event_id: str):
     return db.Events.delete_one({"_id": event_id})
 
 
+def update_event_poster(db, event_id: str, poster_url: str | None):
+    return db.Events.find_one_and_update(
+        {"_id": event_id},
+        {"$set": {"poster_url": poster_url}},
+        return_document=ReturnDocument.AFTER,
+    )
+
+
 def create_ticket(db, ticket_id: str, event_id: str, user_id: str, seat_info: dict, price: dict):
     ticket = {
         "_id": ticket_id,

@@ -106,3 +106,13 @@ def update_event_status(event_id: str, admin_user_id: str, status: str) -> dict[
         },
     )
     return payload if isinstance(payload, dict) else {}
+
+
+def update_event_poster(event_id: str, poster_url: str | None) -> dict[str, Any]:
+    payload = request_json(
+        "PATCH",
+        f"/api/events/{event_id}/poster",
+        json={"poster_url": poster_url},
+    )
+    return payload if isinstance(payload, dict) else {}
+
