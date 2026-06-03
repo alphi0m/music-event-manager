@@ -28,6 +28,10 @@ def list_users(db, limit: int = 10):
     ).sort("username", 1).limit(limit)
 
 
+def update_user_email(db, user_id: str, email: str):
+    return update_user_fields(db, user_id, {"email": email})
+
+
 def update_user_fields(db, user_id: str, updates: dict):
     return db.Users.find_one_and_update(
         {"_id": user_id},

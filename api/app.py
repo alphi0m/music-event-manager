@@ -27,6 +27,7 @@ from database.queries.event_queries import (
     search_events,
 )
 from database.queries.geo_queries import find_nearby_venues
+from database.queries.stats_queries import get_admin_sales_stats, get_user_stats
 from database.tickets.purchase_ticket import purchase_ticket
 
 
@@ -315,6 +316,17 @@ def create_app() -> Flask:
 
         return jsonify(serialize_user(user))
 
+    @app.get("/api/users/<user_id>/stats")
+    def get_api_user_stats(user_id: str):
+        try:
+            db = get_database()
+            if get_user(db, user_id) is None:
+                return api_error("User not found.", 404)
+            stats = get_user_stats(db, user_id)
+            return jsonify(stats)
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
     @app.patch("/api/users/<user_id>")
     def update_api_user(user_id: str):
         body, error_response = get_json_body()
@@ -543,6 +555,23 @@ def create_app() -> Flask:
 
             event = update_event_status(db, event_id, status)
             return jsonify(serialize_document(event))
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
+    @app.get("/api/admin/stats/sales")
+    def get_api_admin_sales_stats():
+        admin_user_id = request.args.get("admin_user_id")
+        if not admin_user_id:
+            return api_error("Query parameter 'admin_user_id' is required.", 400)
+
+        try:
+            db = get_database()
+            _admin, error_response = get_admin_user(db, admin_user_id)
+            if error_response:
+                return error_response
+
+            stats = get_admin_sales_stats(db)
+            return jsonify(stats)
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
 

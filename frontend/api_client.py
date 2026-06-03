@@ -136,3 +136,13 @@ def update_event_poster(event_id: str, poster_url: str | None) -> dict[str, Any]
     )
     return payload if isinstance(payload, dict) else {}
 
+
+def get_user_stats(user_id: str) -> dict[str, Any]:
+    payload = request_json("GET", f"/api/users/{user_id}/stats")
+    return payload if isinstance(payload, dict) else {}
+
+
+def get_admin_sales_stats(admin_user_id: str) -> dict[str, Any]:
+    payload = request_json("GET", "/api/admin/stats/sales", params={"admin_user_id": admin_user_id})
+    return payload if isinstance(payload, dict) else {}
+

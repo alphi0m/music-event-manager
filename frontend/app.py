@@ -17,6 +17,8 @@ try:
         purchase_ticket,
         update_event_poster,
         update_event_status,
+        get_user_stats,
+        get_admin_sales_stats,
     )
 except ModuleNotFoundError:
     from api_client import (
@@ -35,6 +37,8 @@ except ModuleNotFoundError:
         purchase_ticket,
         update_event_poster,
         update_event_status,
+        get_user_stats,
+        get_admin_sales_stats,
     )
 
 
@@ -154,6 +158,32 @@ def render_sidebar() -> str:
 
         selected_page = st.radio("Navigazione", page_labels, label_visibility="collapsed")
         st.divider()
+
+        # Session Switcher
+        st.subheader("👤 Sessione Utente")
+        session_users = {
+            "user_demo_001": {"username": "alfio", "role": "admin", "emoji": "🔑"},
+            "user_demo_002": {"username": "andrea", "role": "user", "emoji": "👤"}
+        }
+
+        # Save previous index if exists
+        saved_uid = st.session_state.get("active_user_id", "user_demo_001")
+        default_idx = 0
+        if saved_uid in session_users:
+            default_idx = list(session_users.keys()).index(saved_uid)
+
+        selected_user_id = st.selectbox(
+            "Seleziona Utente Demo",
+            options=list(session_users.keys()),
+            index=default_idx,
+            format_func=lambda uid: f"{session_users[uid]['emoji']} {session_users[uid]['username']} ({session_users[uid]['role']})"
+        )
+
+        st.session_state["active_user_id"] = selected_user_id
+        st.session_state["active_user_role"] = session_users[selected_user_id]["role"]
+        st.session_state["active_username"] = session_users[selected_user_id]["username"]
+
+        st.divider()
         st.caption("Backend Flask")
         st.code(get_api_base_url(), language="text")
 
@@ -186,15 +216,117 @@ def render_backend_status() -> None:
 
 def render_dashboard() -> None:
     st.header("Dashboard")
-    username = st.session_state.get("active_username", "utente")
-    st.write(f"Benvenuto, **{username}**! Base frontend Streamlit per consultare eventi, venue, ticket e funzioni admin.")
+    
+    user_id = st.session_state.get("active_user_id", "user_demo_001")
+    user_role = st.session_state.get("active_user_role", "admin")
+    username = st.session_state.get("active_username", "alfio")
+    
+    st.markdown(f"Benvenuto, **{username}**! Ruolo attivo: `{user_role.upper()}`")
+    st.divider()
 
-    col_events, col_favorites, col_venues, col_tickets = st.columns(4)
-    col_events.info("Eventi")
-    col_favorites.info("Preferiti")
-    col_venues.info("Venue vicine")
-    col_tickets.info("Ticket utente")
+    if user_role == "admin":
+        st.subheader("📊 Statistiche di Vendita Globali (Admin)")
+        
+        try:
+            with st.spinner("Caricamento statistiche vendite..."):
+                stats = get_admin_sales_stats(user_id)
+        except ApiClientError as error:
+            st.error(f"Errore nel caricamento delle statistiche: {error}")
+            return
 
+        events_data = stats.get("events", [])
+        venues_data = stats.get("venues", [])
+        artists_data = stats.get("artists", [])
+
+        # Calculate KPIs
+        total_tickets = sum(item.get("tickets_sold", 0) for item in events_data)
+        total_revenue = sum(item.get("revenue", 0.0) for item in events_data)
+
+        kpi_col1, kpi_col2 = st.columns(2)
+        with kpi_col1:
+            st.metric("Fatturato Totale", f"€ {total_revenue:,.2f}")
+        with kpi_col2:
+            st.metric("Ticket Venduti", f"{total_tickets} biglietti")
+
+        st.divider()
+
+        # Tables / Graphs
+        tab_events, tab_venues, tab_artists = st.tabs([
+            "📅 Vendite per Evento", 
+            "📍 Vendite per Venue", 
+            "🎸 Vendite per Artista"
+        ])
+
+        with tab_events:
+            if events_data:
+                import pandas as pd
+                df_events = pd.DataFrame(events_data)
+                df_events.columns = ["Fatturato (€)", "Ticket Venduti", "ID Evento", "Titolo Evento"]
+                df_events = df_events[["Titolo Evento", "Ticket Venduti", "Fatturato (€)", "ID Evento"]]
+                st.dataframe(df_events, use_container_width=True, hide_index=True)
+            else:
+                st.info("Nessuna vendita registrata per gli eventi.")
+
+        with tab_venues:
+            if venues_data:
+                import pandas as pd
+                df_venues = pd.DataFrame(venues_data)
+                df_venues.columns = ["Fatturato (€)", "Ticket Venduti", "Città", "Nome Venue", "ID Venue"]
+                df_venues = df_venues[["Nome Venue", "Città", "Ticket Venduti", "Fatturato (€)", "ID Venue"]]
+                st.dataframe(df_venues, use_container_width=True, hide_index=True)
+            else:
+                st.info("Nessuna vendita registrata per le venue.")
+
+        with tab_artists:
+            if artists_data:
+                import pandas as pd
+                df_artists = pd.DataFrame(artists_data)
+                df_artists.columns = ["Fatturato (€)", "Ticket Venduti", "Nome Artista"]
+                df_artists = df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)"]]
+                st.dataframe(df_artists, use_container_width=True, hide_index=True)
+            else:
+                st.info("Nessuna vendita registrata per gli artisti.")
+
+    else:
+        st.subheader("🎵 Il Tuo Profilo Musicale (User)")
+        
+        try:
+            with st.spinner("Caricamento del tuo profilo musicale..."):
+                stats = get_user_stats(user_id)
+        except ApiClientError as error:
+            st.error(f"Errore nel caricamento del tuo profilo: {error}")
+            return
+
+        genres_data = stats.get("genres", [])
+        artists_data = stats.get("artists", [])
+
+        if not genres_data and not artists_data:
+            st.info("Non hai ancora acquistato biglietti. Acquista il tuo primo biglietto per visualizzare qui le tue statistiche personalizzate!")
+            st.write("Clicca su **Eventi** nel menu laterale per iniziare!")
+        else:
+            col_g, col_a = st.columns(2)
+
+            with col_g:
+                st.write("#### 🎵 Generi Preferiti")
+                if genres_data:
+                    import pandas as pd
+                    df_genres = pd.DataFrame(genres_data)
+                    df_genres.columns = ["Ticket Acquistati", "Genere"]
+                    st.bar_chart(df_genres.set_index("Genere"))
+                else:
+                    st.info("Nessun genere registrato.")
+
+            with col_a:
+                st.write("#### 🎸 Artisti Più Seguiti")
+                if artists_data:
+                    import pandas as pd
+                    df_artists = pd.DataFrame(artists_data)
+                    df_artists.columns = ["Ticket Acquistati", "Artista"]
+                    st.bar_chart(df_artists.set_index("Artista"))
+                else:
+                    st.info("Nessun artista registrato.")
+
+    st.divider()
     render_backend_status()
 
 
@@ -228,7 +360,7 @@ def get_event_artists(event: dict) -> str:
     if not isinstance(artists, list) or not artists:
         return "-"
 
-    names = [artist.get("name") for artist in artists if isinstance(artist, dict) and artist.get("name")]
+    names = [str(artist.get("name")) for artist in artists if isinstance(artist, dict) and artist.get("name")]
     return ", ".join(names) if names else "-"
 
 
@@ -573,8 +705,8 @@ def render_events_page() -> None:
             submitted = st.form_submit_button("🔍 Cerca con Smart Finder", use_container_width=True)
 
     if submitted:
-        st.session_state["events_city"] = city_filter.strip()
-        st.session_state["events_artist"] = artist_filter.strip()
+        st.session_state["events_city"] = (city_filter or "").strip()
+        st.session_state["events_artist"] = (artist_filter or "").strip()
         st.session_state["events_genre"] = genre_filter
         st.session_state["events_limit"] = int(result_limit)
 
@@ -822,7 +954,7 @@ def render_ticket_purchase_form() -> None:
 
     with st.form("ticket-purchase-form"):
         event_id = st.text_input("Event ID", value=str(prepared_event_id), placeholder="Z59rmIYnyZae6")
-        user_id = st.text_input("User ID", value=active_user_id)
+        user_id = st.text_input("User ID", value=st.session_state.get("active_user_id", "user_demo_001"))
         ticket_id = st.text_input("Ticket ID", placeholder="ticket_demo_999")
 
         seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
@@ -839,12 +971,12 @@ def render_ticket_purchase_form() -> None:
         return
 
     required_values = {
-        "event_id": event_id.strip(),
-        "user_id": user_id.strip(),
-        "ticket_id": ticket_id.strip(),
-        "section": section.strip(),
-        "row": row.strip(),
-        "seat": seat.strip(),
+        "event_id": (event_id or "").strip(),
+        "user_id": (user_id or "").strip(),
+        "ticket_id": (ticket_id or "").strip(),
+        "section": (section or "").strip(),
+        "row": (row or "").strip(),
+        "seat": (seat or "").strip(),
     }
     missing_fields = [field for field, value in required_values.items() if not value]
 
@@ -894,8 +1026,7 @@ def render_ticket_summary(ticket: dict) -> None:
 def render_ticket_history() -> None:
     st.subheader("Storico ticket")
 
-    active_user_id = get_active_user_id()
-    saved_user_id = st.session_state.get("ticket_history_user_id", active_user_id)
+    saved_user_id = st.session_state.get("ticket_history_user_id", st.session_state.get("active_user_id", "user_demo_001"))
     saved_limit = int(st.session_state.get("ticket_history_limit", 10))
 
     with st.form("ticket-history-form"):
@@ -980,6 +1111,12 @@ def render_admin_page() -> None:
         return
 
     st.header("Admin")
+    
+    if st.session_state.get("active_user_role", "user") != "admin":
+        st.error("Accesso negato. Privilegi di amministratore richiesti per accedere a questa sezione.")
+        st.info("Usa lo switcher nella barra laterale per selezionare l'utente demo 'alfio' (admin).")
+        return
+
     st.write("Pannello demo per aggiornare lo stato di un evento e la locandina.")
 
     status_tab, poster_tab = st.tabs(["Stato evento", "Locandina evento"])
