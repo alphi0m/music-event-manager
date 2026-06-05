@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, request
 from pymongo.errors import DuplicateKeyError, PyMongoError
 
-from api.serialization import serialize_document
+from .serialization import serialize_document
 from database.config import DB_NAME, get_client, get_database
 from database.queries.crud_queries import (
     add_favorite,

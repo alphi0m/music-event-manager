@@ -211,6 +211,14 @@ def build_demo_users(events: list[dict]) -> list[dict]:
             "role": "user",
             "favorites": favorite_ids[1:],
         },
+        {
+            "_id": "user_demo_003",
+            "username": "matteo",
+            "email": "matteo@example.com",
+            "password_hash": "demo_hash_not_for_production",
+            "role": "user",
+            "favorites": favorite_ids[:1],
+        },
     ]
 
 
