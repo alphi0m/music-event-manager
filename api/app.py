@@ -308,6 +308,30 @@ def create_app() -> Flask:
         except PyMongoError as error:
             return api_error("Database query failed.", 503, details=str(error))
 
+    @app.post("/api/users/login")
+    def login_api_user():
+        body, error_response = get_json_body()
+        if error_response:
+            return error_response
+        assert body is not None
+
+        validation_error = validate_required_fields(body, {"username", "password_hash"})
+        if validation_error:
+            return validation_error
+
+        try:
+            db = get_database()
+            user = db.Users.find_one({"username": body["username"]})
+            if user is None:
+                return api_error("User not found.", 404)
+
+            if user.get("password_hash") != body["password_hash"]:
+                return api_error("Invalid credentials.", 401)
+
+            return jsonify(serialize_user(user)), 200
+        except PyMongoError as error:
+            return api_error("Database query failed.", 503, details=str(error))
+
     @app.get("/api/users/<user_id>")
     def get_api_user(user_id: str):
         try:
