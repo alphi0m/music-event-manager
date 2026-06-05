@@ -1,4 +1,6 @@
 import streamlit as st
+import uuid
+from datetime import datetime, timezone
 
 try:
     from frontend.api_client import (
@@ -50,25 +52,775 @@ except ModuleNotFoundError:
     )
 
 
-PAGES = {
-    "Dashboard": "dashboard",
-    "Eventi": "events",
-    "Preferiti": "favorites",
-    "Venue vicine": "venues",
-    "Ticket utente": "tickets",
-    "Admin": "admin",
-}
+# ─────────────────────────────────────────────
+# Constants
+# ─────────────────────────────────────────────
 
 EVENT_STATUSES = ["onsale", "offsale", "cancelled", "postponed", "rescheduled"]
 
+MESI_ITALIANI = [
+    "", "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+    "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
+]
+
+STATUS_CONFIG = {
+    "onsale": {"label": "In Vendita", "icon": "🟢", "color": "#10B981", "bg": "rgba(16,185,129,0.15)"},
+    "offsale": {"label": "Non in Vendita", "icon": "🟠", "color": "#F59E0B", "bg": "rgba(245,158,11,0.15)"},
+    "cancelled": {"label": "Annullato", "icon": "🔴", "color": "#EF4444", "bg": "rgba(239,68,68,0.15)"},
+    "postponed": {"label": "Posticipato", "icon": "🟡", "color": "#EAB308", "bg": "rgba(234,179,8,0.15)"},
+    "rescheduled": {"label": "Riprogrammato", "icon": "🔵", "color": "#3B82F6", "bg": "rgba(59,130,246,0.15)"},
+}
+
+TICKET_STATUS_CONFIG = {
+    "reserved": {"label": "Prenotato", "icon": "🟡", "color": "#EAB308", "bg": "rgba(234,179,8,0.15)"},
+    "paid": {"label": "Pagato", "icon": "🟢", "color": "#10B981", "bg": "rgba(16,185,129,0.15)"},
+    "cancelled": {"label": "Annullato", "icon": "🔴", "color": "#EF4444", "bg": "rgba(239,68,68,0.15)"},
+}
+
+NOTIF_TYPE_CONFIG = {
+    "event_cancelled": {"icon": "🚫", "label": "Evento Annullato"},
+    "event_postponed": {"icon": "⏳", "label": "Evento Posticipato"},
+    "event_deleted": {"icon": "🗑️", "label": "Evento Eliminato"},
+}
+
+CITY_PRESETS = {
+    "Milano": (9.19, 45.46),
+    "Roma": (12.4964, 41.9028),
+    "Napoli": (14.2681, 40.8518),
+    "Torino": (7.6869, 45.0703),
+    "Bologna": (11.3426, 44.4949),
+    "Firenze": (11.2558, 43.7696),
+}
+
+
+# ─────────────────────────────────────────────
+# CSS Theme Injection
+# ─────────────────────────────────────────────
+
+CUSTOM_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* === Global === */
+html, body, .stApp, .stApp * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* === FORCE DARK THEME === */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stAppViewBlockContainer"],
+.main,
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    background-color: #0f0f13 !important;
+    color: #FAFAFA !important;
+}
+
+/* Force text color on all elements */
+.stApp p, .stApp span, .stApp div, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+.stMarkdown, .stMarkdown p, .stMarkdown span,
+[data-testid="stText"],
+[data-testid="stCaption"],
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p {
+    color: #FAFAFA !important;
+}
+
+/* Captions should be lighter */
+[data-testid="stCaption"], [data-testid="stCaption"] p, .stCaption {
+    color: rgba(255,255,255,0.45) !important;
+}
+
+/* Input fields dark background */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stSelectbox > div > div,
+[data-testid="stSelectbox"] > div,
+textarea {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+    border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Selectbox dropdown */
+[data-baseweb="select"] > div {
+    background-color: #1a1a28 !important;
+    border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+[data-baseweb="popover"] {
+    background-color: #1a1a28 !important;
+}
+
+[data-baseweb="menu"] {
+    background-color: #1a1a28 !important;
+}
+
+[data-baseweb="menu"] li {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+}
+
+[data-baseweb="menu"] li:hover {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+}
+
+/* Containers / cards dark bg */
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+    background-color: #16161e !important;
+    border-color: rgba(139, 92, 246, 0.1) !important;
+    border-radius: 14px !important;
+}
+
+/* Checkbox and date input */
+[data-testid="stCheckbox"] label span {
+    color: #FAFAFA !important;
+}
+
+[data-testid="stDateInput"] > div > div > input {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+}
+
+/* Alert/info/success/warning/error boxes */
+[data-testid="stAlert"] {
+    background-color: rgba(26, 26, 40, 0.6) !important;
+    border-radius: 10px !important;
+}
+
+/* Dataframe */
+[data-testid="stDataFrame"], .stDataFrame {
+    border-radius: 10px !important;
+}
+
+/* Charts background */
+[data-testid="stArrowVegaLiteChart"] {
+    background-color: transparent !important;
+}
+
+/* Map container */
+[data-testid="stDeckGlJsonChart"] iframe {
+    border-radius: 14px !important;
+}
+
+/* === Hide default elements === */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: rgba(15, 15, 19, 0.85) !important;
+    backdrop-filter: blur(12px);
+}
+
+/* === Sidebar === */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #141420 0%, #0d0d15 100%) !important;
+    border-right: 1px solid rgba(139, 92, 246, 0.12) !important;
+}
+
+section[data-testid="stSidebar"] .stRadio > div {
+    gap: 2px !important;
+}
+
+section[data-testid="stSidebar"] .stRadio > div > label {
+    padding: 10px 16px !important;
+    border-radius: 10px !important;
+    transition: all 0.25s ease !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] .stRadio > div > label:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+/* === Buttons === */
+.stButton > button {
+    background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #EC4899 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1.2rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25) !important;
+    letter-spacing: 0.3px !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0) !important;
+}
+
+/* Secondary/danger button override via key naming - handled in HTML */
+
+/* === Containers / Cards === */
+div[data-testid="stExpander"] {
+    border: 1px solid rgba(139, 92, 246, 0.1) !important;
+    border-radius: 14px !important;
+    background: rgba(20, 20, 32, 0.6) !important;
+}
+
+/* === Metrics === */
+[data-testid="stMetricValue"] {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: rgba(255, 255, 255, 0.45) !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    font-weight: 500 !important;
+}
+
+/* === Tabs === */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px 10px 0 0 !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: rgba(139, 92, 246, 0.06) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #8B5CF6 !important;
+}
+
+/* === Forms === */
+[data-testid="stForm"] {
+    border: 1px solid rgba(139, 92, 246, 0.1) !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    background: rgba(20, 20, 32, 0.4) !important;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.45); }
+
+/* === Dividers === */
+hr { border-color: rgba(139, 92, 246, 0.08) !important; }
+
+/* === Custom CSS classes === */
+.hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #C4B5FD, #8B5CF6, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+.kpi-card {
+    background: linear-gradient(145deg, #1e1e30 0%, #181828 100%);
+    border: 1px solid rgba(139, 92, 246, 0.12);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.08);
+}
+
+.kpi-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8B5CF6, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.kpi-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.kpi-icon {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 64px 24px;
+}
+
+.empty-state .empty-emoji {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.empty-state .empty-title {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-state .empty-sub {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.event-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FAFAFA;
+    margin-bottom: 2px;
+    line-height: 1.35;
+}
+
+.event-card-artists {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.event-card-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+}
+
+.event-card-info .info-icon {
+    margin-right: 6px;
+    opacity: 0.7;
+}
+
+.ticket-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(139, 92, 246, 0.15);
+    color: #A78BFA;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.user-card-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #FAFAFA;
+}
+
+.user-card-role {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.role-admin {
+    background: rgba(139, 92, 246, 0.2);
+    color: #A78BFA;
+}
+
+.role-user {
+    background: rgba(236, 72, 153, 0.15);
+    color: #F472B6;
+}
+
+.section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 8px;
+    margin-top: 16px;
+}
+
+.notif-card {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: rgba(20, 20, 32, 0.5);
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.notif-unread {
+    border-left: 3px solid #10B981;
+    background: rgba(16, 185, 129, 0.04);
+}
+
+.notif-read {
+    border-left: 3px solid #374151;
+    opacity: 0.7;
+}
+
+.venue-distance-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60A5FA;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.city-preset-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: rgba(139, 92, 246, 0.1);
+    color: #A78BFA;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 2px;
+}
+
+.danger-zone {
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    border-radius: 12px;
+    padding: 16px;
+    background: rgba(239, 68, 68, 0.04);
+}
+</style>
+"""
+
+
+# ─────────────────────────────────────────────
+# Page Configuration
+# ─────────────────────────────────────────────
 
 def configure_page() -> None:
     st.set_page_config(
         page_title="MusicEvent Manager",
+        page_icon="🎵",
         layout="wide",
         initial_sidebar_state="expanded",
     )
+    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
+
+# ─────────────────────────────────────────────
+# Formatting Helpers
+# ─────────────────────────────────────────────
+
+def format_date_human(date_str: str | None) -> str:
+    """Format an ISO date string to a human-readable Italian format."""
+    if not date_str or not isinstance(date_str, str):
+        return "—"
+    try:
+        date_str_clean = str(date_str).replace("Z", "+00:00")
+        if "T" in date_str_clean:
+            dt = datetime.fromisoformat(date_str_clean)
+            return f"{dt.day} {MESI_ITALIANI[dt.month]} {dt.year} — {dt.strftime('%H:%M')}"
+        else:
+            dt = datetime.fromisoformat(date_str_clean)
+            return f"{dt.day} {MESI_ITALIANI[dt.month]} {dt.year}"
+    except (ValueError, IndexError):
+        return str(date_str)
+
+
+def format_relative_time(date_str: str | None) -> str:
+    """Format a date to relative time (e.g., '2 ore fa')."""
+    if not date_str:
+        return "—"
+    try:
+        date_str_clean = str(date_str).replace("Z", "+00:00")
+        dt = datetime.fromisoformat(date_str_clean)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        now = datetime.now(timezone.utc)
+        diff = now - dt
+
+        seconds = diff.total_seconds()
+        if seconds < 0:
+            return format_date_human(date_str)
+        elif seconds < 60:
+            return "Adesso"
+        elif seconds < 3600:
+            minutes = int(seconds / 60)
+            return f"{minutes} min fa"
+        elif seconds < 86400:
+            hours = int(seconds / 3600)
+            return f"{hours} {'ora' if hours == 1 else 'ore'} fa"
+        elif diff.days < 7:
+            return f"{diff.days} {'giorno' if diff.days == 1 else 'giorni'} fa"
+        else:
+            return format_date_human(date_str)
+    except (ValueError, TypeError):
+        return str(date_str)
+
+
+def format_distance(meters: int | float | None) -> str:
+    """Format distance in meters to a human-readable string."""
+    if meters is None:
+        return "—"
+    meters_f = float(meters)
+    if meters_f >= 1000:
+        return f"{meters_f / 1000:.1f} km"
+    return f"{int(meters_f)} m"
+
+
+def status_pill_html(status: str) -> str:
+    """Return HTML for a colored status pill."""
+    config = STATUS_CONFIG.get(status.lower(), {"label": status, "icon": "⚪", "color": "#6B7280", "bg": "rgba(107,114,128,0.15)"})
+    return (
+        f'<span class="status-pill" style="background:{config["bg"]}; '
+        f'color:{config["color"]}; border:1px solid {config["color"]}22;">'
+        f'{config["icon"]} {config["label"]}</span>'
+    )
+
+
+def ticket_status_pill_html(status: str) -> str:
+    """Return HTML for a colored ticket status pill."""
+    config = TICKET_STATUS_CONFIG.get(status.lower(), {"label": status, "icon": "⚪", "color": "#6B7280", "bg": "rgba(107,114,128,0.15)"})
+    return (
+        f'<span class="status-pill" style="background:{config["bg"]}; '
+        f'color:{config["color"]}; border:1px solid {config["color"]}22;">'
+        f'{config["icon"]} {config["label"]}</span>'
+    )
+
+
+def generate_ticket_id() -> str:
+    """Generate a unique ticket ID."""
+    return f"ticket_{uuid.uuid4().hex[:12]}"
+
+
+def render_empty_state(emoji: str, title: str, subtitle: str = "") -> None:
+    """Render a centered empty state with emoji and message."""
+    st.markdown(
+        f"""<div class="empty-state">
+            <span class="empty-emoji">{emoji}</span>
+            <div class="empty-title">{title}</div>
+            <div class="empty-sub">{subtitle}</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+
+def render_section_label(text: str) -> None:
+    """Render a small uppercase section label."""
+    st.markdown(f'<div class="section-label">{text}</div>', unsafe_allow_html=True)
+
+
+def render_hero(title: str, subtitle: str = "") -> None:
+    """Render a gradient hero title."""
+    html = f'<div class="hero-title">{title}</div>'
+    if subtitle:
+        html += f'<div class="hero-subtitle">{subtitle}</div>'
+    st.markdown(html, unsafe_allow_html=True)
+
+
+def render_kpi_card(icon: str, value: str, label: str) -> None:
+    """Render a KPI card with icon, value and label."""
+    st.markdown(
+        f"""<div class="kpi-card">
+            <div class="kpi-icon">{icon}</div>
+            <div class="kpi-value">{value}</div>
+            <div class="kpi-label">{label}</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+
+# ─────────────────────────────────────────────
+# Data Extraction Helpers
+# ─────────────────────────────────────────────
+
+def get_nested_value(data: dict, path: list[str], default: str = "—") -> str:
+    value = data
+    for key in path:
+        if not isinstance(value, dict) or key not in value:
+            return default
+        value = value[key]
+    return str(value) if value not in (None, "") else default
+
+
+def get_event_title(event: dict) -> str:
+    return str(event.get("title") or event.get("name") or "Evento senza titolo")
+
+
+def get_event_artists(event: dict) -> str:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        return ""
+    names = [str(a.get("name")) for a in artists if isinstance(a, dict) and a.get("name")]
+    return ", ".join(names) if names else ""
+
+
+def get_event_status(event: dict) -> str:
+    return str(event.get("status") or "sconosciuto")
+
+
+def get_event_poster_url(event: dict) -> str | None:
+    """Return the poster URL for the event."""
+    poster_url = event.get("poster_url")
+    if poster_url and isinstance(poster_url, str):
+        return poster_url
+    images = event.get("images")
+    if not isinstance(images, list) or not images:
+        return None
+    for img in images:
+        if isinstance(img, dict) and img.get("ratio") == "16_9" and img.get("url"):
+            return str(img["url"])
+    for img in images:
+        if isinstance(img, dict) and img.get("url"):
+            return str(img["url"])
+    return None
+
+
+def get_event_city(event: dict) -> str:
+    return get_nested_value(event, ["venue", "address", "city"])
+
+
+def get_event_venue(event: dict) -> str:
+    return get_nested_value(event, ["venue", "name"])
+
+
+def get_event_address(event: dict) -> str:
+    address = event.get("venue", {}).get("address", {})
+    if not isinstance(address, dict):
+        return "—"
+    parts = [
+        address.get("street") or address.get("line1"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(p) for p in parts if p]
+    return ", ".join(clean_parts) if clean_parts else "—"
+
+
+def format_address(address: dict) -> str:
+    if not isinstance(address, dict):
+        return "—"
+    parts = [
+        address.get("line1") or address.get("street"),
+        address.get("postal_code"),
+        address.get("city"),
+        address.get("country"),
+    ]
+    clean_parts = [str(p) for p in parts if p]
+    return ", ".join(clean_parts) if clean_parts else "—"
+
+
+def get_coordinates(document: dict) -> tuple[float | None, float | None]:
+    coordinates = document.get("location", {}).get("coordinates")
+    if not isinstance(coordinates, list) or len(coordinates) < 2:
+        return None, None
+    longitude, latitude = coordinates[0], coordinates[1]
+    if not isinstance(longitude, (int, float)) or not isinstance(latitude, (int, float)):
+        return None, None
+    return float(longitude), float(latitude)
+
+
+def format_price(price: dict) -> str:
+    if not isinstance(price, dict):
+        return "—"
+    amount = price.get("amount")
+    currency = price.get("currency", "EUR")
+    if amount is None:
+        return "—"
+    return f"€ {amount:.2f}" if currency == "EUR" else f"{amount} {currency}"
+
+
+def format_seat(seat_info: dict) -> str:
+    if not isinstance(seat_info, dict):
+        return "—"
+    parts = []
+    if seat_info.get("section"):
+        parts.append(f"Sez. {seat_info['section']}")
+    if seat_info.get("row"):
+        parts.append(f"Fila {seat_info['row']}")
+    if seat_info.get("seat"):
+        parts.append(f"Posto {seat_info['seat']}")
+    return " · ".join(parts) if parts else "—"
+
+
+def get_available_tickets(event: dict) -> int | None:
+    tickets = event.get("available_tickets")
+    return tickets if isinstance(tickets, int) else None
+
+
+def is_event_buyable(event: dict) -> bool:
+    available_tickets = get_available_tickets(event)
+    return get_event_status(event).lower() == "onsale" and (available_tickets is None or available_tickets > 0)
+
+
+# ─────────────────────────────────────────────
+# Session Helpers
+# ─────────────────────────────────────────────
 
 def get_active_user_id() -> str:
     return str(st.session_state.get("active_user_id", "user_demo_001"))
@@ -95,6 +847,10 @@ def refresh_active_user_favorites() -> None:
         st.session_state["active_user_favorites"] = []
 
 
+# ─────────────────────────────────────────────
+# Sidebar
+# ─────────────────────────────────────────────
+
 def render_sidebar() -> str:
     active_uid = st.session_state.get("active_user_id", "user_demo_001")
     unread_count = 0
@@ -104,25 +860,33 @@ def render_sidebar() -> str:
     except Exception:
         pass
 
-    sidebar_pages = {
-        "Dashboard": "dashboard",
-        "Eventi": "events",
-        "Preferiti": "favorites",
-        "Venue vicine": "venues",
-        "Ticket utente": "tickets",
-    }
     role = st.session_state.get("active_user_role", "user")
+
+    sidebar_pages = {
+        "🏠  Dashboard": "dashboard",
+        "🎶  Eventi": "events",
+        "❤️  Preferiti": "favorites",
+        "📍  Venue vicine": "venues",
+        "🎫  I miei Ticket": "tickets",
+    }
     if role == "admin":
-        sidebar_pages["Admin"] = "admin"
-        
-    notif_label = f"Notifiche ({unread_count}) 🔔" if unread_count > 0 else "Notifiche 🔔"
+        sidebar_pages["⚙️  Admin"] = "admin"
+
+    notif_label = f"🔔  Notifiche ({unread_count})" if unread_count > 0 else "🔔  Notifiche"
     sidebar_pages[notif_label] = "notifications"
 
     with st.sidebar:
-        st.title("MusicEvent Manager")
+        # App branding
+        st.markdown(
+            '<div class="hero-title" style="font-size:1.4rem; margin-bottom:4px;">🎵 MusicEvent</div>'
+            '<div style="font-size:0.75rem; color:rgba(255,255,255,0.3); letter-spacing:2px; '
+            'text-transform:uppercase; font-weight:600; margin-bottom:20px;">Manager</div>',
+            unsafe_allow_html=True,
+        )
 
-        # --- Demo session switcher ---
-        st.subheader("Sessione demo")
+        # User profile card
+        render_section_label("Sessione utente")
+
         try:
             users = list_users(limit=50)
         except ApiClientError:
@@ -136,7 +900,6 @@ def render_sidebar() -> str:
             }
             option_labels = list(user_options.keys())
 
-            # Find current selection index
             current_id = get_active_user_id()
             current_index = 0
             for i, label in enumerate(option_labels):
@@ -149,12 +912,12 @@ def render_sidebar() -> str:
                 option_labels,
                 index=current_index,
                 key="session_user_select",
+                label_visibility="collapsed",
             )
 
             selected_user = user_options[selected_label]
             new_user_id = selected_user["_id"]
 
-            # Update session state when user changes
             if new_user_id != st.session_state.get("active_user_id"):
                 st.session_state["active_user_id"] = new_user_id
                 st.session_state["active_user_role"] = selected_user.get("role", "user")
@@ -162,321 +925,189 @@ def render_sidebar() -> str:
                 refresh_active_user_favorites()
                 st.rerun()
 
-            # Ensure state is set on first load
             if "active_user_id" not in st.session_state:
                 st.session_state["active_user_id"] = new_user_id
                 st.session_state["active_user_role"] = selected_user.get("role", "user")
                 st.session_state["active_username"] = selected_user.get("username", new_user_id)
                 refresh_active_user_favorites()
 
-            role_badge = "🔑 Admin" if role == "admin" else "👤 User"
-            st.caption(f"{role_badge} — `{get_active_user_id()}`")
+            # Avatar + role badge
+            username = st.session_state.get("active_username", "User")
+            user_role = st.session_state.get("active_user_role", "user")
+            initial = username[0].upper() if username else "?"
+            avatar_bg = "linear-gradient(135deg, #8B5CF6, #6366F1)" if user_role == "admin" else "linear-gradient(135deg, #EC4899, #F472B6)"
+            role_class = "role-admin" if user_role == "admin" else "role-user"
+            role_label = "🔑 Admin" if user_role == "admin" else "👤 Utente"
+
+            st.markdown(
+                f"""<div class="user-card">
+                    <div class="user-avatar" style="background:{avatar_bg};">{initial}</div>
+                    <div>
+                        <div class="user-card-name">{username}</div>
+                        <span class="user-card-role {role_class}">{role_label}</span>
+                    </div>
+                </div>""",
+                unsafe_allow_html=True,
+            )
         else:
             st.warning("Impossibile caricare la lista utenti.")
             st.session_state.setdefault("active_user_id", "user_demo_001")
             st.session_state.setdefault("active_user_role", "admin")
             st.session_state.setdefault("active_username", "alfio")
 
-        st.divider()
+        st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
 
-        # --- Navigation ---
+        # Navigation
+        render_section_label("Navigazione")
         selected_page = st.radio("Navigazione", list(sidebar_pages.keys()), label_visibility="collapsed")
-        st.divider()
-
-        st.caption("Backend Flask")
-        st.code(get_api_base_url(), language="text")
 
     return sidebar_pages[selected_page]
 
 
-def render_status_badge(label: str, value: str) -> None:
-    st.metric(label, value)
-
-
-def render_backend_status() -> None:
-    st.subheader("Stato backend")
-
-    try:
-        health = get_health()
-    except ApiClientError as error:
-        st.error(str(error))
-        return
-
-    database = health.get("database", {})
-    col_status, col_database = st.columns(2)
-    with col_status:
-        render_status_badge("API", health.get("status", "sconosciuto"))
-    with col_database:
-        render_status_badge("Database", database.get("status", "sconosciuto"))
-
-    if database.get("name"):
-        st.caption(f"Database: `{database['name']}`")
-
+# ─────────────────────────────────────────────
+# Dashboard
+# ─────────────────────────────────────────────
 
 def render_dashboard() -> None:
-    st.header("Dashboard")
-    
     user_id = st.session_state.get("active_user_id", "user_demo_001")
     user_role = st.session_state.get("active_user_role", "admin")
     username = st.session_state.get("active_username", "alfio")
-    
-    st.markdown(f"Benvenuto, **{username}**! Ruolo attivo: `{user_role.upper()}`")
-    st.divider()
+
+    render_hero(
+        f"Benvenuto, {username} 👋",
+        "Pannello di controllo amministratore" if user_role == "admin" else "Il tuo spazio musicale personale",
+    )
 
     if user_role == "admin":
-        st.subheader("📊 Statistiche di Vendita Globali (Admin)")
-        
-        try:
-            with st.spinner("Caricamento statistiche vendite..."):
-                stats = get_admin_sales_stats(user_id)
-        except ApiClientError as error:
-            st.error(f"Errore nel caricamento delle statistiche: {error}")
-            return
-
-        events_data = stats.get("events", [])
-        venues_data = stats.get("venues", [])
-        artists_data = stats.get("artists", [])
-
-        # Calculate KPIs
-        total_tickets = sum(item.get("tickets_sold", 0) for item in events_data)
-        total_revenue = sum(item.get("revenue", 0.0) for item in events_data)
-
-        kpi_col1, kpi_col2 = st.columns(2)
-        with kpi_col1:
-            st.metric("Fatturato Totale", f"€ {total_revenue:,.2f}")
-        with kpi_col2:
-            st.metric("Ticket Venduti", f"{total_tickets} biglietti")
-
-        st.divider()
-
-        # Tables / Graphs
-        tab_events, tab_venues, tab_artists = st.tabs([
-            "📅 Vendite per Evento", 
-            "📍 Vendite per Venue", 
-            "🎸 Vendite per Artista"
-        ])
-
-        with tab_events:
-            if events_data:
-                import pandas as pd
-                df_events = pd.DataFrame(events_data)
-                df_events.columns = ["Fatturato (€)", "Ticket Venduti", "ID Evento", "Titolo Evento"]
-                df_events = df_events[["Titolo Evento", "Ticket Venduti", "Fatturato (€)", "ID Evento"]]
-                st.dataframe(df_events, use_container_width=True, hide_index=True)
-            else:
-                st.info("Nessuna vendita registrata per gli eventi.")
-
-        with tab_venues:
-            if venues_data:
-                import pandas as pd
-                df_venues = pd.DataFrame(venues_data)
-                df_venues.columns = ["Fatturato (€)", "Ticket Venduti", "Città", "Nome Venue", "ID Venue"]
-                df_venues = df_venues[["Nome Venue", "Città", "Ticket Venduti", "Fatturato (€)", "ID Venue"]]
-                st.dataframe(df_venues, use_container_width=True, hide_index=True)
-            else:
-                st.info("Nessuna vendita registrata per le venue.")
-
-        with tab_artists:
-            if artists_data:
-                import pandas as pd
-                df_artists = pd.DataFrame(artists_data)
-                df_artists.columns = ["Fatturato (€)", "Ticket Venduti", "Nome Artista"]
-                df_artists = df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)"]]
-                st.dataframe(df_artists, use_container_width=True, hide_index=True)
-            else:
-                st.info("Nessuna vendita registrata per gli artisti.")
-
+        _render_admin_dashboard(user_id)
     else:
-        st.subheader("🎵 Il Tuo Profilo Musicale (User)")
-        
-        try:
-            with st.spinner("Caricamento del tuo profilo musicale..."):
-                stats = get_user_stats(user_id)
-        except ApiClientError as error:
-            st.error(f"Errore nel caricamento del tuo profilo: {error}")
-            return
+        _render_user_dashboard(user_id)
 
-        genres_data = stats.get("genres", [])
-        artists_data = stats.get("artists", [])
 
-        if not genres_data and not artists_data:
-            st.info("Non hai ancora acquistato biglietti. Acquista il tuo primo biglietto per visualizzare qui le tue statistiche personalizzate!")
-            st.write("Clicca su **Eventi** nel menu laterale per iniziare!")
+def _render_admin_dashboard(user_id: str) -> None:
+    try:
+        with st.spinner("Caricamento statistiche vendite..."):
+            stats = get_admin_sales_stats(user_id)
+    except ApiClientError as error:
+        st.error(f"Errore nel caricamento delle statistiche: {error}")
+        return
+
+    events_data = stats.get("events", [])
+    venues_data = stats.get("venues", [])
+    artists_data = stats.get("artists", [])
+
+    total_tickets = sum(item.get("tickets_sold", 0) for item in events_data)
+    total_revenue = sum(item.get("revenue", 0.0) for item in events_data)
+
+    # KPI Cards
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        render_kpi_card("💰", f"€ {total_revenue:,.2f}", "Fatturato Totale")
+    with col2:
+        render_kpi_card("🎫", f"{total_tickets}", "Biglietti Venduti")
+    with col3:
+        render_kpi_card("🎪", f"{len(events_data)}", "Eventi Attivi")
+
+    st.markdown("<div style='margin:24px 0;'></div>", unsafe_allow_html=True)
+
+    # Charts and tables
+    tab_events, tab_venues, tab_artists = st.tabs([
+        "📅 Vendite per Evento",
+        "📍 Vendite per Venue",
+        "🎸 Vendite per Artista",
+    ])
+
+    with tab_events:
+        if events_data:
+            import pandas as pd
+            df_events = pd.DataFrame(events_data)
+            df_events.columns = ["Fatturato (€)", "Ticket Venduti", "ID Evento", "Titolo Evento"]
+            df_events = df_events[["Titolo Evento", "Ticket Venduti", "Fatturato (€)"]]
+
+            st.bar_chart(df_events.set_index("Titolo Evento")["Ticket Venduti"])
+            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
+            st.dataframe(df_events, use_container_width=True, hide_index=True)
         else:
-            col_g, col_a = st.columns(2)
+            render_empty_state("📊", "Nessuna vendita registrata", "I dati appariranno qui quando ci saranno vendite.")
 
-            with col_g:
-                st.write("#### 🎵 Generi Preferiti")
-                if genres_data:
-                    import pandas as pd
-                    df_genres = pd.DataFrame(genres_data)
-                    df_genres.columns = ["Ticket Acquistati", "Genere"]
-                    st.bar_chart(df_genres.set_index("Genere"))
-                else:
-                    st.info("Nessun genere registrato.")
+    with tab_venues:
+        if venues_data:
+            import pandas as pd
+            df_venues = pd.DataFrame(venues_data)
+            df_venues.columns = ["Fatturato (€)", "Ticket Venduti", "Città", "Nome Venue", "ID Venue"]
+            df_venues = df_venues[["Nome Venue", "Città", "Ticket Venduti", "Fatturato (€)"]]
 
-            with col_a:
-                st.write("#### 🎸 Artisti Più Seguiti")
-                if artists_data:
-                    import pandas as pd
-                    df_artists = pd.DataFrame(artists_data)
-                    df_artists.columns = ["Ticket Acquistati", "Artista"]
-                    st.bar_chart(df_artists.set_index("Artista"))
-                else:
-                    st.info("Nessun artista registrato.")
+            st.bar_chart(df_venues.set_index("Nome Venue")["Ticket Venduti"])
+            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
+            st.dataframe(df_venues, use_container_width=True, hide_index=True)
+        else:
+            render_empty_state("📍", "Nessuna vendita per venue", "I dati appariranno qui quando ci saranno vendite.")
 
-    st.divider()
-    render_backend_status()
+    with tab_artists:
+        if artists_data:
+            import pandas as pd
+            df_artists = pd.DataFrame(artists_data)
+            df_artists.columns = ["Fatturato (€)", "Ticket Venduti", "Nome Artista"]
+            df_artists = df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)"]]
 
-
-def render_placeholder(title: str, description: str, endpoints: list[str]) -> None:
-    st.header(title)
-    st.write(description)
-
-    st.subheader("Endpoint previsti")
-    for endpoint in endpoints:
-        st.code(endpoint, language="text")
-
-    st.info("Schermata predisposta per la prossima issue frontend.")
+            st.bar_chart(df_artists.set_index("Nome Artista")["Ticket Venduti"])
+            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
+            st.dataframe(df_artists, use_container_width=True, hide_index=True)
+        else:
+            render_empty_state("🎸", "Nessuna vendita per artista", "I dati appariranno qui quando ci saranno vendite.")
 
 
-def get_nested_value(data: dict, path: list[str], default: str = "-") -> str:
-    value = data
-    for key in path:
-        if not isinstance(value, dict) or key not in value:
-            return default
-        value = value[key]
+def _render_user_dashboard(user_id: str) -> None:
+    try:
+        with st.spinner("Caricamento del tuo profilo musicale..."):
+            stats = get_user_stats(user_id)
+    except ApiClientError as error:
+        st.error(f"Errore nel caricamento del tuo profilo: {error}")
+        return
 
-    return str(value) if value not in (None, "") else default
+    genres_data = stats.get("genres", [])
+    artists_data = stats.get("artists", [])
 
+    if not genres_data and not artists_data:
+        render_empty_state(
+            "🎵",
+            "Il tuo viaggio musicale inizia qui!",
+            "Acquista il tuo primo biglietto per scoprire le tue statistiche personalizzate.",
+        )
+        st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
+        col_cta = st.columns([1, 2, 1])[1]
+        with col_cta:
+            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
+                st.session_state["_nav_to"] = "events"
+                st.rerun()
+        return
 
-def get_event_title(event: dict) -> str:
-    return str(event.get("title") or event.get("name") or "Evento senza titolo")
+    col_g, col_a = st.columns(2)
 
+    with col_g:
+        st.markdown("#### 🎵 I tuoi Generi Preferiti")
+        if genres_data:
+            import pandas as pd
+            df = pd.DataFrame(genres_data)
+            df.columns = ["Ticket Acquistati", "Genere"]
+            st.bar_chart(df.set_index("Genere"))
+        else:
+            render_empty_state("🎵", "Nessun genere registrato")
 
-def get_event_artists(event: dict) -> str:
-    artists = event.get("artists")
-    if not isinstance(artists, list) or not artists:
-        return "-"
-
-    names = [str(artist.get("name")) for artist in artists if isinstance(artist, dict) and artist.get("name")]
-    return ", ".join(names) if names else "-"
-
-
-def get_event_status(event: dict) -> str:
-    return str(event.get("status") or "sconosciuto")
-
-
-def get_event_poster_url(event: dict) -> str | None:
-    """Return the poster URL for the event.
-
-    Prefers the dedicated poster_url field, then falls back to the
-    first suitable image in the images array (16:9 ratio preferred).
-    """
-    poster_url = event.get("poster_url")
-    if poster_url and isinstance(poster_url, str):
-        return poster_url
-
-    images = event.get("images")
-    if not isinstance(images, list) or not images:
-        return None
-
-    # Prefer 16:9 ratio images
-    for img in images:
-        if isinstance(img, dict) and img.get("ratio") == "16_9" and img.get("url"):
-            return str(img["url"])
-
-    # Fallback to any image with a URL
-    for img in images:
-        if isinstance(img, dict) and img.get("url"):
-            return str(img["url"])
-
-    return None
+    with col_a:
+        st.markdown("#### 🎸 I tuoi Artisti Più Seguiti")
+        if artists_data:
+            import pandas as pd
+            df = pd.DataFrame(artists_data)
+            df.columns = ["Ticket Acquistati", "Artista"]
+            st.bar_chart(df.set_index("Artista"))
+        else:
+            render_empty_state("🎸", "Nessun artista registrato")
 
 
-def get_event_city(event: dict) -> str:
-    return get_nested_value(event, ["venue", "address", "city"])
-
-
-def get_event_venue(event: dict) -> str:
-    return get_nested_value(event, ["venue", "name"])
-
-
-def get_event_address(event: dict) -> str:
-    address = event.get("venue", {}).get("address", {})
-    if not isinstance(address, dict):
-        return "-"
-
-    parts = [
-        address.get("street") or address.get("line1"),
-        address.get("postal_code"),
-        address.get("city"),
-        address.get("country"),
-    ]
-    clean_parts = [str(part) for part in parts if part]
-    return ", ".join(clean_parts) if clean_parts else "-"
-
-
-def format_address(address: dict) -> str:
-    if not isinstance(address, dict):
-        return "-"
-
-    parts = [
-        address.get("line1") or address.get("street"),
-        address.get("postal_code"),
-        address.get("city"),
-        address.get("country"),
-    ]
-    clean_parts = [str(part) for part in parts if part]
-    return ", ".join(clean_parts) if clean_parts else "-"
-
-
-def get_coordinates(document: dict) -> tuple[float | None, float | None]:
-    coordinates = document.get("location", {}).get("coordinates")
-    if not isinstance(coordinates, list) or len(coordinates) < 2:
-        return None, None
-
-    longitude, latitude = coordinates[0], coordinates[1]
-    if not isinstance(longitude, (int, float)) or not isinstance(latitude, (int, float)):
-        return None, None
-
-    return float(longitude), float(latitude)
-
-
-def format_price(price: dict) -> str:
-    if not isinstance(price, dict):
-        return "-"
-
-    amount = price.get("amount")
-    currency = price.get("currency", "EUR")
-    if amount is None:
-        return "-"
-
-    return f"{amount} {currency}"
-
-
-def format_seat(seat_info: dict) -> str:
-    if not isinstance(seat_info, dict):
-        return "-"
-
-    parts = [
-        seat_info.get("section"),
-        seat_info.get("row"),
-        seat_info.get("seat"),
-    ]
-    clean_parts = [str(part) for part in parts if part]
-    return " / ".join(clean_parts) if clean_parts else "-"
-
-
-def get_available_tickets(event: dict) -> int | None:
-    tickets = event.get("available_tickets")
-    return tickets if isinstance(tickets, int) else None
-
-
-def is_event_buyable(event: dict) -> bool:
-    available_tickets = get_available_tickets(event)
-    return get_event_status(event).lower() == "onsale" and (available_tickets is None or available_tickets > 0)
-
+# ─────────────────────────────────────────────
+# Events Page
+# ─────────────────────────────────────────────
 
 def render_favorite_toggle(event_id: str, key_suffix: str = "") -> None:
     """Render a heart toggle button for adding/removing an event from favorites."""
@@ -487,7 +1118,7 @@ def render_favorite_toggle(event_id: str, key_suffix: str = "") -> None:
     favorites = get_active_user_favorites()
     is_favorite = event_id in favorites
 
-    button_label = "❤️ Nei preferiti" if is_favorite else "🤍 Aggiungi ai preferiti"
+    button_label = "❤️ Preferito" if is_favorite else "🤍 Salva"
     button_key = f"fav-toggle-{event_id}-{key_suffix}"
 
     if st.button(button_label, key=button_key):
@@ -497,7 +1128,7 @@ def render_favorite_toggle(event_id: str, key_suffix: str = "") -> None:
                 st.toast("Rimosso dai preferiti.")
             else:
                 add_favorite(user_id, event_id)
-                st.toast("Aggiunto ai preferiti!")
+                st.toast("Aggiunto ai preferiti! ❤️")
             refresh_active_user_favorites()
             st.rerun()
         except ApiClientError as error:
@@ -509,148 +1140,82 @@ def render_event_card(event: dict) -> None:
     title = get_event_title(event)
     status = get_event_status(event)
     poster_url = get_event_poster_url(event)
+    artists = get_event_artists(event)
+    date_str = format_date_human(str(event.get("date") or ""))
+    city = get_event_city(event)
+    venue_name = get_event_venue(event)
+    available = get_available_tickets(event)
 
     with st.container(border=True):
-        # Layout: poster thumbnail on the left, info on the right
         if poster_url:
             poster_col, info_col = st.columns([1, 3])
             with poster_col:
                 st.image(poster_url, use_container_width=True)
             with info_col:
-                header, status_col = st.columns([4, 1])
-                with header:
-                    st.subheader(title)
-                with status_col:
-                    st.caption("Stato")
-                    st.code(status, language="text")
-
-                col_date, col_city, col_venue, col_tickets = st.columns(4)
-                col_date.metric("Data", str(event.get("date") or "-"))
-                col_city.metric("Citta", get_event_city(event))
-                col_venue.metric("Venue", get_event_venue(event))
-                col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
-
-                artists = get_event_artists(event)
-                if artists != "-":
-                    st.caption(f"Artisti: {artists}")
+                _render_event_card_info(title, artists, status, date_str, city, venue_name, available, event_id)
         else:
-            header, status_col = st.columns([4, 1])
-            with header:
-                st.subheader(title)
-            with status_col:
-                st.caption("Stato")
-                st.code(status, language="text")
-
-            col_date, col_city, col_venue, col_tickets = st.columns(4)
-            col_date.metric("Data", str(event.get("date") or "-"))
-            col_city.metric("Citta", get_event_city(event))
-            col_venue.metric("Venue", get_event_venue(event))
-            col_tickets.metric("Ticket", str(event.get("available_tickets", "-")))
-
-            artists = get_event_artists(event)
-            if artists != "-":
-                st.caption(f"Artisti: {artists}")
-
-        action_col, fav_col, id_col = st.columns([1, 1, 2])
-        with action_col:
-            if st.button("Apri dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
-                st.session_state["selected_event_id"] = event_id
-                st.rerun()
-        with fav_col:
-            render_favorite_toggle(event_id, key_suffix="card")
-        with id_col:
-            if event_id:
-                st.code(event_id, language="text")
+            _render_event_card_info(title, artists, status, date_str, city, venue_name, available, event_id)
 
 
-def render_artist_details(event: dict) -> None:
-    artists = event.get("artists")
-    if not isinstance(artists, list) or not artists:
-        st.info("Nessun artista associato a questo evento.")
-        return
+def _render_event_card_info(
+    title: str,
+    artists: str,
+    status: str,
+    date_str: str,
+    city: str,
+    venue_name: str,
+    available: int | None,
+    event_id: str,
+) -> None:
+    # Title + status pill
+    col_title, col_status = st.columns([4, 1])
+    with col_title:
+        st.markdown(f'<div class="event-card-title">{title}</div>', unsafe_allow_html=True)
+        if artists:
+            st.markdown(f'<div class="event-card-artists">🎤 {artists}</div>', unsafe_allow_html=True)
+    with col_status:
+        st.markdown(status_pill_html(status), unsafe_allow_html=True)
 
-    for artist in artists:
-        if not isinstance(artist, dict):
-            continue
+    # Info row
+    info_parts = []
+    if date_str and date_str != "—":
+        info_parts.append(f"📅 {date_str}")
+    location_parts = []
+    if city and city != "—":
+        location_parts.append(city)
+    if venue_name and venue_name != "—":
+        location_parts.append(venue_name)
+    if location_parts:
+        info_parts.append(f"📍 {' — '.join(location_parts)}")
+    if available is not None:
+        info_parts.append(f"🎫 {available} disponibili")
 
-        with st.container(border=True):
-            st.write(artist.get("name", "Artista senza nome"))
-            genres = artist.get("genres")
-            if isinstance(genres, list) and genres:
-                st.caption(", ".join(str(genre) for genre in genres))
+    for part in info_parts:
+        st.markdown(f'<div class="event-card-info">{part}</div>', unsafe_allow_html=True)
 
+    st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
 
-def render_event_detail(event_id: str) -> None:
-    if st.button("Torna alla lista eventi"):
-        st.session_state.pop("selected_event_id", None)
-        st.rerun()
-
-    try:
-        with st.spinner("Caricamento dettaglio evento..."):
-            event = get_event_details(event_id)
-    except ApiClientError as error:
-        if error.status_code == 404:
-            st.error("Evento non trovato.")
-        else:
-            st.error(str(error))
-        return
-
-    title = get_event_title(event)
-    status = get_event_status(event)
-    poster_url = get_event_poster_url(event)
-
-    st.header(title)
-    st.caption(event_id)
-
-    # Show poster at top of detail view
-    if poster_url:
-        st.image(poster_url, use_container_width=True)
-
-    status_col, date_col, tickets_col, genre_col = st.columns(4)
-    status_col.metric("Stato", status)
-    date_col.metric("Data", str(event.get("date") or "-"))
-    tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
-    genre_col.metric("Genere", str(event.get("genre") or "-"))
-
-    # Favorite toggle in detail view
-    render_favorite_toggle(event_id, key_suffix="detail")
-
-    if is_event_buyable(event):
-        st.success("Evento acquistabile.")
-    elif status.lower() in {"offsale", "cancelled"}:
-        st.warning("Evento non acquistabile.")
-    else:
-        st.info("Stato evento da verificare.")
-
-    st.subheader("Venue")
-    venue_col, city_col = st.columns(2)
-    venue_col.write(get_event_venue(event))
-    city_col.write(get_event_city(event))
-    st.caption(get_event_address(event))
-
-    st.subheader("Artisti")
-    render_artist_details(event)
-
-    st.subheader("Acquisto")
-    if is_event_buyable(event):
-        if st.button("Prepara acquisto ticket"):
-            st.session_state["ticket_event_id"] = event_id
-            st.success("Evento salvato per il flusso ticket.")
-    else:
-        st.info("Il ticket non puo essere acquistato per lo stato corrente dell'evento.")
+    # Actions
+    action_col, fav_col, spacer_col = st.columns([1, 1, 2])
+    with action_col:
+        if st.button("🔍 Dettaglio", key=f"event-detail-{event_id}", disabled=not event_id):
+            st.session_state["selected_event_id"] = event_id
+            st.rerun()
+    with fav_col:
+        render_favorite_toggle(event_id, key_suffix="card")
 
 
 def render_events_page() -> None:
-    import datetime
-
-    st.header("Eventi")
+    import datetime as dt_module
 
     selected_event_id = st.session_state.get("selected_event_id")
     if selected_event_id:
         render_event_detail(str(selected_event_id))
         return
 
-    # Recupera generi per il dropdown
+    render_hero("🎶 Eventi", "Scopri i migliori eventi musicali")
+
+    # Fetch genres for dropdown
     try:
         genres_data = list_event_genres()
         genres = ["Tutti"] + [g["_id"] for g in genres_data if g.get("_id")]
@@ -662,46 +1227,47 @@ def render_events_page() -> None:
     saved_genre = st.session_state.get("events_genre", "Tutti")
     saved_limit = int(st.session_state.get("events_limit", 10))
 
-    # Costruisci i valori di default delle date
+    # Date defaults
     default_date_val = []
     if st.session_state.get("events_date_from"):
         try:
-            d_from = datetime.datetime.fromisoformat(st.session_state["events_date_from"]).date()
+            d_from = dt_module.datetime.fromisoformat(st.session_state["events_date_from"]).date()
             default_date_val.append(d_from)
         except ValueError:
             pass
     if st.session_state.get("events_date_to"):
         try:
-            d_to = datetime.datetime.fromisoformat(st.session_state["events_date_to"]).date()
+            d_to = dt_module.datetime.fromisoformat(st.session_state["events_date_to"]).date()
             default_date_val.append(d_to)
         except ValueError:
             pass
 
-    with st.form("events-filter-form"):
-        col_city, col_artist, col_genre = st.columns([1, 1, 1])
-        with col_city:
-            city_filter = st.text_input("Città", value=saved_city, placeholder="Milano, Roma...")
-        with col_artist:
-            artist_filter = st.text_input("Artista", value=saved_artist, placeholder="Coldplay, Muse...")
-        with col_genre:
-            default_index = 0
-            if saved_genre in genres:
-                default_index = genres.index(saved_genre)
-            genre_filter = st.selectbox("Genere", options=genres, index=default_index)
+    # Filters in expander
+    with st.expander("🔍 Filtri di ricerca", expanded=False):
+        with st.form("events-filter-form"):
+            col_city, col_artist, col_genre = st.columns(3)
+            with col_city:
+                city_filter = st.text_input("🏙️ Città", value=saved_city, placeholder="Milano, Roma...")
+            with col_artist:
+                artist_filter = st.text_input("🎤 Artista", value=saved_artist, placeholder="Coldplay, Muse...")
+            with col_genre:
+                default_index = 0
+                if saved_genre in genres:
+                    default_index = genres.index(saved_genre)
+                genre_filter = st.selectbox("🎵 Genere", options=genres, index=default_index)
 
-        col_dates, col_limit, col_submit = st.columns([2, 1, 1])
-        with col_dates:
-            date_range = st.date_input(
-                "Intervallo date",
-                value=default_date_val,
-                help="Seleziona una data di inizio e una di fine",
-            )
-        with col_limit:
-            result_limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
-        with col_submit:
-            st.write("")
-            st.write("")
-            submitted = st.form_submit_button("🔍 Cerca con Smart Finder", use_container_width=True)
+            col_dates, col_limit, col_submit = st.columns([2, 1, 1])
+            with col_dates:
+                date_range = st.date_input(
+                    "📅 Intervallo date",
+                    value=default_date_val,
+                    help="Seleziona una data di inizio e una di fine",
+                )
+            with col_limit:
+                result_limit = st.number_input("Limite risultati", min_value=1, max_value=50, value=saved_limit, step=1)
+            with col_submit:
+                st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
+                submitted = st.form_submit_button("🔍 Cerca", use_container_width=True)
 
     if submitted:
         st.session_state["events_city"] = (city_filter or "").strip()
@@ -736,19 +1302,19 @@ def render_events_page() -> None:
         with cols[0]:
             badges = []
             if current_city:
-                badges.append(f"📍 Città: **{current_city}**")
+                badges.append(f"📍 **{current_city}**")
             if current_artist:
-                badges.append(f"🎸 Artista: **{current_artist}**")
+                badges.append(f"🎤 **{current_artist}**")
             if current_genre != "Tutti":
-                badges.append(f"🎵 Genere: **{current_genre}**")
+                badges.append(f"🎵 **{current_genre}**")
             if current_date_from:
+                date_label = f"📅 **{format_date_human(current_date_from)}**"
                 if current_date_to:
-                    badges.append(f"📅 Date: **{current_date_from}** a **{current_date_to}**")
-                else:
-                    badges.append(f"📅 Da: **{current_date_from}**")
-            st.markdown("Filtri attivi: " + " | ".join(badges))
+                    date_label += f" → **{format_date_human(current_date_to)}**"
+                badges.append(date_label)
+            st.markdown("Filtri attivi: " + " · ".join(badges))
         with cols[1]:
-            if st.button("Resetta filtri 🗑️", use_container_width=True):
+            if st.button("✕ Resetta", use_container_width=True):
                 st.session_state["events_city"] = ""
                 st.session_state["events_artist"] = ""
                 st.session_state["events_genre"] = "Tutti"
@@ -772,21 +1338,123 @@ def render_events_page() -> None:
         return
 
     if not events:
-        st.info("Nessun evento trovato con i filtri selezionati.")
+        render_empty_state("🔍", "Nessun evento trovato", "Prova a modificare i filtri di ricerca.")
         return
 
-    st.caption(f"Risultati trovati: {len(events)}")
+    st.markdown(f"**{len(events)}** eventi trovati")
+    st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
 
     for event in events:
         render_event_card(event)
 
 
-def render_favorites_page() -> None:
-    st.header("Preferiti")
+# ─────────────────────────────────────────────
+# Event Detail
+# ─────────────────────────────────────────────
 
+def render_event_detail(event_id: str) -> None:
+    if st.button("← Torna alla lista"):
+        st.session_state.pop("selected_event_id", None)
+        st.rerun()
+
+    try:
+        with st.spinner("Caricamento dettaglio evento..."):
+            event = get_event_details(event_id)
+    except ApiClientError as error:
+        if error.status_code == 404:
+            st.error("Evento non trovato.")
+        else:
+            st.error(str(error))
+        return
+
+    title = get_event_title(event)
+    status = get_event_status(event)
+    poster_url = get_event_poster_url(event)
+
+    # Hero with poster
+    if poster_url:
+        st.image(poster_url, use_container_width=True)
+
+    # Title and status
+    col_t, col_s = st.columns([4, 1])
+    with col_t:
+        render_hero(title)
+    with col_s:
+        st.markdown(f"<div style='margin-top:12px;'>{status_pill_html(status)}</div>", unsafe_allow_html=True)
+
+    # Key info
+    col_date, col_genre, col_tickets = st.columns(3)
+    col_date.metric("📅 Data", format_date_human(str(event.get("date") or "")))
+    col_genre.metric("🎵 Genere", str(event.get("genre") or "—"))
+    col_tickets.metric("🎫 Disponibili", str(event.get("available_tickets", "—")))
+
+    # Favorite
+    render_favorite_toggle(event_id, key_suffix="detail")
+
+    # Buyability notice
+    if is_event_buyable(event):
+        st.success("✅ Questo evento è acquistabile!")
+    elif status.lower() in {"offsale", "cancelled"}:
+        st.warning("⚠️ Questo evento non è attualmente acquistabile.")
+
+    st.divider()
+
+    # Venue section
+    st.markdown("#### 📍 Venue")
+    venue_col, city_col = st.columns(2)
+    with venue_col:
+        st.markdown(f"**{get_event_venue(event)}**")
+    with city_col:
+        st.markdown(f"📍 {get_event_city(event)}")
+    st.caption(get_event_address(event))
+
+    st.divider()
+
+    # Artists
+    st.markdown("#### 🎤 Artisti")
+    render_artist_details(event)
+
+    st.divider()
+
+    # Purchase section
+    st.markdown("#### 🎫 Acquista")
+    if is_event_buyable(event):
+        if st.button("🎫 Acquista Biglietto", use_container_width=True):
+            st.session_state["ticket_event_id"] = event_id
+            st.session_state["ticket_event_title"] = title
+            st.success("Evento selezionato! Vai alla sezione **I miei Ticket** per completare l'acquisto.")
+    else:
+        st.info("Il biglietto non può essere acquistato per lo stato corrente dell'evento.")
+
+
+def render_artist_details(event: dict) -> None:
+    artists = event.get("artists")
+    if not isinstance(artists, list) or not artists:
+        render_empty_state("🎤", "Nessun artista associato")
+        return
+
+    cols = st.columns(min(len(artists), 3))
+    for i, artist in enumerate(artists):
+        if not isinstance(artist, dict):
+            continue
+        with cols[i % len(cols)]:
+            with st.container(border=True):
+                st.markdown(f"**{artist.get('name', 'Artista senza nome')}**")
+                genres = artist.get("genres")
+                if isinstance(genres, list) and genres:
+                    genre_text = " · ".join(str(g) for g in genres)
+                    st.caption(f"🎵 {genre_text}")
+
+
+# ─────────────────────────────────────────────
+# Favorites Page
+# ─────────────────────────────────────────────
+
+def render_favorites_page() -> None:
     user_id = get_active_user_id()
     username = st.session_state.get("active_username", user_id)
-    st.write(f"Eventi preferiti di **{username}**.")
+
+    render_hero("❤️ I tuoi Preferiti", f"Gli eventi salvati da {username}")
 
     try:
         with st.spinner("Caricamento preferiti..."):
@@ -796,38 +1464,63 @@ def render_favorites_page() -> None:
         return
 
     if not favorites:
-        st.info("Nessun evento nei preferiti. Aggiungi eventi dalla pagina Eventi!")
+        render_empty_state(
+            "💜",
+            "Nessun evento nei preferiti",
+            "Esplora la sezione Eventi e salva quelli che ti interessano!",
+        )
+        col_cta = st.columns([1, 2, 1])[1]
+        with col_cta:
+            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
+                st.session_state["_nav_to"] = "events"
+                st.rerun()
         return
 
-    st.caption(f"Preferiti: {len(favorites)}")
+    st.markdown(f"**{len(favorites)}** eventi salvati")
+    st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
 
     for fav_event in favorites:
         fav_event_id = str(fav_event.get("_id", ""))
         title = get_event_title(fav_event)
         status = get_event_status(fav_event)
+        date_str = format_date_human(str(fav_event.get("date") or ""))
+        city = get_nested_value(fav_event, ["venue", "address", "city"])
+        venue_name = get_nested_value(fav_event, ["venue", "name"])
 
         with st.container(border=True):
-            header, status_col = st.columns([4, 1])
-            with header:
-                st.subheader(title)
-            with status_col:
-                st.caption("Stato")
-                st.code(status, language="text")
+            col_info, col_status = st.columns([4, 1])
+            with col_info:
+                st.markdown(f'<div class="event-card-title">{title}</div>', unsafe_allow_html=True)
+            with col_status:
+                st.markdown(status_pill_html(status), unsafe_allow_html=True)
 
-            col_date, col_city, col_venue, col_tickets = st.columns(4)
-            col_date.metric("Data", str(fav_event.get("date") or "-"))
-            col_city.metric("Citta", get_nested_value(fav_event, ["venue", "address", "city"]))
-            col_venue.metric("Venue", get_nested_value(fav_event, ["venue", "name"]))
-            col_tickets.metric("Ticket", str(fav_event.get("available_tickets", "-")))
+            info_parts = []
+            if date_str != "—":
+                info_parts.append(f"📅 {date_str}")
+            location = []
+            if city != "—":
+                location.append(city)
+            if venue_name != "—":
+                location.append(venue_name)
+            if location:
+                info_parts.append(f"📍 {' — '.join(location)}")
 
-            action_col, remove_col, id_col = st.columns([1, 1, 2])
+            available = fav_event.get("available_tickets")
+            if available is not None:
+                info_parts.append(f"🎫 {available} disponibili")
+
+            for part in info_parts:
+                st.markdown(f'<div class="event-card-info">{part}</div>', unsafe_allow_html=True)
+
+            st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
+
+            action_col, remove_col, _ = st.columns([1, 1, 2])
             with action_col:
-                if st.button("Apri dettaglio", key=f"fav-detail-{fav_event_id}", disabled=not fav_event_id):
+                if st.button("🔍 Dettaglio", key=f"fav-detail-{fav_event_id}", disabled=not fav_event_id):
                     st.session_state["selected_event_id"] = fav_event_id
-                    st.session_state[st.session_state.get("_page_radio_key", "")] = "Eventi"
                     st.rerun()
             with remove_col:
-                if st.button("❌ Rimuovi", key=f"fav-remove-{fav_event_id}", disabled=not fav_event_id):
+                if st.button("💔 Rimuovi", key=f"fav-remove-{fav_event_id}", disabled=not fav_event_id):
                     try:
                         remove_favorite(user_id, fav_event_id)
                         refresh_active_user_favorites()
@@ -835,26 +1528,40 @@ def render_favorites_page() -> None:
                         st.rerun()
                     except ApiClientError as error:
                         st.error(str(error))
-            with id_col:
-                if fav_event_id:
-                    st.code(fav_event_id, language="text")
 
+
+# ─────────────────────────────────────────────
+# Venues Page
+# ─────────────────────────────────────────────
 
 def render_venues_page() -> None:
-    st.header("Venue vicine")
+    render_hero("📍 Venue vicine", "Trova i locali più vicini a te con query geospaziali")
 
     saved_lng = float(st.session_state.get("venues_lng", 9.19))
     saved_lat = float(st.session_state.get("venues_lat", 45.46))
     saved_distance = int(st.session_state.get("venues_max_distance", 50000))
     saved_limit = int(st.session_state.get("venues_limit", 10))
 
+    # City presets
+    st.markdown("**Città rapide:**")
+    preset_cols = st.columns(len(CITY_PRESETS))
+    for i, (city_name, (lng, lat)) in enumerate(CITY_PRESETS.items()):
+        with preset_cols[i]:
+            if st.button(f"📍 {city_name}", key=f"preset-{city_name}", use_container_width=True):
+                st.session_state["venues_lng"] = lng
+                st.session_state["venues_lat"] = lat
+                st.rerun()
+
+    st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
+
+    # Search form
     with st.form("nearby-venues-form"):
-        lng_col, lat_col, distance_col, limit_col = st.columns([1, 1, 1, 1])
-        with lng_col:
-            longitude = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01)
-        with lat_col:
-            latitude = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01)
-        with distance_col:
+        col1, col2, col3, col4 = st.columns(4)
+        with col1:
+            longitude = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01, format="%.4f")
+        with col2:
+            latitude = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01, format="%.4f")
+        with col3:
             max_distance = st.number_input(
                 "Distanza massima (m)",
                 min_value=1,
@@ -862,10 +1569,10 @@ def render_venues_page() -> None:
                 value=saved_distance,
                 step=1000,
             )
-        with limit_col:
-            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
+        with col4:
+            limit = st.number_input("Risultati", min_value=1, max_value=50, value=saved_limit, step=1)
 
-        submitted = st.form_submit_button("Cerca venue")
+        submitted = st.form_submit_button("🔍 Cerca venue", use_container_width=True)
 
     if submitted:
         st.session_state["venues_lng"] = float(longitude)
@@ -877,21 +1584,6 @@ def render_venues_page() -> None:
     current_lat = float(st.session_state.get("venues_lat", 45.46))
     current_distance = int(st.session_state.get("venues_max_distance", 50000))
     current_limit = int(st.session_state.get("venues_limit", 10))
-
-    params_col, endpoint_col = st.columns([1, 2])
-    with params_col:
-        st.caption("Parametri ricerca")
-        st.code(
-            f"lng={current_lng}\nlat={current_lat}\nmax_distance={current_distance}\nlimit={current_limit}",
-            language="text",
-        )
-    with endpoint_col:
-        st.caption("Endpoint")
-        st.code(
-            "/api/venues/nearby?"
-            f"lng={current_lng}&lat={current_lat}&max_distance={current_distance}&limit={current_limit}",
-            language="text",
-        )
 
     try:
         with st.spinner("Ricerca venue vicine..."):
@@ -906,37 +1598,66 @@ def render_venues_page() -> None:
         return
 
     if not venues:
-        st.info("Nessuna venue trovata con i parametri selezionati.")
+        render_empty_state("📍", "Nessuna venue trovata", "Prova ad aumentare la distanza di ricerca o cambiare posizione.")
         return
 
-    st.caption(f"Risultati: {len(venues)}")
+    st.markdown(f"**{len(venues)}** venue trovate entro **{format_distance(current_distance)}**")
+    st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
 
+    # Map
+    import pandas as pd
+    map_data = []
     for venue in venues:
-        venue_id = str(venue.get("_id", ""))
+        v_lng, v_lat = get_coordinates(venue)
+        if v_lng is not None and v_lat is not None:
+            map_data.append({"lat": v_lat, "lon": v_lng})
+
+    if map_data:
+        df_map = pd.DataFrame(map_data)
+        st.map(df_map, zoom=10)
+        st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
+
+    # Venue cards
+    for venue in venues:
         venue_lng, venue_lat = get_coordinates(venue)
 
         with st.container(border=True):
-            st.subheader(str(venue.get("name") or "Venue senza nome"))
+            col_name, col_dist = st.columns([4, 1])
+            with col_name:
+                st.markdown(f'<div class="event-card-title">{venue.get("name", "Venue senza nome")}</div>', unsafe_allow_html=True)
+            with col_dist:
+                if venue.get("distance") is not None:
+                    st.markdown(
+                        f'<span class="venue-distance-badge">📏 {format_distance(venue["distance"])}</span>',
+                        unsafe_allow_html=True,
+                    )
 
-            city_col, capacity_col, coords_col = st.columns(3)
-            city_col.metric("Citta", get_nested_value(venue, ["address", "city"]))
-            capacity_col.metric("Capacita", str(venue.get("capacity", "-")))
+            info_parts = []
+            city = get_nested_value(venue, ["address", "city"])
+            if city != "—":
+                info_parts.append(f"📍 {city}")
+            capacity = venue.get("capacity")
+            if capacity:
+                info_parts.append(f"🏟️ Capacità: {capacity}")
             if venue_lng is not None and venue_lat is not None:
-                coords_col.metric("Coordinate", f"{venue_lng:.5f}, {venue_lat:.5f}")
-            else:
-                coords_col.metric("Coordinate", "-")
+                info_parts.append(f"🌐 {venue_lat:.4f}, {venue_lng:.4f}")
 
-            st.caption(format_address(venue.get("address", {})))
-            if venue.get("distance") is not None:
-                st.caption(f"Distanza: {venue['distance']} m")
-            if venue_id:
-                st.code(venue_id, language="text")
+            for part in info_parts:
+                st.markdown(f'<div class="event-card-info">{part}</div>', unsafe_allow_html=True)
 
+            address_str = format_address(venue.get("address", {}))
+            if address_str != "—":
+                st.caption(address_str)
+
+
+# ─────────────────────────────────────────────
+# Tickets Page
+# ─────────────────────────────────────────────
 
 def render_tickets_page() -> None:
-    st.header("Ticket utente")
+    render_hero("🎫 I miei Ticket", "Acquista biglietti e consulta il tuo storico")
 
-    purchase_tab, history_tab = st.tabs(["Acquisto", "Storico utente"])
+    purchase_tab, history_tab = st.tabs(["🛒 Acquista", "📋 Storico"])
 
     with purchase_tab:
         render_ticket_purchase_form()
@@ -946,122 +1667,133 @@ def render_tickets_page() -> None:
 
 
 def render_ticket_purchase_form() -> None:
-    st.subheader("Acquisto ticket")
-
     prepared_event_id = st.session_state.get("ticket_event_id", "")
+    prepared_event_title = st.session_state.get("ticket_event_title", "")
     active_user_id = get_active_user_id()
+    active_username = st.session_state.get("active_username", active_user_id)
+
+    if prepared_event_title:
+        st.info(f"🎶 Stai acquistando un biglietto per: **{prepared_event_title}**")
 
     with st.form("ticket-purchase-form"):
-        event_id = st.text_input("Event ID", value=str(prepared_event_id), placeholder="Z59rmIYnyZae6")
-        user_id = st.text_input("User ID", value=st.session_state.get("active_user_id", "user_demo_001"))
-        ticket_id = st.text_input("Ticket ID", placeholder="ticket_demo_999")
+        st.markdown("#### 📍 Dettagli Posto")
+
+        event_id = st.text_input(
+            "Evento",
+            value=str(prepared_event_id),
+            placeholder="Seleziona un evento dalla pagina Eventi",
+            help="ID dell'evento per il quale acquistare il biglietto",
+        )
 
         seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
         with seat_col_1:
-            section = st.text_input("Sezione", value="A")
+            section = st.text_input("🪑 Sezione", value="A")
         with seat_col_2:
-            row = st.text_input("Fila", value="1")
+            row = st.text_input("📐 Fila", value="1")
         with seat_col_3:
-            seat = st.text_input("Posto", value="20")
+            seat = st.text_input("💺 Posto", value="20")
 
-        submitted = st.form_submit_button("Acquista ticket")
+        st.caption(f"Acquisto come: **{active_username}**")
+
+        submitted = st.form_submit_button("🎫 Acquista Biglietto", use_container_width=True)
 
     if not submitted:
         return
 
-    required_values = {
-        "event_id": (event_id or "").strip(),
-        "user_id": (user_id or "").strip(),
-        "ticket_id": (ticket_id or "").strip(),
-        "section": (section or "").strip(),
-        "row": (row or "").strip(),
-        "seat": (seat or "").strip(),
-    }
-    missing_fields = [field for field, value in required_values.items() if not value]
+    event_id_clean = (event_id or "").strip()
+    section_clean = (section or "").strip()
+    row_clean = (row or "").strip()
+    seat_clean = (seat or "").strip()
 
-    if missing_fields:
-        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
+    if not event_id_clean:
+        st.error("Seleziona prima un evento dalla pagina Eventi.")
         return
 
-    seat_info = {
-        "section": required_values["section"],
-        "row": required_values["row"],
-        "seat": required_values["seat"],
-    }
+    missing = []
+    if not section_clean:
+        missing.append("Sezione")
+    if not row_clean:
+        missing.append("Fila")
+    if not seat_clean:
+        missing.append("Posto")
+
+    if missing:
+        st.error(f"Campi obbligatori mancanti: {', '.join(missing)}")
+        return
+
+    # Auto-generate ticket ID
+    auto_ticket_id = generate_ticket_id()
+    seat_info = {"section": section_clean, "row": row_clean, "seat": seat_clean}
 
     try:
-        with st.spinner("Acquisto ticket in corso..."):
+        with st.spinner("Acquisto biglietto in corso..."):
             ticket = purchase_ticket(
-                event_id=required_values["event_id"],
-                user_id=required_values["user_id"],
-                ticket_id=required_values["ticket_id"],
+                event_id=event_id_clean,
+                user_id=active_user_id,
+                ticket_id=auto_ticket_id,
                 seat_info=seat_info,
             )
     except ApiClientError as error:
         st.error(str(error))
         return
 
-    st.success("Ticket acquistato correttamente.")
-    st.session_state["last_ticket_id"] = str(ticket.get("_id", required_values["ticket_id"]))
-    st.session_state["ticket_history_user_id"] = required_values["user_id"]
+    st.success("🎉 Biglietto acquistato con successo!")
+    st.session_state["last_ticket_id"] = str(ticket.get("_id", auto_ticket_id))
+    st.session_state.pop("ticket_event_id", None)
+    st.session_state.pop("ticket_event_title", None)
     render_ticket_summary(ticket)
 
 
 def render_ticket_summary(ticket: dict) -> None:
-    ticket_id = str(ticket.get("_id", "-"))
-
     with st.container(border=True):
-        st.subheader(ticket_id)
-        status_col, event_col, seat_col, price_col = st.columns(4)
-        status_col.metric("Stato", str(ticket.get("status", "-")))
-        event_col.metric("Evento", str(ticket.get("event_id", "-")))
-        seat_col.metric("Posto", format_seat(ticket.get("seat_info", {})))
-        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+        col_id, col_status = st.columns([3, 1])
+        with col_id:
+            st.markdown(f"**🎫 Biglietto**")
+            st.caption(str(ticket.get("_id", "—")))
+        with col_status:
+            t_status = str(ticket.get("status", "—"))
+            st.markdown(ticket_status_pill_html(t_status), unsafe_allow_html=True)
 
-        if ticket.get("purchased_at"):
-            st.caption(f"Acquistato: {ticket['purchased_at']}")
+        col1, col2, col3 = st.columns(3)
+        col1.metric("💺 Posto", format_seat(ticket.get("seat_info", {})))
+        col2.metric("💰 Prezzo", format_price(ticket.get("price", {})))
+        col3.metric("📅 Acquistato", format_date_human(str(ticket.get("purchased_at") or "")))
 
 
 def render_ticket_history() -> None:
-    st.subheader("Storico ticket")
-
-    saved_user_id = st.session_state.get("ticket_history_user_id", st.session_state.get("active_user_id", "user_demo_001"))
+    active_user_id = get_active_user_id()
+    active_username = st.session_state.get("active_username", active_user_id)
     saved_limit = int(st.session_state.get("ticket_history_limit", 10))
 
+    st.markdown(f"Storico biglietti di **{active_username}**")
+
     with st.form("ticket-history-form"):
-        user_col, limit_col, submit_col = st.columns([2, 1, 1])
-        with user_col:
-            user_id = st.text_input("User ID", value=str(saved_user_id), key="ticket-history-user-input")
-        with limit_col:
-            limit = st.number_input("Limite", min_value=1, max_value=50, value=saved_limit, step=1)
-        with submit_col:
-            st.write("")
-            st.write("")
-            submitted = st.form_submit_button("Carica storico")
+        col_limit, col_submit = st.columns([1, 1])
+        with col_limit:
+            limit = st.number_input("Risultati da mostrare", min_value=1, max_value=50, value=saved_limit, step=1)
+        with col_submit:
+            st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
+            submitted = st.form_submit_button("📋 Carica storico", use_container_width=True)
 
     if submitted:
-        st.session_state["ticket_history_user_id"] = user_id.strip()
         st.session_state["ticket_history_limit"] = int(limit)
 
-    current_user_id = str(st.session_state.get("ticket_history_user_id", st.session_state.get("active_user_id", "user_demo_001"))).strip()
     current_limit = int(st.session_state.get("ticket_history_limit", 10))
 
-    if not current_user_id:
-        st.error("User ID obbligatorio.")
-        return
-
     try:
-        with st.spinner("Caricamento storico ticket..."):
-            tickets = list_user_tickets(current_user_id, limit=current_limit)
+        with st.spinner("Caricamento storico biglietti..."):
+            tickets = list_user_tickets(active_user_id, limit=current_limit)
     except ApiClientError as error:
         st.error(str(error))
         return
 
     if not tickets:
-        st.info("Nessun ticket trovato per questo utente.")
+        render_empty_state("🎫", "Nessun biglietto acquistato", "Acquista il tuo primo biglietto dalla sezione Eventi!")
         return
 
-    st.caption(f"Ticket trovati: {len(tickets)}")
+    st.markdown(f"**{len(tickets)}** biglietti trovati")
+    st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
+
     for ticket in tickets:
         render_ticket_history_card(ticket)
 
@@ -1069,63 +1801,71 @@ def render_ticket_history() -> None:
 def render_ticket_history_card(ticket: dict) -> None:
     event = ticket.get("event", {}) if isinstance(ticket.get("event"), dict) else {}
     venue = ticket.get("venue", {}) if isinstance(ticket.get("venue"), dict) else {}
-    ticket_id = str(ticket.get("_id", "-"))
+    ticket_id = str(ticket.get("_id", "—"))
+    event_title = str(event.get("title") or ticket.get("event_id") or "Evento non disponibile")
+    t_status = str(ticket.get("status", "—"))
 
     with st.container(border=True):
-        st.subheader(str(event.get("title") or ticket.get("event_id") or "Evento non disponibile"))
+        col_info, col_status = st.columns([4, 1])
+        with col_info:
+            st.markdown(f'<div class="event-card-title">{event_title}</div>', unsafe_allow_html=True)
+        with col_status:
+            st.markdown(ticket_status_pill_html(t_status), unsafe_allow_html=True)
 
-        status_col, date_col, venue_col, price_col = st.columns(4)
-        status_col.metric("Ticket", str(ticket.get("status", "-")))
-        date_col.metric("Data", str(event.get("date", "-")))
-        venue_col.metric("Venue", str(venue.get("name", "-")))
-        price_col.metric("Prezzo", format_price(ticket.get("price", {})))
+        info_parts = []
+        event_date = event.get("date")
+        if event_date:
+            info_parts.append(f"📅 {format_date_human(str(event_date))}")
 
-        detail_col, seat_col = st.columns([1, 3])
-        with detail_col:
-            if st.button("Dettaglio ticket", key=f"ticket-detail-{ticket_id}", disabled=ticket_id == "-"):
-                render_ticket_detail(ticket_id)
-        with seat_col:
-            city = get_nested_value(venue, ["address", "city"])
-            st.caption(f"Posto: {format_seat(ticket.get('seat_info', {}))} | Citta: {city}")
-            st.code(ticket_id, language="text")
+        venue_name = venue.get("name")
+        venue_city = get_nested_value(venue, ["address", "city"])
+        location_parts = []
+        if venue_city != "—":
+            location_parts.append(venue_city)
+        if venue_name:
+            location_parts.append(str(venue_name))
+        if location_parts:
+            info_parts.append(f"📍 {' — '.join(location_parts)}")
+
+        seat_str = format_seat(ticket.get("seat_info", {}))
+        if seat_str != "—":
+            info_parts.append(f"💺 {seat_str}")
+
+        price_str = format_price(ticket.get("price", {}))
+        if price_str != "—":
+            info_parts.append(f"💰 {price_str}")
+
+        for part in info_parts:
+            st.markdown(f'<div class="event-card-info">{part}</div>', unsafe_allow_html=True)
+
+        st.caption(f"ID: {ticket_id}")
 
 
-def render_ticket_detail(ticket_id: str) -> None:
-    try:
-        with st.spinner("Caricamento dettaglio ticket..."):
-            ticket = get_ticket_details(ticket_id)
-    except ApiClientError as error:
-        st.error(str(error))
-        return
-
-    st.session_state["last_ticket_id"] = ticket_id
-    render_ticket_summary(ticket)
-
+# ─────────────────────────────────────────────
+# Admin Page
+# ─────────────────────────────────────────────
 
 def render_admin_page() -> None:
     role = get_active_user_role()
     if role != "admin":
-        st.header("Admin")
-        st.warning("Accesso riservato agli amministratori. Seleziona un utente admin dalla sidebar.")
+        render_hero("⚙️ Pannello Admin")
+        st.warning("⚠️ Accesso riservato agli amministratori. Seleziona un utente admin dalla sidebar.")
         return
 
-    st.header("Admin")
-    
-    if st.session_state.get("active_user_role", "user") != "admin":
-        st.error("Accesso negato. Privilegi di amministratore richiesti per accedere a questa sezione.")
-        st.info("Usa lo switcher nella barra laterale per selezionare l'utente demo 'alfio' (admin).")
-        return
+    render_hero("⚙️ Pannello Admin", "Gestisci eventi, locandine e stato del sistema")
 
-    st.write("Pannello demo per aggiornare lo stato di un evento, la locandina ed eliminare eventi.")
-
-    status_tab, poster_tab, delete_tab = st.tabs(["Stato evento", "Locandina evento", "Elimina evento"])
+    status_tab, poster_tab, delete_tab = st.tabs([
+        "📊 Stato Evento",
+        "🖼️ Locandina",
+        "🗑️ Elimina Evento",
+    ])
 
     with status_tab:
         render_admin_event_status_form()
-
         updated_event = st.session_state.get("admin_updated_event")
         if isinstance(updated_event, dict):
-            st.subheader("Ultimo aggiornamento")
+            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
+            st.markdown("#### Ultimo aggiornamento")
             render_admin_event_summary(updated_event)
 
     with poster_tab:
@@ -1135,60 +1875,65 @@ def render_admin_page() -> None:
         render_admin_event_delete_form()
 
 
-def render_admin_event_delete_form() -> None:
-    st.subheader("Elimina definitivamente un evento")
-    st.warning("⚠️ ATTENZIONE: Questa azione è irreversibile. Eliminerà l'evento dal database, annullerà tutti i ticket ad esso associati e invierà una notifica a tutti gli utenti interessati.")
+def render_admin_event_status_form() -> None:
+    saved_event_id = str(st.session_state.get("admin_event_id", st.session_state.get("selected_event_id", "")))
+    saved_status = str(st.session_state.get("admin_status", "offsale"))
+    status_index = EVENT_STATUSES.index(saved_status) if saved_status in EVENT_STATUSES else 1
 
-    saved_event_id = str(st.session_state.get("selected_event_id", ""))
+    with st.form("admin-event-status-form"):
+        col_event, col_status = st.columns([3, 1])
+        with col_event:
+            event_id = st.text_input("ID Evento", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        with col_status:
+            status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
 
-    with st.form("admin-event-delete-form"):
-        event_id = st.text_input("Event ID da eliminare", value=saved_event_id, placeholder="Z59rmIYnyZae6")
-        confirm = st.checkbox("Confermo di voler eliminare definitivamente questo evento e annullare tutti i biglietti collegati.")
-        submitted = st.form_submit_button("💥 ELIMINA EVENTO", use_container_width=True)
+        submitted = st.form_submit_button("📊 Aggiorna stato", use_container_width=True)
 
-    if submitted:
-        event_id = event_id.strip()
-        if not event_id:
-            st.error("Inserisci l'Event ID.")
-            return
-        if not confirm:
-            st.error("Devi selezionare la casella di conferma prima di procedere.")
-            return
+    if not submitted:
+        return
 
-        active_uid = st.session_state.get("active_user_id", "user_demo_001")
-        try:
-            with st.spinner("Eliminazione evento in corso..."):
-                res = delete_admin_event(event_id, active_uid)
-                st.success(f"Evento {event_id} eliminato con successo. Annullati in cascata {res.get('notified_users', 0)} ticket e inviate le notifiche.")
-                # Clear selected event if deleted
-                if st.session_state.get("selected_event_id") == event_id:
-                    st.session_state["selected_event_id"] = ""
-        except ApiClientError as error:
-            st.error(str(error))
+    event_id = event_id.strip()
+    admin_user_id = get_active_user_id()
+
+    if not event_id:
+        st.error("Inserisci l'ID dell'evento.")
+        return
+
+    try:
+        with st.spinner("Aggiornamento stato evento..."):
+            event = update_event_status(event_id=event_id, admin_user_id=admin_user_id, status=status)
+    except ApiClientError as error:
+        st.error(str(error))
+        return
+
+    st.success("✅ Stato evento aggiornato!")
+    st.session_state["admin_event_id"] = event_id
+    st.session_state["admin_status"] = status
+    st.session_state["admin_updated_event"] = event
+    st.session_state["selected_event_id"] = event_id
+    render_admin_event_summary(event)
 
 
 def render_admin_event_poster_form() -> None:
-    st.subheader("Aggiorna locandina evento")
-
     saved_event_id = str(st.session_state.get("poster_event_id", st.session_state.get("selected_event_id", "")))
 
     with st.form("admin-event-poster-form"):
-        event_id = st.text_input("Event ID", value=saved_event_id, placeholder="Z59rmIYnyZae6")
-        poster_url = st.text_input("URL locandina", placeholder="https://example.com/poster.jpg")
-        st.caption("Lascia vuoto e premi Rimuovi per eliminare la locandina personalizzata.")
+        event_id = st.text_input("ID Evento", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        poster_url = st.text_input("URL Locandina", placeholder="https://example.com/poster.jpg")
+        st.caption("Lascia vuoto l'URL e premi Rimuovi per eliminare la locandina personalizzata.")
 
         col_update, col_remove = st.columns(2)
         with col_update:
-            submitted_update = st.form_submit_button("Aggiorna locandina")
+            submitted_update = st.form_submit_button("🖼️ Aggiorna locandina")
         with col_remove:
-            submitted_remove = st.form_submit_button("Rimuovi locandina")
+            submitted_remove = st.form_submit_button("🗑️ Rimuovi locandina")
 
     if not submitted_update and not submitted_remove:
         return
 
     event_id = event_id.strip()
     if not event_id:
-        st.error("Event ID obbligatorio.")
+        st.error("Inserisci l'ID dell'evento.")
         return
 
     if submitted_update:
@@ -1204,7 +1949,7 @@ def render_admin_event_poster_form() -> None:
             st.error(str(error))
             return
 
-        st.success("Locandina aggiornata correttamente.")
+        st.success("✅ Locandina aggiornata!")
         st.session_state["poster_event_id"] = event_id
 
         poster_display = get_event_poster_url(event)
@@ -1214,86 +1959,86 @@ def render_admin_event_poster_form() -> None:
     elif submitted_remove:
         try:
             with st.spinner("Rimozione locandina..."):
-                event = update_event_poster(event_id=event_id, poster_url=None)
+                update_event_poster(event_id=event_id, poster_url=None)
         except ApiClientError as error:
             st.error(str(error))
             return
 
-        st.success("Locandina rimossa. Verra usata l'immagine di default dal dataset.")
+        st.success("✅ Locandina rimossa. Verrà usata l'immagine di default.")
         st.session_state["poster_event_id"] = event_id
 
 
-def render_admin_event_status_form() -> None:
-    saved_event_id = str(st.session_state.get("admin_event_id", st.session_state.get("selected_event_id", "")))
-    saved_admin_user_id = str(st.session_state.get("admin_user_id", get_active_user_id()))
-    saved_status = str(st.session_state.get("admin_status", "offsale"))
-    status_index = EVENT_STATUSES.index(saved_status) if saved_status in EVENT_STATUSES else 1
+def render_admin_event_delete_form() -> None:
+    st.markdown(
+        '<div class="danger-zone">'
+        '<strong>⚠️ Zona pericolosa</strong><br>'
+        '<span style="font-size:0.85rem; color:rgba(255,255,255,0.5);">'
+        'L\'eliminazione è irreversibile. Tutti i biglietti associati verranno annullati '
+        'e gli utenti riceveranno una notifica.</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
-    with st.form("admin-event-status-form"):
-        event_col, admin_col, status_col = st.columns([2, 2, 1])
-        with event_col:
-            event_id = st.text_input("Event ID", value=saved_event_id, placeholder="Z59rmIYnyZae6")
-        with admin_col:
-            admin_user_id = st.text_input("Admin user ID", value=saved_admin_user_id)
-        with status_col:
-            status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
+    st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
 
-        submitted = st.form_submit_button("Aggiorna stato evento")
+    saved_event_id = str(st.session_state.get("selected_event_id", ""))
 
-    if not submitted:
-        return
+    with st.form("admin-event-delete-form"):
+        event_id = st.text_input("ID Evento da eliminare", value=saved_event_id, placeholder="Z59rmIYnyZae6")
+        confirm = st.checkbox("Confermo di voler eliminare definitivamente questo evento.")
+        submitted = st.form_submit_button("💥 Elimina Evento", use_container_width=True)
 
-    event_id = event_id.strip()
-    admin_user_id = admin_user_id.strip()
+    if submitted:
+        event_id = event_id.strip()
+        if not event_id:
+            st.error("Inserisci l'ID dell'evento.")
+            return
+        if not confirm:
+            st.error("Devi confermare l'eliminazione selezionando la casella.")
+            return
 
-    missing_fields = []
-    if not event_id:
-        missing_fields.append("event_id")
-    if not admin_user_id:
-        missing_fields.append("admin_user_id")
-
-    if missing_fields:
-        st.error(f"Campi obbligatori mancanti: {', '.join(missing_fields)}")
-        return
-
-    try:
-        with st.spinner("Aggiornamento stato evento..."):
-            event = update_event_status(event_id=event_id, admin_user_id=admin_user_id, status=status)
-    except ApiClientError as error:
-        st.error(str(error))
-        return
-
-    st.success("Stato evento aggiornato correttamente.")
-    st.session_state["admin_event_id"] = event_id
-    st.session_state["admin_user_id"] = admin_user_id
-    st.session_state["admin_status"] = status
-    st.session_state["admin_updated_event"] = event
-    st.session_state["selected_event_id"] = event_id
-    render_admin_event_summary(event)
+        active_uid = get_active_user_id()
+        try:
+            with st.spinner("Eliminazione evento in corso..."):
+                res = delete_admin_event(event_id, active_uid)
+                notified = res.get("notified_users", 0)
+                st.success(f"✅ Evento eliminato. {notified} biglietti annullati e notifiche inviate.")
+                if st.session_state.get("selected_event_id") == event_id:
+                    st.session_state["selected_event_id"] = ""
+        except ApiClientError as error:
+            st.error(str(error))
 
 
 def render_admin_event_summary(event: dict) -> None:
     title = get_event_title(event)
-    event_id = str(event.get("_id", "-"))
+    event_id = str(event.get("_id", "—"))
+    status = get_event_status(event)
 
     with st.container(border=True):
-        st.subheader(title)
-        status_col, date_col, tickets_col = st.columns(3)
-        status_col.metric("Stato", get_event_status(event))
-        date_col.metric("Data", str(event.get("date") or "-"))
-        tickets_col.metric("Ticket disponibili", str(event.get("available_tickets", "-")))
+        col_t, col_s = st.columns([4, 1])
+        with col_t:
+            st.markdown(f"**{title}**")
+            st.caption(event_id)
+        with col_s:
+            st.markdown(status_pill_html(status), unsafe_allow_html=True)
 
-        st.code(event_id, language="text")
+        col1, col2 = st.columns(2)
+        col1.metric("📅 Data", format_date_human(str(event.get("date") or "")))
+        col2.metric("🎫 Disponibili", str(event.get("available_tickets", "—")))
 
-        if st.button("Apri dettaglio evento", key=f"admin-open-event-{event_id}", disabled=event_id == "-"):
+        if st.button("🔍 Apri dettaglio", key=f"admin-open-event-{event_id}", disabled=event_id == "—"):
             st.session_state["selected_event_id"] = event_id
             st.rerun()
 
 
-def render_notifications_page() -> None:
-    st.header("Notifiche 🔔")
+# ─────────────────────────────────────────────
+# Notifications Page
+# ─────────────────────────────────────────────
 
-    active_uid = st.session_state.get("active_user_id", "user_demo_001")
+def render_notifications_page() -> None:
+    render_hero("🔔 Notifiche", "Rimani aggiornato sui tuoi eventi")
+
+    active_uid = get_active_user_id()
 
     try:
         with st.spinner("Caricamento notifiche..."):
@@ -1305,34 +2050,44 @@ def render_notifications_page() -> None:
         return
 
     if unread_count > 0:
-        st.info(f"Hai {unread_count} notifiche non lette.")
-    else:
-        st.success("Tutte le notifiche sono state lette! 🎉")
+        st.info(f"📬 Hai **{unread_count}** {'notifica non letta' if unread_count == 1 else 'notifiche non lette'}.")
+    elif notifications:
+        st.success("✅ Tutte le notifiche sono state lette!")
 
     if not notifications:
-        st.info("Nessuna notifica presente.")
+        render_empty_state("🔔", "Nessuna notifica", "Le notifiche appariranno qui quando ci saranno aggiornamenti.")
         return
 
     for notif in notifications:
         is_unread = not notif.get("read", False)
+        notif_type = str(notif.get("type", ""))
+        type_config = NOTIF_TYPE_CONFIG.get(notif_type, {"icon": "ℹ️", "label": notif_type.replace("event_", "Evento ").title()})
+
+        border_class = "notif-unread" if is_unread else "notif-read"
 
         with st.container(border=True):
             cols = st.columns([5, 1])
             with cols[0]:
-                title_prefix = "🟢 [NUOVA] " if is_unread else "⚪ "
-                st.markdown(f"#### {title_prefix}{notif.get('type', 'Notifica').replace('event_', 'Evento ').upper()}")
-                st.write(notif.get("message", "-"))
-                st.caption(f"Data: {notif.get('created_at', '-')}")
+                prefix = "🟢 " if is_unread else ""
+                st.markdown(
+                    f"**{prefix}{type_config['icon']} {type_config['label']}**",
+                )
+                st.write(notif.get("message", "—"))
+                st.caption(f"🕐 {format_relative_time(str(notif.get('created_at', '')))}")
             with cols[1]:
                 if is_unread:
-                    st.write("")
-                    if st.button("Segna come letta 👁️", key=f"read-{notif.get('_id')}", use_container_width=True):
+                    st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
+                    if st.button("👁️ Letta", key=f"read-{notif.get('_id')}", use_container_width=True):
                         try:
                             mark_notification_read(active_uid, notif["_id"])
                             st.rerun()
                         except ApiClientError as error:
                             st.error(str(error))
 
+
+# ─────────────────────────────────────────────
+# Main
+# ─────────────────────────────────────────────
 
 def main() -> None:
     configure_page()
