@@ -158,7 +158,7 @@ Il sistema segue un approccio ibrido:
 Avvia il backend locale:
 
 ```bash
-python3 -m api.app
+flask --app api.app run
 ```
 
 ### Avviare il frontend Streamlit

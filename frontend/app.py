@@ -106,8 +106,13 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* === Global === */
-html, body, .stApp, .stApp * {
+html, body, .stApp {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Proteggi il font delle icone di Streamlit */
+.material-symbols-rounded, .material-icons, [data-baseweb="icon"] {
+    font-family: 'Material Symbols Rounded' !important;
 }
 
 /* === FORCE DARK THEME === */
@@ -198,9 +203,63 @@ textarea {
     border-radius: 10px !important;
 }
 
-/* Charts background */
-[data-testid="stArrowVegaLiteChart"] {
-    background-color: transparent !important;
+/* Charts background - USE DARK THEME */
+[data-testid="stArrowVegaLiteChart"],
+.stArrowVegaLiteChart,
+vega-lite {
+    background-color: #0f0f13 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+}
+
+[data-testid="stArrowVegaLiteChart"] canvas,
+[data-testid="stArrowVegaLiteChart"] svg,
+[data-testid="stArrowVegaLiteChart"] iframe {
+    background-color: #0f0f13 !important;
+}
+
+/* Dataframe - FORCE DARK BACKGROUND */
+[data-testid="stDataFrame"] {
+    background-color: #0f0f13 !important;
+}
+
+[data-testid="stDataFrame"] > div {
+    background-color: #0f0f13 !important;
+}
+
+/* Dataframe table wrapper */
+[data-testid="stDataFrame"] > div > div {
+    background-color: #16161e !important;
+    border: 1px solid rgba(139, 92, 246, 0.1) !important;
+    border-radius: 10px !important;
+}
+
+/* Dataframe table content */
+[data-testid="stDataFrame"] table,
+[data-testid="stDataFrame"] tbody,
+[data-testid="stDataFrame"] thead {
+    background-color: #0f0f13 !important;
+}
+
+[data-testid="stDataFrame"] th {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+}
+
+[data-testid="stDataFrame"] td {
+    background-color: #0f0f13 !important;
+    color: #FAFAFA !important;
+}
+
+/* Dataframe tooltip styling */
+.stDataFrame .tooltip-inner,
+[data-testid="stDataFrame"] .tooltip-inner,
+.tooltip {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
 }
 
 /* Map container */
@@ -209,7 +268,6 @@ textarea {
 }
 
 /* === Hide default elements === */
-#MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
 header[data-testid="stHeader"] {
     background: rgba(15, 15, 19, 0.85) !important;
@@ -237,26 +295,41 @@ section[data-testid="stSidebar"] .stRadio > div > label:hover {
     background: rgba(139, 92, 246, 0.08) !important;
 }
 
-/* === Buttons === */
-.stButton > button {
+/* === Hide ONLY sidebar collapse button === */
+button[aria-label*="collapse"],
+button[aria-label*="menu sidebar"],
+button[aria-label*="Close sidebar"],
+/* Target the collapse button by its position - first button in sidebar */
+section[data-testid="stSidebar"] > div > div:first-child button:first-of-type {
+    display: none !important;
+}
+
+/* Hide ONLY the top collapse/expand arrow icon, not expander arrows */
+[data-testid="stSidebarCollapseButton"] {
+    display: none !important;
+}
+
+/* === Buttons === FORCE ALL STATES === */
+button,
+[data-testid="stButton"] button,
+[role="button"],
+button:not([aria-label*="collapse"]) {
+    color: #FAFAFA !important;
     background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #EC4899 100%) !important;
-    color: white !important;
     border: none !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-    padding: 0.5rem 1.2rem !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25) !important;
-    letter-spacing: 0.3px !important;
 }
 
-.stButton > button:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4) !important;
+button:hover,
+[data-testid="stButton"] button:hover,
+[role="button"]:hover {
+    color: #FAFAFA !important;
+    background: linear-gradient(135deg, #9D6DFF 0%, #B566FF 50%, #FF5BA8 100%) !important;
 }
 
-.stButton > button:active {
-    transform: translateY(0) !important;
+button:active,
+[data-testid="stButton"] button:active,
+[role="button"]:active {
+    color: #FAFAFA !important;
 }
 
 /* Secondary/danger button override via key naming - handled in HTML */
@@ -548,7 +621,24 @@ hr { border-color: rgba(139, 92, 246, 0.08) !important; }
     border: 1px solid rgba(139, 92, 246, 0.15);
     cursor: pointer;
     transition: all 0.2s ease;
-    margin: 2px;
+}
+
+/* Tooltip styling for charts */
+.vega-tooltip {
+    background-color: #1a1a28 !important;
+    color: #FAFAFA !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 0.85rem !important;
+}
+
+.vega-tooltip-key {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.vega-tooltip-value {
+    color: #FAFAFA !important;
 }
 
 .danger-zone {
@@ -556,6 +646,16 @@ hr { border-color: rgba(139, 92, 246, 0.08) !important; }
     border-radius: 12px;
     padding: 16px;
     background: rgba(239, 68, 68, 0.04);
+}
+
+/* Top Header Styling */
+.header-title-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FAFAFA 0%, #A1A1AA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2px;
 }
 </style>
 """
@@ -686,6 +786,38 @@ def render_hero(title: str, subtitle: str = "") -> None:
     st.markdown(html, unsafe_allow_html=True)
 
 
+def render_top_header(title: str) -> None:
+    """Render a modern top navigation bar on every page with Cart and Notification buttons."""
+    active_uid = get_active_user_id()
+    unread_count = 0
+    try:
+        notif_res = list_user_notifications(active_uid)
+        unread_count = notif_res.get("unread_count", 0)
+    except Exception:
+        pass
+        
+    checkout_event_id = st.session_state.get("ticket_event_id")
+    cart_badge = " (1)" if checkout_event_id else ""
+
+    col_t, col_s, col_cart, col_notif = st.columns([5, 3, 2, 2])
+    
+    with col_t:
+        st.markdown(f'<div class="header-title-text">{title}</div>', unsafe_allow_html=True)
+        
+    with col_cart:
+        if st.button(f"🛒 Carrello{cart_badge}", key="top-header-cart-btn", width="stretch"):
+            st.session_state["_nav_to"] = "tickets"
+            st.rerun()
+            
+    with col_notif:
+        notif_label = f"🔔 Notifiche ({unread_count})" if unread_count > 0 else "🔔 Notifiche"
+        if st.button(notif_label, key="top-header-notif-btn", width="stretch"):
+            st.session_state["_nav_to"] = "notifications"
+            st.rerun()
+            
+    st.markdown("<hr style='margin: 8px 0 20px 0; opacity: 0.12;'>", unsafe_allow_html=True)
+
+
 def render_kpi_card(icon: str, value: str, label: str) -> None:
     """Render a KPI card with icon, value and label."""
     st.markdown(
@@ -698,37 +830,34 @@ def render_kpi_card(icon: str, value: str, label: str) -> None:
     )
 
 
-def render_altair_bar_chart(df, x_col: str, y_col: str, title_x: str, title_y: str, color_hex: str = "#8B5CF6", tooltip_titles: dict = None) -> None:
+def render_altair_bar_chart(df, x_col: str, y_col: str, title_x: str, title_y: str, color_hex: str = "#8B5CF6", tooltip_titles: dict | None = None) -> None:
     """Render a beautiful, theme-matching bar chart using Altair."""
     import altair as alt
     
-    if tooltip_titles is None:
-        tooltip_titles = {x_col: title_x, y_col: title_y}
+    # Make copy and ensure Y column is integer (no decimals for ticket counts)
+    df = df.copy()
+    if y_col in df.columns and df[y_col].dtype in ['float64', 'int64']:
+        df[y_col] = df[y_col].astype(int)
     
-    tooltip_list = []
-    for col, title in tooltip_titles.items():
-        if col in df.columns:
-            if "€" in col or col == "Fatturato":
-                tooltip_list.append(alt.Tooltip(f"{col}:Q", format=",.2f", title=title))
-            elif df[col].dtype in ['float64', 'int64']:
-                tooltip_list.append(alt.Tooltip(f"{col}:Q", title=title))
-            else:
-                tooltip_list.append(alt.Tooltip(f"{col}:N", title=title))
-                
+    # Simple clean tooltip, fixato il tickMinStep
     chart = alt.Chart(df).mark_bar(
         color=color_hex,
         cornerRadiusTopLeft=6,
         cornerRadiusTopRight=6
     ).encode(
         x=alt.X(f"{x_col}:N", sort="-y", title=title_x, axis=alt.Axis(labelAngle=-45, labelOverlap="parity", labelLimit=120, labelColor="#a1a1aa", titleColor="#ffffff")),
-        y=alt.Y(f"{y_col}:Q", title=title_y, axis=alt.Axis(labelColor="#a1a1aa", titleColor="#ffffff", gridColor="rgba(255, 255, 255, 0.08)")),
-        tooltip=tooltip_list
+        y=alt.Y(f"{y_col}:Q", title=title_y, axis=alt.Axis(labelColor="#a1a1aa", titleColor="#ffffff", gridColor="rgba(255, 255, 255, 0.08)", format="d", tickMinStep=1)),
+        tooltip=[alt.Tooltip(x_col, title=title_x), alt.Tooltip(y_col, title=title_y, type="quantitative")]
     ).properties(
-        height=320
+        height=320,
+        width="container"
     ).configure_view(
         strokeWidth=0
+    ).configure_mark(
+        opacity=0.9
     )
-    st.altair_chart(chart, use_container_width=True)
+    
+    st.altair_chart(chart, width='stretch')
 
 
 # ─────────────────────────────────────────────
@@ -768,13 +897,14 @@ def get_event_poster_url(event: dict) -> str | None:
     images = event.get("images")
     if not isinstance(images, list) or not images:
         return None
-    for img in images:
-        if isinstance(img, dict) and img.get("ratio") == "16_9" and img.get("url"):
+    valid_images = [img for img in images if isinstance(img, dict) and img.get("url")]
+    if not valid_images:
+        return None
+    valid_images.sort(key=lambda x: int(x.get("width", 0)), reverse=True)
+    for img in valid_images:
+        if img.get("ratio") == "16_9":
             return str(img["url"])
-    for img in images:
-        if isinstance(img, dict) and img.get("url"):
-            return str(img["url"])
-    return None
+    return str(valid_images[0]["url"])
 
 
 def get_event_city(event: dict) -> str:
@@ -888,29 +1018,44 @@ def refresh_active_user_favorites() -> None:
 # Sidebar
 # ─────────────────────────────────────────────
 
-def render_sidebar() -> str:
-    active_uid = st.session_state.get("active_user_id", "user_demo_001")
-    unread_count = 0
-    try:
-        notif_res = list_user_notifications(active_uid)
-        unread_count = notif_res.get("unread_count", 0)
-    except Exception:
-        pass
+def on_sidebar_change() -> None:
+    role = st.session_state.get("active_user_role", "user")
+    sidebar_pages = {
+        "🏠  Dashboard": "dashboard",
+        "🎶  Eventi": "events",
+        "❤️  Preferiti": "favorites",
+        "📍  Luoghi vicini": "venues",
+    }
+    if role == "admin":
+        sidebar_pages["⚙️  Admin"] = "admin"
+        
+    selected_key = st.session_state.get("sidebar_radio")
+    if selected_key in sidebar_pages:
+        st.session_state["active_page"] = sidebar_pages[selected_key]
+        st.session_state.pop("_nav_to", None)
 
+
+def render_sidebar() -> str:
     role = st.session_state.get("active_user_role", "user")
 
     sidebar_pages = {
         "🏠  Dashboard": "dashboard",
         "🎶  Eventi": "events",
         "❤️  Preferiti": "favorites",
-        "📍  Venue vicine": "venues",
-        "🎫  I miei Ticket": "tickets",
+        "📍  Luoghi vicini": "venues",
     }
     if role == "admin":
         sidebar_pages["⚙️  Admin"] = "admin"
 
-    notif_label = f"🔔  Notifiche ({unread_count})" if unread_count > 0 else "🔔  Notifiche"
-    sidebar_pages[notif_label] = "notifications"
+    sidebar_values = list(sidebar_pages.values())
+    sidebar_keys = list(sidebar_pages.keys())
+    
+    current_active = st.session_state.get("active_page", "dashboard")
+    
+    if current_active in sidebar_values:
+        default_index = sidebar_values.index(current_active)
+    else:
+        default_index = 0
 
     with st.sidebar:
         # App branding
@@ -946,16 +1091,24 @@ def render_sidebar() -> str:
 
         # Navigation
         render_section_label("Navigazione")
-        selected_page = st.radio("Navigazione", list(sidebar_pages.keys()), label_visibility="collapsed")
+        selected_page = st.radio(
+            "Navigazione",
+            sidebar_keys,
+            index=default_index,
+            label_visibility="collapsed",
+            key="sidebar_radio",
+            on_change=on_sidebar_change
+        )
 
         # Logout button
         st.markdown("<div style='margin-top:40px;'></div>", unsafe_allow_html=True)
-        if st.button("🚪 Esci", key="logout-btn", use_container_width=True):
+        if st.button("🚪 Esci", key="logout-btn", width='stretch'):
             st.session_state["logged_in"] = False
             st.session_state["active_user_id"] = None
             st.session_state["active_username"] = None
             st.session_state["active_user_role"] = None
             st.session_state["active_user_favorites"] = []
+            st.session_state["active_page"] = "dashboard"
             st.rerun()
 
     return sidebar_pages[selected_page]
@@ -970,16 +1123,17 @@ def render_dashboard() -> None:
     user_role = st.session_state.get("active_user_role", "admin")
     username = st.session_state.get("active_username", "alfio")
 
-    render_hero(
-        f"Benvenuto, {username} 👋",
-        "Pannello di controllo amministratore" if user_role == "admin" else "Il tuo spazio musicale personale",
+    render_top_header(f"Benvenuto, {username} 👋")
+    st.markdown(
+        f"<div style='font-size: 1.1rem; opacity: 0.8; margin-top: -15px; margin-bottom: 20px;'>"
+        f"{'Pannello di controllo amministratore' if user_role == 'admin' else 'Il tuo spazio musicale personale'}</div>",
+        unsafe_allow_html=True
     )
 
     if user_role == "admin":
         _render_admin_dashboard(user_id)
     else:
         _render_user_dashboard(user_id)
-
 
 def _render_admin_dashboard(user_id: str) -> None:
     try:
@@ -999,7 +1153,7 @@ def _render_admin_dashboard(user_id: str) -> None:
     # KPI Cards
     col1, col2, col3 = st.columns(3)
     with col1:
-        render_kpi_card("💰", f"€ {total_revenue:,.2f}", "Fatturato Totale")
+        render_kpi_card("💰", f"€ {total_revenue:,.0f}", "Fatturato Totale")
     with col2:
         render_kpi_card("🎫", f"{total_tickets}", "Biglietti Venduti")
     with col3:
@@ -1010,7 +1164,7 @@ def _render_admin_dashboard(user_id: str) -> None:
     # Charts and tables
     tab_events, tab_venues, tab_artists = st.tabs([
         "📅 Vendite per Evento",
-        "📍 Vendite per Venue",
+        "📍 Vendite per Luogo",
         "🎸 Vendite per Artista",
     ])
 
@@ -1027,8 +1181,8 @@ def _render_admin_dashboard(user_id: str) -> None:
             # calculate metrics
             total_t = df_events["Ticket Venduti"].sum() or 1
             total_r = df_events["Fatturato (€)"].sum() or 1
-            df_events["Quota Biglietti (%)"] = df_events["Ticket Venduti"] / total_t
-            df_events["Quota Fatturato (%)"] = df_events["Fatturato (€)"] / total_r
+            df_events["Quota Biglietti (%)"] = (df_events["Ticket Venduti"] / total_t) * 100
+            df_events["Quota Fatturato (%)"] = (df_events["Fatturato (€)"] / total_r) * 100
             
             st.markdown("##### 📈 Biglietti Venduti per Evento")
             render_altair_bar_chart(df_events, "Titolo Evento", "Ticket Venduti", "Evento", "Biglietti Venduti", "#8B5CF6")
@@ -1037,23 +1191,23 @@ def _render_admin_dashboard(user_id: str) -> None:
             st.markdown("##### 📋 Riepilogo Dati Eventi")
             
             st.dataframe(
-                df_events[["Titolo Evento", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                df_events[["Titolo Evento", "Ticket Venduti", "Fatturato (€)", "Quota Biglietti (%)", "Quota Fatturato (%)"]].reset_index(drop=True),
                 column_config={
                     "Titolo Evento": st.column_config.TextColumn("Evento", help="Titolo dell'evento"),
                     "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
                     "Quota Biglietti (%)": st.column_config.ProgressColumn(
                         "Quota Biglietti",
-                        help="Percentuale di biglietti venduti rispetto al totale",
-                        format="%.1f%%", min_value=0.0, max_value=1.0
+                        help="Percentuale di biglietti venduti rispetto al totale complessivo",
+                        format="%.0f%%", min_value=0.0, max_value=100.0
                     ),
-                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %.2f"),
                     "Quota Fatturato (%)": st.column_config.ProgressColumn(
                         "Quota Fatturato",
-                        help="Percentuale di fatturato rispetto al totale",
-                        format="%.1f%%", min_value=0.0, max_value=1.0
+                        help="Percentuale di fatturato rispetto al totale complessivo",
+                        format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                use_container_width=True,
+                width='stretch',
                 hide_index=True
             )
         else:
@@ -1064,7 +1218,7 @@ def _render_admin_dashboard(user_id: str) -> None:
             import pandas as pd
             df_venues = pd.DataFrame(venues_data)
             df_venues = df_venues.rename(columns={
-                "venue_name": "Nome Venue",
+                "venue_name": "Nome Luogo",
                 "city": "Città",
                 "tickets_sold": "Ticket Venduti",
                 "revenue": "Fatturato (€)"
@@ -1072,34 +1226,34 @@ def _render_admin_dashboard(user_id: str) -> None:
             
             total_t = df_venues["Ticket Venduti"].sum() or 1
             total_r = df_venues["Fatturato (€)"].sum() or 1
-            df_venues["Quota Biglietti (%)"] = df_venues["Ticket Venduti"] / total_t
-            df_venues["Quota Fatturato (%)"] = df_venues["Fatturato (€)"] / total_r
+            df_venues["Quota Biglietti (%)"] = (df_venues["Ticket Venduti"] / total_t) * 100
+            df_venues["Quota Fatturato (%)"] = (df_venues["Fatturato (€)"] / total_r) * 100
             
-            st.markdown("##### 📈 Biglietti Venduti per Venue")
-            render_altair_bar_chart(df_venues, "Nome Venue", "Ticket Venduti", "Venue", "Biglietti Venduti", "#EC4899")
+            st.markdown("##### 📈 Biglietti Venduti per Luogo")
+            render_altair_bar_chart(df_venues, "Nome Luogo", "Ticket Venduti", "Luogo", "Biglietti Venduti", "#EC4899")
             
             st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
-            st.markdown("##### 📋 Riepilogo Dati Venue")
+            st.markdown("##### 📋 Riepilogo Dati Luogo")
             
             st.dataframe(
-                df_venues[["Nome Venue", "Città", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                df_venues[["Nome Luogo", "Città", "Ticket Venduti", "Fatturato (€)", "Quota Biglietti (%)", "Quota Fatturato (%)"]].reset_index(drop=True),
                 column_config={
-                    "Nome Venue": st.column_config.TextColumn("Venue"),
+                    "Nome Luogo": st.column_config.TextColumn("Luogo"),
                     "Città": st.column_config.TextColumn("Città"),
                     "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
                     "Quota Biglietti (%)": st.column_config.ProgressColumn(
-                        "Quota Biglietti", format="%.1f%%", min_value=0.0, max_value=1.0
+                        "Quota Biglietti", format="%.0f%%", min_value=0.0, max_value=100.0
                     ),
-                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %.2f"),
                     "Quota Fatturato (%)": st.column_config.ProgressColumn(
-                        "Quota Fatturato", format="%.1f%%", min_value=0.0, max_value=1.0
+                        "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                use_container_width=True,
+                width='stretch',
                 hide_index=True
             )
         else:
-            render_empty_state("📍", "Nessuna vendita per venue", "I dati appariranno qui quando ci saranno vendite.")
+            render_empty_state("📍", "Nessuna vendita per luogo", "I dati appariranno qui quando ci saranno vendite.")
 
     with tab_artists:
         if artists_data:
@@ -1113,8 +1267,8 @@ def _render_admin_dashboard(user_id: str) -> None:
             
             total_t = df_artists["Ticket Venduti"].sum() or 1
             total_r = df_artists["Fatturato (€)"].sum() or 1
-            df_artists["Quota Biglietti (%)"] = df_artists["Ticket Venduti"] / total_t
-            df_artists["Quota Fatturato (%)"] = df_artists["Fatturato (€)"] / total_r
+            df_artists["Quota Biglietti (%)"] = (df_artists["Ticket Venduti"] / total_t) * 100
+            df_artists["Quota Fatturato (%)"] = (df_artists["Fatturato (€)"] / total_r) * 100
             
             st.markdown("##### 📈 Biglietti Venduti per Artista")
             render_altair_bar_chart(df_artists, "Nome Artista", "Ticket Venduti", "Artista", "Biglietti Venduti", "#8B5CF6")
@@ -1123,19 +1277,19 @@ def _render_admin_dashboard(user_id: str) -> None:
             st.markdown("##### 📋 Riepilogo Dati Artisti")
             
             st.dataframe(
-                df_artists[["Nome Artista", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)", "Quota Biglietti (%)", "Quota Fatturato (%)"]].reset_index(drop=True),
                 column_config={
                     "Nome Artista": st.column_config.TextColumn("Artista"),
                     "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
                     "Quota Biglietti (%)": st.column_config.ProgressColumn(
-                        "Quota Biglietti", format="%.1f%%", min_value=0.0, max_value=1.0
+                        "Quota Biglietti", format="%.0f%%", min_value=0.0, max_value=100.0
                     ),
-                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %.2f"),
                     "Quota Fatturato (%)": st.column_config.ProgressColumn(
-                        "Quota Fatturato", format="%.1f%%", min_value=0.0, max_value=1.0
+                        "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                use_container_width=True,
+                width='stretch',
                 hide_index=True
             )
         else:
@@ -1162,7 +1316,7 @@ def _render_user_dashboard(user_id: str) -> None:
         st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
         col_cta = st.columns([1, 2, 1])[1]
         with col_cta:
-            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
+            if st.button("🎶 Esplora gli Eventi", width='stretch'):
                 st.session_state["_nav_to"] = "events"
                 st.rerun()
         return
@@ -1235,7 +1389,7 @@ def render_event_card(event: dict) -> None:
         if poster_url:
             poster_col, info_col = st.columns([1, 3])
             with poster_col:
-                st.image(poster_url, use_container_width=True)
+                st.image(poster_url, width='stretch')
             with info_col:
                 _render_event_card_info(title, artists, status, date_str, city, venue_name, available, event_id)
         else:
@@ -1298,7 +1452,12 @@ def render_events_page() -> None:
         render_event_detail(str(selected_event_id))
         return
 
-    render_hero("🎶 Eventi", "Scopri i migliori eventi musicali")
+    render_top_header("🎶 Eventi")
+    st.markdown(
+        "<div style='font-size: 1.1rem; opacity: 0.8; margin-top: -15px; margin-bottom: 20px;'>"
+        "Scopri i migliori eventi musicali</div>",
+        unsafe_allow_html=True
+    )
 
     # Fetch genres for dropdown
     try:
@@ -1352,13 +1511,14 @@ def render_events_page() -> None:
                 result_limit = st.number_input("Limite risultati", min_value=1, max_value=50, value=saved_limit, step=1)
             with col_submit:
                 st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
-                submitted = st.form_submit_button("🔍 Cerca", use_container_width=True)
+                submitted = st.form_submit_button("🔍 Cerca", width='stretch')
 
     if submitted:
         st.session_state["events_city"] = (city_filter or "").strip()
         st.session_state["events_artist"] = (artist_filter or "").strip()
         st.session_state["events_genre"] = genre_filter
         st.session_state["events_limit"] = int(result_limit)
+        st.session_state.pop("events_venue_filter", None)
 
         date_from_val = None
         date_to_val = None
@@ -1377,9 +1537,10 @@ def render_events_page() -> None:
     current_date_from = st.session_state.get("events_date_from", None)
     current_date_to = st.session_state.get("events_date_to", None)
     current_limit = int(st.session_state.get("events_limit", 10))
+    events_venue_filter = st.session_state.get("events_venue_filter")
 
     has_active_filters = (
-        current_city or current_artist or current_genre != "Tutti" or current_date_from or current_date_to
+        current_city or current_artist or current_genre != "Tutti" or current_date_from or current_date_to or events_venue_filter
     )
 
     if has_active_filters:
@@ -1397,15 +1558,18 @@ def render_events_page() -> None:
                 if current_date_to:
                     date_label += f" → **{format_date_human(current_date_to)}**"
                 badges.append(date_label)
+            if events_venue_filter:
+                badges.append(f"🏟️ **{events_venue_filter}**")
             st.markdown("Filtri attivi: " + " · ".join(badges))
         with cols[1]:
-            if st.button("✕ Resetta", use_container_width=True):
+            if st.button("✕ Resetta", width='stretch'):
                 st.session_state["events_city"] = ""
                 st.session_state["events_artist"] = ""
                 st.session_state["events_genre"] = "Tutti"
                 st.session_state["events_date_from"] = None
                 st.session_state["events_date_to"] = None
                 st.session_state["events_limit"] = 10
+                st.session_state.pop("events_venue_filter", None)
                 st.rerun()
 
     try:
@@ -1421,6 +1585,9 @@ def render_events_page() -> None:
     except ApiClientError as error:
         st.error(str(error))
         return
+
+    if events_venue_filter and events:
+        events = [e for e in events if events_venue_filter.lower() in get_event_venue(e).lower()]
 
     if not events:
         render_empty_state("🔍", "Nessun evento trovato", "Prova a modificare i filtri di ricerca.")
@@ -1438,14 +1605,14 @@ def render_events_page() -> None:
 # ─────────────────────────────────────────────
 
 def render_event_detail(event_id: str) -> None:
-    if st.button("← Torna alla lista"):
-        st.session_state.pop("selected_event_id", None)
-        st.rerun()
-
     try:
         with st.spinner("Caricamento dettaglio evento..."):
             event = get_event_details(event_id)
     except ApiClientError as error:
+        render_top_header("🎵 Dettaglio Evento")
+        if st.button("← Torna alla lista", key="back-to-events-list-err"):
+            st.session_state.pop("selected_event_id", None)
+            st.rerun()
         if error.status_code == 404:
             st.error("Evento non trovato.")
         else:
@@ -1456,60 +1623,104 @@ def render_event_detail(event_id: str) -> None:
     status = get_event_status(event)
     poster_url = get_event_poster_url(event)
 
-    # Hero with poster
-    if poster_url:
-        st.image(poster_url, use_container_width=True)
+    render_top_header("🎵 Dettaglio Evento")
+    if st.button("← Torna alla lista", key="back-to-events-list", width='stretch'):
+        st.session_state.pop("selected_event_id", None)
+        st.rerun()
 
-    # Title and status
-    col_t, col_s = st.columns([4, 1])
-    with col_t:
-        render_hero(title)
-    with col_s:
-        st.markdown(f"<div style='margin-top:12px;'>{status_pill_html(status)}</div>", unsafe_allow_html=True)
+    st.markdown("<div style='margin-top:16px;'></div>", unsafe_allow_html=True)
 
-    # Key info
-    col_date, col_genre, col_tickets = st.columns(3)
-    col_date.metric("📅 Data", format_date_human(str(event.get("date") or "")))
-    col_genre.metric("🎵 Genere", str(event.get("genre") or "—"))
-    col_tickets.metric("🎫 Disponibili", str(event.get("available_tickets", "—")))
+    # 2-column layout: 2/5 left, 3/5 right
+    col_left, col_right = st.columns([2, 3], gap="large")
 
-    # Favorite
-    render_favorite_toggle(event_id, key_suffix="detail")
+    with col_left:
+        # Event Poster with rounded corners and shadow
+        if poster_url:
+            st.markdown(
+                f"""
+                <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-bottom: 20px; aspect-ratio: 16/9; background-color: #1a1a28;">
+                    <img src="{poster_url}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+        else:
+            st.markdown(
+                """
+                <div style="height: 250px; background: linear-gradient(135deg, #2E1A47, #1E1233); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <span style="font-size: 48px;">🎵</span>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
-    # Buyability notice
-    if is_event_buyable(event):
-        st.success("✅ Questo evento è acquistabile!")
-    elif status.lower() in {"offsale", "cancelled"}:
-        st.warning("⚠️ Questo evento non è attualmente acquistabile.")
+        # Checkout Box
+        with st.container(border=True):
+            st.markdown("<h3 style='margin-top:0; font-size:1.2rem; color:#FAFAFA;'>🎫 Biglietti & Acquisto</h3>", unsafe_allow_html=True)
+            
+            price_tier = event.get("price_tiers", {}).get("standard", {})
+            ticket_price = float(price_tier.get("min", 25.0))
+            currency = str(price_tier.get("currency", "EUR"))
+            available = event.get("available_tickets", "—")
+            
+            st.markdown(f"**💰 Prezzo:** {ticket_price:.0f} {currency}")
+            st.markdown(f"**🎟️ Disponibili:** {available}")
+            
+            buyable = is_event_buyable(event)
+            if buyable:
+                st.success("✅ Questo evento è acquistabile!")
+                if st.button("🎫 Procedi all'acquisto", width='stretch', key="detail-buy-btn"):
+                    st.session_state["ticket_event_id"] = event_id
+                    st.session_state["ticket_event_title"] = title
+                    st.session_state["_nav_to"] = "tickets"
+                    st.success("Evento selezionato! Reindirizzamento...")
+                    st.rerun()
+            else:
+                if status.lower() in {"offsale", "cancelled"}:
+                    st.warning("⚠️ Questo evento non è acquistabile.")
+                else:
+                    st.info("Il biglietto non può essere acquistato per lo stato corrente dell'evento.")
 
-    st.divider()
+    with col_right:
+        # Gradient title
+        st.markdown(
+            f"""
+            <h1 style="background: linear-gradient(90deg, #A855F7, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; line-height: 1.25;">
+                {title}
+            </h1>
+            """,
+            unsafe_allow_html=True
+        )
 
-    # Venue section
-    st.markdown("#### 📍 Venue")
-    venue_col, city_col = st.columns(2)
-    with venue_col:
-        st.markdown(f"**{get_event_venue(event)}**")
-    with city_col:
-        st.markdown(f"📍 {get_event_city(event)}")
-    st.caption(get_event_address(event))
+        # Status & Favorites in a clean line
+        col_pill, col_fav = st.columns([2, 3])
+        with col_pill:
+            st.markdown(f"<div style='margin-top: 4px;'>{status_pill_html(status)}</div>", unsafe_allow_html=True)
+        with col_fav:
+            render_favorite_toggle(event_id, key_suffix="detail")
 
-    st.divider()
+        st.markdown("<div style='margin-top: 20px;'></div>", unsafe_allow_html=True)
 
-    # Artists
-    st.markdown("#### 🎤 Artisti")
-    render_artist_details(event)
+        # Key metrics row
+        metric_col1, metric_col2 = st.columns(2)
+        metric_col1.metric("📅 Data", format_date_human(str(event.get("date") or "")))
+        metric_col2.metric("🎵 Genere", str(event.get("genre") or "—"))
 
-    st.divider()
+        st.markdown("---")
 
-    # Purchase section
-    st.markdown("#### 🎫 Acquista")
-    if is_event_buyable(event):
-        if st.button("🎫 Acquista Biglietto", use_container_width=True):
-            st.session_state["ticket_event_id"] = event_id
-            st.session_state["ticket_event_title"] = title
-            st.success("Evento selezionato! Vai alla sezione **I miei Ticket** per completare l'acquisto.")
-    else:
-        st.info("Il biglietto non può essere acquistato per lo stato corrente dell'evento.")
+        # Venue section
+        st.markdown("#### 📍 Informazioni sul Luogo")
+        st.markdown(f"**Luogo:** {get_event_venue(event)}")
+        st.markdown(f"**Città:** {get_event_city(event)}")
+        address = get_event_address(event)
+        if address != "—":
+            st.caption(f"🗺️ Indirizzo: {address}")
+
+        st.markdown("---")
+
+        # Lineup Artists
+        st.markdown("#### 🎤 Lineup Artisti")
+        render_artist_details(event)
 
 
 def render_artist_details(event: dict) -> None:
@@ -1539,7 +1750,12 @@ def render_favorites_page() -> None:
     user_id = get_active_user_id()
     username = st.session_state.get("active_username", user_id)
 
-    render_hero("❤️ I tuoi Preferiti", f"Gli eventi salvati da {username}")
+    render_top_header("❤️ I tuoi Preferiti")
+    st.markdown(
+        f"<div style='font-size: 1.1rem; opacity: 0.8; margin-top: -15px; margin-bottom: 20px;'>"
+        f"Gli eventi salvati da {username}</div>",
+        unsafe_allow_html=True
+    )
 
     try:
         with st.spinner("Caricamento preferiti..."):
@@ -1556,7 +1772,7 @@ def render_favorites_page() -> None:
         )
         col_cta = st.columns([1, 2, 1])[1]
         with col_cta:
-            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
+            if st.button("🎶 Esplora gli Eventi", width='stretch'):
                 st.session_state["_nav_to"] = "events"
                 st.rerun()
         return
@@ -1620,50 +1836,67 @@ def render_favorites_page() -> None:
 # ─────────────────────────────────────────────
 
 def render_venues_page() -> None:
-    render_hero("📍 Venue vicine", "Trova i locali più vicini a te con query geospaziali")
+    render_top_header("📍 Luoghi vicini")
 
     saved_lng = float(st.session_state.get("venues_lng", 9.19))
     saved_lat = float(st.session_state.get("venues_lat", 45.46))
     saved_distance = int(st.session_state.get("venues_max_distance", 50000))
     saved_limit = int(st.session_state.get("venues_limit", 10))
 
-    # City presets
-    st.markdown("**Città rapide:**")
-    preset_cols = st.columns(len(CITY_PRESETS))
-    for i, (city_name, (lng, lat)) in enumerate(CITY_PRESETS.items()):
-        with preset_cols[i]:
-            if st.button(f"📍 {city_name}", key=f"preset-{city_name}", use_container_width=True):
-                st.session_state["venues_lng"] = lng
-                st.session_state["venues_lat"] = lat
-                st.rerun()
-
-    st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
-
     # Search form
     with st.form("nearby-venues-form"):
-        col1, col2, col3, col4 = st.columns(4)
-        with col1:
-            longitude = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01, format="%.4f")
-        with col2:
-            latitude = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01, format="%.4f")
-        with col3:
-            max_distance = st.number_input(
-                "Distanza massima (m)",
-                min_value=1,
-                max_value=100000,
-                value=saved_distance,
-                step=1000,
+        col_preset, col_slider, col_limit = st.columns([2, 2, 1])
+        
+        with col_preset:
+            # Determine default index based on coordinates
+            preset_options = list(CITY_PRESETS.keys()) + ["Coordinate personalizzate (Avanzato)"]
+            default_preset_idx = 0
+            for idx, (preset_city, (preset_lng, preset_lat)) in enumerate(CITY_PRESETS.items()):
+                if abs(preset_lng - saved_lng) < 0.01 and abs(preset_lat - saved_lat) < 0.01:
+                    default_preset_idx = idx
+                    break
+            else:
+                default_preset_idx = len(CITY_PRESETS) # Custom coordinates
+                
+            selected_city_preset = st.selectbox(
+                "🏙️ Città di riferimento",
+                options=preset_options,
+                index=default_preset_idx
             )
-        with col4:
-            limit = st.number_input("Risultati", min_value=1, max_value=50, value=saved_limit, step=1)
+            
+        with col_slider:
+            # Distance slider in km (min 5, max 100, step 5)
+            max_distance_km = st.slider("📏 Raggio di ricerca (km)", min_value=5, max_value=100, value=int(saved_distance / 1000), step=5)
+            
+        with col_limit:
+            limit = st.number_input("Numero Risultati", min_value=1, max_value=50, value=saved_limit, step=1)
 
-        submitted = st.form_submit_button("🔍 Cerca venue", use_container_width=True)
+        # Custom coordinates inputs (visible only if chosen)
+        custom_inputs = None
+        if selected_city_preset == "Coordinate personalizzate (Avanzato)":
+            st.markdown("<div style='margin-top:8px;'></div>", unsafe_allow_html=True)
+            col_lng, col_lat = st.columns(2)
+            with col_lng:
+                custom_lng = st.number_input("Longitudine", min_value=-180.0, max_value=180.0, value=saved_lng, step=0.01, format="%.4f")
+            with col_lat:
+                custom_lat = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01, format="%.4f")
+            custom_inputs = (custom_lng, custom_lat)
+
+        submitted = st.form_submit_button("🔍 Trova Luoghi Vicini", width='stretch')
 
     if submitted:
-        st.session_state["venues_lng"] = float(longitude)
-        st.session_state["venues_lat"] = float(latitude)
-        st.session_state["venues_max_distance"] = int(max_distance)
+        if selected_city_preset in CITY_PRESETS:
+            lng_to_save, lat_to_save = CITY_PRESETS[selected_city_preset]
+        elif custom_inputs:
+            lng_to_save, lat_to_save = custom_inputs
+        else:
+            lng_to_save, lat_to_save = saved_lng, saved_lat
+
+        st.session_state["venues_lng"] = float(lng_to_save)
+        st.session_state["venues_lat"] = float(lat_to_save)
+        st.session_state["venues_max_distance"] = int(max_distance_km * 1000)
         st.session_state["venues_limit"] = int(limit)
+        st.rerun()
 
     current_lng = float(st.session_state.get("venues_lng", 9.19))
     current_lat = float(st.session_state.get("venues_lat", 45.46))
@@ -1671,7 +1904,7 @@ def render_venues_page() -> None:
     current_limit = int(st.session_state.get("venues_limit", 10))
 
     try:
-        with st.spinner("Ricerca venue vicine..."):
+        with st.spinner("Ricerca luoghi vicini..."):
             venues = list_nearby_venues(
                 longitude=current_lng,
                 latitude=current_lat,
@@ -1683,10 +1916,11 @@ def render_venues_page() -> None:
         return
 
     if not venues:
-        render_empty_state("📍", "Nessuna venue trovata", "Prova ad aumentare la distanza di ricerca o cambiare posizione.")
+        render_empty_state("📍", "Nessun luogo trovato", "Prova ad aumentare il raggio di ricerca o cambiare città.")
         return
 
-    st.markdown(f"**{len(venues)}** venue trovate entro **{format_distance(current_distance)}**")
+    current_distance_km = int(current_distance / 1000)
+    st.markdown(f"**{len(venues)}** luoghi trovati entro **{current_distance_km} km**")
     st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
 
     # Map
@@ -1705,11 +1939,13 @@ def render_venues_page() -> None:
     # Venue cards
     for venue in venues:
         venue_lng, venue_lat = get_coordinates(venue)
+        venue_name = str(venue.get("name", "Luogo senza nome"))
+        city = get_nested_value(venue, ["address", "city"])
 
         with st.container(border=True):
-            col_name, col_dist = st.columns([4, 1])
+            col_name, col_dist = st.columns([3, 1])
             with col_name:
-                st.markdown(f'<div class="event-card-title">{venue.get("name", "Venue senza nome")}</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="event-card-title">{venue_name}</div>', unsafe_allow_html=True)
             with col_dist:
                 if venue.get("distance") is not None:
                     st.markdown(
@@ -1718,7 +1954,6 @@ def render_venues_page() -> None:
                     )
 
             info_parts = []
-            city = get_nested_value(venue, ["address", "city"])
             if city != "—":
                 info_parts.append(f"📍 {city}")
             capacity = venue.get("capacity")
@@ -1734,15 +1969,23 @@ def render_venues_page() -> None:
             if address_str != "—":
                 st.caption(address_str)
 
+            # Action button on each venue card
+            st.markdown("<div style='margin-top:8px;'></div>", unsafe_allow_html=True)
+            if st.button(f"🎶 Vedi Eventi presso {venue_name}", key=f"btn-events-at-{venue.get('_id', venue_name)}", width='stretch'):
+                st.session_state["events_city"] = city if city != "—" else ""
+                st.session_state["events_venue_filter"] = venue_name
+                st.session_state["_nav_to"] = "events"
+                st.rerun()
+
 
 # ─────────────────────────────────────────────
 # Tickets Page
 # ─────────────────────────────────────────────
 
 def render_tickets_page() -> None:
-    render_hero("🎫 I miei Ticket", "Acquista biglietti e consulta il tuo storico")
+    render_top_header("🛒 Carrello")
 
-    purchase_tab, history_tab = st.tabs(["🛒 Acquista", "📋 Storico"])
+    purchase_tab, history_tab = st.tabs(["🛒 Il tuo Ordine", "📋 I miei Ticket (Storico)"])
 
     with purchase_tab:
         render_ticket_purchase_form()
@@ -1753,80 +1996,119 @@ def render_tickets_page() -> None:
 
 def render_ticket_purchase_form() -> None:
     prepared_event_id = st.session_state.get("ticket_event_id", "")
-    prepared_event_title = st.session_state.get("ticket_event_title", "")
     active_user_id = get_active_user_id()
     active_username = st.session_state.get("active_username", active_user_id)
 
-    if prepared_event_title:
-        st.info(f"🎶 Stai acquistando un biglietto per: **{prepared_event_title}**")
-
-    with st.form("ticket-purchase-form"):
-        st.markdown("#### 📍 Dettagli Posto")
-
-        event_id = st.text_input(
-            "Evento",
-            value=str(prepared_event_id),
-            placeholder="Seleziona un evento dalla pagina Eventi",
-            help="ID dell'evento per il quale acquistare il biglietto",
+    if not prepared_event_id:
+        render_empty_state(
+            "🛒",
+            "Il tuo carrello è vuoto",
+            "Seleziona un evento per acquistare il tuo biglietto.",
         )
-
-        seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
-        with seat_col_1:
-            section = st.text_input("🪑 Sezione", value="A")
-        with seat_col_2:
-            row = st.text_input("📐 Fila", value="1")
-        with seat_col_3:
-            seat = st.text_input("💺 Posto", value="20")
-
-        st.caption(f"Acquisto come: **{active_username}**")
-
-        submitted = st.form_submit_button("🎫 Acquista Biglietto", use_container_width=True)
-
-    if not submitted:
+        col_cta = st.columns([1, 2, 1])[1]
+        with col_cta:
+            if st.button("🎶 Esplora gli Eventi", key="cart-empty-explore-btn", width='stretch'):
+                st.session_state["_nav_to"] = "events"
+                st.rerun()
         return
 
-    event_id_clean = (event_id or "").strip()
-    section_clean = (section or "").strip()
-    row_clean = (row or "").strip()
-    seat_clean = (seat or "").strip()
-
-    if not event_id_clean:
-        st.error("Seleziona prima un evento dalla pagina Eventi.")
-        return
-
-    missing = []
-    if not section_clean:
-        missing.append("Sezione")
-    if not row_clean:
-        missing.append("Fila")
-    if not seat_clean:
-        missing.append("Posto")
-
-    if missing:
-        st.error(f"Campi obbligatori mancanti: {', '.join(missing)}")
-        return
-
-    # Auto-generate ticket ID
-    auto_ticket_id = generate_ticket_id()
-    seat_info = {"section": section_clean, "row": row_clean, "seat": seat_clean}
-
+    # Load event details
     try:
-        with st.spinner("Acquisto biglietto in corso..."):
-            ticket = purchase_ticket(
-                event_id=event_id_clean,
-                user_id=active_user_id,
-                ticket_id=auto_ticket_id,
-                seat_info=seat_info,
-            )
+        with st.spinner("Caricamento dettagli evento..."):
+            event = get_event_details(prepared_event_id)
     except ApiClientError as error:
-        st.error(str(error))
+        st.error(f"Errore caricamento dettagli evento: {error}")
         return
 
-    st.success("🎉 Biglietto acquistato con successo!")
-    st.session_state["last_ticket_id"] = str(ticket.get("_id", auto_ticket_id))
-    st.session_state.pop("ticket_event_id", None)
-    st.session_state.pop("ticket_event_title", None)
-    render_ticket_summary(ticket)
+    title = get_event_title(event)
+    poster_url = get_event_poster_url(event)
+    date_str = format_date_human(str(event.get("date") or ""))
+    venue_name = get_event_venue(event)
+    city = get_event_city(event)
+    price_tier = event.get("price_tiers", {}).get("standard", {})
+    ticket_price = float(price_tier.get("min", 25.0))
+    currency = str(price_tier.get("currency", "EUR"))
+
+    # Two column layout
+    col_event, col_form = st.columns([1, 1], gap="large")
+
+    with col_event:
+        st.markdown("### 🎫 Riepilogo Evento")
+        with st.container(border=True):
+            if poster_url:
+                st.image(poster_url, width='stretch')
+            st.markdown(f"### **{title}**")
+            st.markdown(f"**📅 Data:** {date_str}")
+            st.markdown(f"**📍 Luogo:** {venue_name} — {city}")
+            st.markdown(f"**💰 Prezzo:** {ticket_price:.0f} {currency}")
+
+    with col_form:
+        st.markdown("### 💳 Checkout Ordine")
+        with st.form("ticket-purchase-form"):
+            st.markdown("#### 🪑 Scegli il tuo Posto")
+            
+            seat_col_1, seat_col_2, seat_col_3 = st.columns(3)
+            with seat_col_1:
+                section = st.text_input("Sezione", value="A")
+            with seat_col_2:
+                row = st.text_input("Fila", value="1")
+            with seat_col_3:
+                seat = st.text_input("Posto", value="10")
+            
+            st.markdown("---")
+            st.markdown("##### 🧾 Riepilogo Costi")
+            cols_bill = st.columns(2)
+            cols_bill[0].write("1x Biglietto Standard")
+            cols_bill[1].write(f"**{ticket_price:.0f} {currency}**")
+            cols_bill[0].write("Commissioni servizio")
+            cols_bill[1].write(f"**0 {currency}**")
+            st.markdown("---")
+            cols_total = st.columns(2)
+            cols_total[0].markdown("### **Totale**")
+            cols_total[1].markdown(f"### **{ticket_price:.0f} {currency}**")
+            
+            st.caption(f"Acquisto a nome di: **{active_username}**")
+            
+            # Action button
+            submitted = st.form_submit_button("🛒 Completa Acquisto", width='stretch')
+
+        if submitted:
+            section_clean = (section or "").strip()
+            row_clean = (row or "").strip()
+            seat_clean = (seat or "").strip()
+
+            missing = []
+            if not section_clean:
+                missing.append("Sezione")
+            if not row_clean:
+                missing.append("Fila")
+            if not seat_clean:
+                missing.append("Posto")
+
+            if missing:
+                st.error(f"Campi obbligatori mancanti: {', '.join(missing)}")
+                return
+
+            auto_ticket_id = generate_ticket_id()
+            seat_info = {"section": section_clean, "row": row_clean, "seat": seat_clean}
+
+            try:
+                with st.spinner("Registrazione biglietto..."):
+                    ticket = purchase_ticket(
+                        event_id=prepared_event_id,
+                        user_id=active_user_id,
+                        ticket_id=auto_ticket_id,
+                        seat_info=seat_info,
+                    )
+            except ApiClientError as error:
+                st.error(str(error))
+                return
+
+            st.success("🎉 Biglietto acquistato con successo!")
+            st.session_state["last_ticket_id"] = str(ticket.get("_id", auto_ticket_id))
+            st.session_state.pop("ticket_event_id", None)
+            st.session_state.pop("ticket_event_title", None)
+            render_ticket_summary(ticket)
 
 
 def render_ticket_summary(ticket: dict) -> None:
@@ -1858,7 +2140,7 @@ def render_ticket_history() -> None:
             limit = st.number_input("Risultati da mostrare", min_value=1, max_value=50, value=saved_limit, step=1)
         with col_submit:
             st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
-            submitted = st.form_submit_button("📋 Carica storico", use_container_width=True)
+            submitted = st.form_submit_button("📋 Carica storico", width='stretch')
 
     if submitted:
         st.session_state["ticket_history_limit"] = int(limit)
@@ -1933,11 +2215,16 @@ def render_ticket_history_card(ticket: dict) -> None:
 def render_admin_page() -> None:
     role = get_active_user_role()
     if role != "admin":
-        render_hero("⚙️ Pannello Admin")
+        render_top_header("⚙️ Pannello Admin")
         st.warning("⚠️ Accesso riservato agli amministratori. Seleziona un utente admin dalla sidebar.")
         return
 
-    render_hero("⚙️ Pannello Admin", "Gestisci eventi, locandine e stato del sistema")
+    render_top_header("⚙️ Pannello Admin")
+    st.markdown(
+        "<div style='font-size: 1.1rem; opacity: 0.8; margin-top: -15px; margin-bottom: 20px;'>"
+        "Gestisci eventi, locandine e stato del sistema</div>",
+        unsafe_allow_html=True
+    )
 
     status_tab, poster_tab, delete_tab = st.tabs([
         "📊 Stato Evento",
@@ -1972,7 +2259,7 @@ def render_admin_event_status_form() -> None:
         with col_status:
             status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
 
-        submitted = st.form_submit_button("📊 Aggiorna stato", use_container_width=True)
+        submitted = st.form_submit_button("📊 Aggiorna stato", width='stretch')
 
     if not submitted:
         return
@@ -1996,7 +2283,6 @@ def render_admin_event_status_form() -> None:
     st.session_state["admin_status"] = status
     st.session_state["admin_updated_event"] = event
     st.session_state["selected_event_id"] = event_id
-    render_admin_event_summary(event)
 
 
 def render_admin_event_poster_form() -> None:
@@ -2009,9 +2295,9 @@ def render_admin_event_poster_form() -> None:
 
         col_update, col_remove = st.columns(2)
         with col_update:
-            submitted_update = st.form_submit_button("🖼️ Aggiorna locandina")
+            submitted_update = st.form_submit_button("🖼️ Aggiorna locandina", width='stretch')
         with col_remove:
-            submitted_remove = st.form_submit_button("🗑️ Rimuovi locandina")
+            submitted_remove = st.form_submit_button("🗑️ Rimuovi locandina", width='stretch')
 
     if not submitted_update and not submitted_remove:
         return
@@ -2039,7 +2325,7 @@ def render_admin_event_poster_form() -> None:
 
         poster_display = get_event_poster_url(event)
         if poster_display:
-            st.image(poster_display, caption=get_event_title(event), use_container_width=True)
+            st.image(poster_display, caption=get_event_title(event), width='stretch')
 
     elif submitted_remove:
         try:
@@ -2071,7 +2357,7 @@ def render_admin_event_delete_form() -> None:
     with st.form("admin-event-delete-form"):
         event_id = st.text_input("ID Evento da eliminare", value=saved_event_id, placeholder="Z59rmIYnyZae6")
         confirm = st.checkbox("Confermo di voler eliminare definitivamente questo evento.")
-        submitted = st.form_submit_button("💥 Elimina Evento", use_container_width=True)
+        submitted = st.form_submit_button("💥 Elimina Evento", width='stretch')
 
     if submitted:
         event_id = event_id.strip()
@@ -2121,7 +2407,12 @@ def render_admin_event_summary(event: dict) -> None:
 # ─────────────────────────────────────────────
 
 def render_notifications_page() -> None:
-    render_hero("🔔 Notifiche", "Rimani aggiornato sui tuoi eventi")
+    render_top_header("🔔 Notifiche")
+    st.markdown(
+        "<div style='font-size: 1.1rem; opacity: 0.8; margin-top: -15px; margin-bottom: 20px;'>"
+        "Rimani aggiornato sui tuoi eventi</div>",
+        unsafe_allow_html=True
+    )
 
     active_uid = get_active_user_id()
 
@@ -2162,7 +2453,7 @@ def render_notifications_page() -> None:
             with cols[1]:
                 if is_unread:
                     st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
-                    if st.button("👁️ Letta", key=f"read-{notif.get('_id')}", use_container_width=True):
+                    if st.button("👁️ Letta", key=f"read-{notif.get('_id')}", width='stretch'):
                         try:
                             mark_notification_read(active_uid, notif["_id"])
                             st.rerun()
@@ -2194,7 +2485,7 @@ def render_login_register_page() -> None:
             with st.form("login-form", clear_on_submit=False):
                 username = st.text_input("Username", placeholder="Es. alfio")
                 password = st.text_input("Password", type="password", placeholder="Inserisci la tua password")
-                submitted = st.form_submit_button("Accedi", use_container_width=True)
+                submitted = st.form_submit_button("Accedi", width='stretch')
                 
             if submitted:
                 username = username.strip()
@@ -2224,7 +2515,7 @@ def render_login_register_page() -> None:
                 new_password = st.text_input("Password", type="password", placeholder="Crea una password")
                 confirm_password = st.text_input("Conferma Password", type="password", placeholder="Ripeti la password")
                 role = st.selectbox("Ruolo desiderato", ["user", "admin"], format_func=lambda x: "👤 Utente normale" if x == "user" else "🔑 Amministratore")
-                submitted_reg = st.form_submit_button("Registrati", use_container_width=True)
+                submitted_reg = st.form_submit_button("Registrati", width='stretch')
                 
             if submitted_reg:
                 new_username = new_username.strip()
@@ -2268,11 +2559,22 @@ def main() -> None:
         render_login_register_page()
         return
 
-    page = render_sidebar()
+    # Check for programmatic redirect
+    if st.session_state.get("_nav_to"):
+        st.session_state["active_page"] = st.session_state.pop("_nav_to")
+
+    # If active_page is not set, default to dashboard
+    if "active_page" not in st.session_state:
+        st.session_state["active_page"] = "dashboard"
+
+    # Render sidebar to maintain radio button state
+    render_sidebar()
 
     # Load favorites on first run
     if "active_user_favorites" not in st.session_state:
         refresh_active_user_favorites()
+
+    page = st.session_state.get("active_page", "dashboard")
 
     if page == "dashboard":
         render_dashboard()
