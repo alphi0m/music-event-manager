@@ -25,6 +25,8 @@ try:
         list_user_notifications,
         mark_notification_read,
         delete_admin_event,
+        login_user,
+        register_user,
     )
 except ModuleNotFoundError:
     from api_client import (
@@ -49,6 +51,8 @@ except ModuleNotFoundError:
         list_user_notifications,
         mark_notification_read,
         delete_admin_event,
+        login_user,
+        register_user,
     )
 
 
@@ -694,6 +698,39 @@ def render_kpi_card(icon: str, value: str, label: str) -> None:
     )
 
 
+def render_altair_bar_chart(df, x_col: str, y_col: str, title_x: str, title_y: str, color_hex: str = "#8B5CF6", tooltip_titles: dict = None) -> None:
+    """Render a beautiful, theme-matching bar chart using Altair."""
+    import altair as alt
+    
+    if tooltip_titles is None:
+        tooltip_titles = {x_col: title_x, y_col: title_y}
+    
+    tooltip_list = []
+    for col, title in tooltip_titles.items():
+        if col in df.columns:
+            if "€" in col or col == "Fatturato":
+                tooltip_list.append(alt.Tooltip(f"{col}:Q", format=",.2f", title=title))
+            elif df[col].dtype in ['float64', 'int64']:
+                tooltip_list.append(alt.Tooltip(f"{col}:Q", title=title))
+            else:
+                tooltip_list.append(alt.Tooltip(f"{col}:N", title=title))
+                
+    chart = alt.Chart(df).mark_bar(
+        color=color_hex,
+        cornerRadiusTopLeft=6,
+        cornerRadiusTopRight=6
+    ).encode(
+        x=alt.X(f"{x_col}:N", sort="-y", title=title_x, axis=alt.Axis(labelAngle=-45, labelOverlap="parity", labelLimit=120, labelColor="#a1a1aa", titleColor="#ffffff")),
+        y=alt.Y(f"{y_col}:Q", title=title_y, axis=alt.Axis(labelColor="#a1a1aa", titleColor="#ffffff", gridColor="rgba(255, 255, 255, 0.08)")),
+        tooltip=tooltip_list
+    ).properties(
+        height=320
+    ).configure_view(
+        strokeWidth=0
+    )
+    st.altair_chart(chart, use_container_width=True)
+
+
 # ─────────────────────────────────────────────
 # Data Extraction Helpers
 # ─────────────────────────────────────────────
@@ -885,81 +922,41 @@ def render_sidebar() -> str:
         )
 
         # User profile card
-        render_section_label("Sessione utente")
+        render_section_label("Profilo utente")
 
-        try:
-            users = list_users(limit=50)
-        except ApiClientError:
-            users = []
+        username = st.session_state.get("active_username", "User")
+        user_role = st.session_state.get("active_user_role", "user")
+        initial = username[0].upper() if username else "?"
+        avatar_bg = "linear-gradient(135deg, #8B5CF6, #6366F1)" if user_role == "admin" else "linear-gradient(135deg, #EC4899, #F472B6)"
+        role_class = "role-admin" if user_role == "admin" else "role-user"
+        role_label = "🔑 Admin" if user_role == "admin" else "👤 Utente"
 
-        if users:
-            user_options = {
-                f"{u.get('username', u['_id'])} ({u.get('role', 'user')})": u
-                for u in users
-                if isinstance(u, dict) and u.get("_id")
-            }
-            option_labels = list(user_options.keys())
-
-            current_id = get_active_user_id()
-            current_index = 0
-            for i, label in enumerate(option_labels):
-                if user_options[label]["_id"] == current_id:
-                    current_index = i
-                    break
-
-            selected_label = st.selectbox(
-                "Utente attivo",
-                option_labels,
-                index=current_index,
-                key="session_user_select",
-                label_visibility="collapsed",
-            )
-
-            selected_user = user_options[selected_label]
-            new_user_id = selected_user["_id"]
-
-            if new_user_id != st.session_state.get("active_user_id"):
-                st.session_state["active_user_id"] = new_user_id
-                st.session_state["active_user_role"] = selected_user.get("role", "user")
-                st.session_state["active_username"] = selected_user.get("username", new_user_id)
-                refresh_active_user_favorites()
-                st.rerun()
-
-            if "active_user_id" not in st.session_state:
-                st.session_state["active_user_id"] = new_user_id
-                st.session_state["active_user_role"] = selected_user.get("role", "user")
-                st.session_state["active_username"] = selected_user.get("username", new_user_id)
-                refresh_active_user_favorites()
-
-            # Avatar + role badge
-            username = st.session_state.get("active_username", "User")
-            user_role = st.session_state.get("active_user_role", "user")
-            initial = username[0].upper() if username else "?"
-            avatar_bg = "linear-gradient(135deg, #8B5CF6, #6366F1)" if user_role == "admin" else "linear-gradient(135deg, #EC4899, #F472B6)"
-            role_class = "role-admin" if user_role == "admin" else "role-user"
-            role_label = "🔑 Admin" if user_role == "admin" else "👤 Utente"
-
-            st.markdown(
-                f"""<div class="user-card">
-                    <div class="user-avatar" style="background:{avatar_bg};">{initial}</div>
-                    <div>
-                        <div class="user-card-name">{username}</div>
-                        <span class="user-card-role {role_class}">{role_label}</span>
-                    </div>
-                </div>""",
-                unsafe_allow_html=True,
-            )
-        else:
-            st.warning("Impossibile caricare la lista utenti.")
-            st.session_state.setdefault("active_user_id", "user_demo_001")
-            st.session_state.setdefault("active_user_role", "admin")
-            st.session_state.setdefault("active_username", "alfio")
+        st.markdown(
+            f"""<div class="user-card">
+                <div class="user-avatar" style="background:{avatar_bg};">{initial}</div>
+                <div>
+                    <div class="user-card-name">{username}</div>
+                    <span class="user-card-role {role_class}">{role_label}</span>
+                </div>
+            </div>""",
+            unsafe_allow_html=True,
+        )
 
         st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
 
         # Navigation
         render_section_label("Navigazione")
         selected_page = st.radio("Navigazione", list(sidebar_pages.keys()), label_visibility="collapsed")
+
+        # Logout button
+        st.markdown("<div style='margin-top:40px;'></div>", unsafe_allow_html=True)
+        if st.button("🚪 Esci", key="logout-btn", use_container_width=True):
+            st.session_state["logged_in"] = False
+            st.session_state["active_user_id"] = None
+            st.session_state["active_username"] = None
+            st.session_state["active_user_role"] = None
+            st.session_state["active_user_favorites"] = []
+            st.rerun()
 
     return sidebar_pages[selected_page]
 
@@ -1021,12 +1018,44 @@ def _render_admin_dashboard(user_id: str) -> None:
         if events_data:
             import pandas as pd
             df_events = pd.DataFrame(events_data)
-            df_events.columns = ["Fatturato (€)", "Ticket Venduti", "ID Evento", "Titolo Evento"]
-            df_events = df_events[["Titolo Evento", "Ticket Venduti", "Fatturato (€)"]]
-
-            st.bar_chart(df_events.set_index("Titolo Evento")["Ticket Venduti"])
-            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
-            st.dataframe(df_events, use_container_width=True, hide_index=True)
+            df_events = df_events.rename(columns={
+                "title": "Titolo Evento",
+                "tickets_sold": "Ticket Venduti",
+                "revenue": "Fatturato (€)"
+            })
+            
+            # calculate metrics
+            total_t = df_events["Ticket Venduti"].sum() or 1
+            total_r = df_events["Fatturato (€)"].sum() or 1
+            df_events["Quota Biglietti (%)"] = df_events["Ticket Venduti"] / total_t
+            df_events["Quota Fatturato (%)"] = df_events["Fatturato (€)"] / total_r
+            
+            st.markdown("##### 📈 Biglietti Venduti per Evento")
+            render_altair_bar_chart(df_events, "Titolo Evento", "Ticket Venduti", "Evento", "Biglietti Venduti", "#8B5CF6")
+            
+            st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
+            st.markdown("##### 📋 Riepilogo Dati Eventi")
+            
+            st.dataframe(
+                df_events[["Titolo Evento", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                column_config={
+                    "Titolo Evento": st.column_config.TextColumn("Evento", help="Titolo dell'evento"),
+                    "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
+                    "Quota Biglietti (%)": st.column_config.ProgressColumn(
+                        "Quota Biglietti",
+                        help="Percentuale di biglietti venduti rispetto al totale",
+                        format="%.1f%%", min_value=0.0, max_value=1.0
+                    ),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Quota Fatturato (%)": st.column_config.ProgressColumn(
+                        "Quota Fatturato",
+                        help="Percentuale di fatturato rispetto al totale",
+                        format="%.1f%%", min_value=0.0, max_value=1.0
+                    )
+                },
+                use_container_width=True,
+                hide_index=True
+            )
         else:
             render_empty_state("📊", "Nessuna vendita registrata", "I dati appariranno qui quando ci saranno vendite.")
 
@@ -1034,12 +1063,41 @@ def _render_admin_dashboard(user_id: str) -> None:
         if venues_data:
             import pandas as pd
             df_venues = pd.DataFrame(venues_data)
-            df_venues.columns = ["Fatturato (€)", "Ticket Venduti", "Città", "Nome Venue", "ID Venue"]
-            df_venues = df_venues[["Nome Venue", "Città", "Ticket Venduti", "Fatturato (€)"]]
-
-            st.bar_chart(df_venues.set_index("Nome Venue")["Ticket Venduti"])
-            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
-            st.dataframe(df_venues, use_container_width=True, hide_index=True)
+            df_venues = df_venues.rename(columns={
+                "venue_name": "Nome Venue",
+                "city": "Città",
+                "tickets_sold": "Ticket Venduti",
+                "revenue": "Fatturato (€)"
+            })
+            
+            total_t = df_venues["Ticket Venduti"].sum() or 1
+            total_r = df_venues["Fatturato (€)"].sum() or 1
+            df_venues["Quota Biglietti (%)"] = df_venues["Ticket Venduti"] / total_t
+            df_venues["Quota Fatturato (%)"] = df_venues["Fatturato (€)"] / total_r
+            
+            st.markdown("##### 📈 Biglietti Venduti per Venue")
+            render_altair_bar_chart(df_venues, "Nome Venue", "Ticket Venduti", "Venue", "Biglietti Venduti", "#EC4899")
+            
+            st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
+            st.markdown("##### 📋 Riepilogo Dati Venue")
+            
+            st.dataframe(
+                df_venues[["Nome Venue", "Città", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                column_config={
+                    "Nome Venue": st.column_config.TextColumn("Venue"),
+                    "Città": st.column_config.TextColumn("Città"),
+                    "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
+                    "Quota Biglietti (%)": st.column_config.ProgressColumn(
+                        "Quota Biglietti", format="%.1f%%", min_value=0.0, max_value=1.0
+                    ),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Quota Fatturato (%)": st.column_config.ProgressColumn(
+                        "Quota Fatturato", format="%.1f%%", min_value=0.0, max_value=1.0
+                    )
+                },
+                use_container_width=True,
+                hide_index=True
+            )
         else:
             render_empty_state("📍", "Nessuna vendita per venue", "I dati appariranno qui quando ci saranno vendite.")
 
@@ -1047,12 +1105,39 @@ def _render_admin_dashboard(user_id: str) -> None:
         if artists_data:
             import pandas as pd
             df_artists = pd.DataFrame(artists_data)
-            df_artists.columns = ["Fatturato (€)", "Ticket Venduti", "Nome Artista"]
-            df_artists = df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)"]]
-
-            st.bar_chart(df_artists.set_index("Nome Artista")["Ticket Venduti"])
-            st.markdown("<div style='margin:16px 0;'></div>", unsafe_allow_html=True)
-            st.dataframe(df_artists, use_container_width=True, hide_index=True)
+            df_artists = df_artists.rename(columns={
+                "artist_name": "Nome Artista",
+                "tickets_sold": "Ticket Venduti",
+                "revenue": "Fatturato (€)"
+            })
+            
+            total_t = df_artists["Ticket Venduti"].sum() or 1
+            total_r = df_artists["Fatturato (€)"].sum() or 1
+            df_artists["Quota Biglietti (%)"] = df_artists["Ticket Venduti"] / total_t
+            df_artists["Quota Fatturato (%)"] = df_artists["Fatturato (€)"] / total_r
+            
+            st.markdown("##### 📈 Biglietti Venduti per Artista")
+            render_altair_bar_chart(df_artists, "Nome Artista", "Ticket Venduti", "Artista", "Biglietti Venduti", "#8B5CF6")
+            
+            st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
+            st.markdown("##### 📋 Riepilogo Dati Artisti")
+            
+            st.dataframe(
+                df_artists[["Nome Artista", "Ticket Venduti", "Quota Biglietti (%)", "Fatturato (€)", "Quota Fatturato (%)"]],
+                column_config={
+                    "Nome Artista": st.column_config.TextColumn("Artista"),
+                    "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
+                    "Quota Biglietti (%)": st.column_config.ProgressColumn(
+                        "Quota Biglietti", format="%.1f%%", min_value=0.0, max_value=1.0
+                    ),
+                    "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %,.2f"),
+                    "Quota Fatturato (%)": st.column_config.ProgressColumn(
+                        "Quota Fatturato", format="%.1f%%", min_value=0.0, max_value=1.0
+                    )
+                },
+                use_container_width=True,
+                hide_index=True
+            )
         else:
             render_empty_state("🎸", "Nessuna vendita per artista", "I dati appariranno qui quando ci saranno vendite.")
 
@@ -1089,8 +1174,8 @@ def _render_user_dashboard(user_id: str) -> None:
         if genres_data:
             import pandas as pd
             df = pd.DataFrame(genres_data)
-            df.columns = ["Ticket Acquistati", "Genere"]
-            st.bar_chart(df.set_index("Genere"))
+            df = df.rename(columns={"count": "Ticket Acquistati", "genre": "Genere"})
+            render_altair_bar_chart(df, "Genere", "Ticket Acquistati", "Genere", "Biglietti Acquistati", "#EC4899")
         else:
             render_empty_state("🎵", "Nessun genere registrato")
 
@@ -1099,8 +1184,8 @@ def _render_user_dashboard(user_id: str) -> None:
         if artists_data:
             import pandas as pd
             df = pd.DataFrame(artists_data)
-            df.columns = ["Ticket Acquistati", "Artista"]
-            st.bar_chart(df.set_index("Artista"))
+            df = df.rename(columns={"count": "Ticket Acquistati", "name": "Artista"})
+            render_altair_bar_chart(df, "Artista", "Ticket Acquistati", "Artista", "Biglietti Acquistati", "#8B5CF6")
         else:
             render_empty_state("🎸", "Nessun artista registrato")
 
@@ -2086,11 +2171,103 @@ def render_notifications_page() -> None:
 
 
 # ─────────────────────────────────────────────
+# Login / Register Page
+# ─────────────────────────────────────────────
+
+def render_login_register_page() -> None:
+    st.markdown("<div style='margin-top: 40px;'></div>", unsafe_allow_html=True)
+    
+    cols = st.columns([1, 2, 1])
+    with cols[1]:
+        st.markdown(
+            '<div class="login-header" style="text-align: center; margin-bottom: 24px;">'
+            '<span style="font-size: 3.5rem;">🎵</span>'
+            '<h2 style="margin-top: 10px; margin-bottom: 5px;">MusicEvent Manager</h2>'
+            '<p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">Accedi per esplorare concerti e gestire i tuoi biglietti</p>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+        
+        tab_login, tab_register = st.tabs(["🔑 Accedi", "📝 Registrati"])
+        
+        with tab_login:
+            with st.form("login-form", clear_on_submit=False):
+                username = st.text_input("Username", placeholder="Es. alfio")
+                password = st.text_input("Password", type="password", placeholder="Inserisci la tua password")
+                submitted = st.form_submit_button("Accedi", use_container_width=True)
+                
+            if submitted:
+                username = username.strip()
+                password = password.strip()
+                if not username or not password:
+                    st.error("Inserisci sia l'username che la password.")
+                else:
+                    try:
+                        user = login_user(username, password)
+                        if user and "_id" in user:
+                            st.session_state["logged_in"] = True
+                            st.session_state["active_user_id"] = user["_id"]
+                            st.session_state["active_username"] = user.get("username", username)
+                            st.session_state["active_user_role"] = user.get("role", "user")
+                            refresh_active_user_favorites()
+                            st.success(f"Accesso effettuato! Benvenuto, {st.session_state['active_username']}.")
+                            st.rerun()
+                        else:
+                            st.error("Credenziali non valide.")
+                    except ApiClientError as error:
+                        st.error(f"Errore di accesso: {error}")
+                        
+        with tab_register:
+            with st.form("register-form", clear_on_submit=False):
+                new_username = st.text_input("Username", placeholder="Es. mario_rossi")
+                new_email = st.text_input("Email", placeholder="Es. mario.rossi@example.com")
+                new_password = st.text_input("Password", type="password", placeholder="Crea una password")
+                confirm_password = st.text_input("Conferma Password", type="password", placeholder="Ripeti la password")
+                role = st.selectbox("Ruolo desiderato", ["user", "admin"], format_func=lambda x: "👤 Utente normale" if x == "user" else "🔑 Amministratore")
+                submitted_reg = st.form_submit_button("Registrati", use_container_width=True)
+                
+            if submitted_reg:
+                new_username = new_username.strip()
+                new_email = new_email.strip()
+                new_password = new_password.strip()
+                confirm_password = confirm_password.strip()
+                
+                if not new_username or not new_email or not new_password or not confirm_password:
+                    st.error("Tutti i campi sono obbligatori.")
+                elif new_password != confirm_password:
+                    st.error("Le password non coincidono.")
+                elif "@" not in new_email or "." not in new_email:
+                    st.error("Inserisci un indirizzo email valido.")
+                else:
+                    user_id = f"user_{new_username.lower()}"
+                    try:
+                        res = register_user(user_id, new_username, new_email, new_password, role)
+                        if res and "_id" in res:
+                            st.session_state["logged_in"] = True
+                            st.session_state["active_user_id"] = res["_id"]
+                            st.session_state["active_username"] = res.get("username", new_username)
+                            st.session_state["active_user_role"] = res.get("role", "user")
+                            refresh_active_user_favorites()
+                            st.success("Registrazione completata con successo! Benvenuto.")
+                            st.rerun()
+                        else:
+                            st.error("Errore durante la registrazione.")
+                    except ApiClientError as error:
+                        st.error(f"Errore: {error}")
+
+
+# ─────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────
 
 def main() -> None:
     configure_page()
+    
+    # Enforce authentication
+    if not st.session_state.get("logged_in", False):
+        render_login_register_page()
+        return
+
     page = render_sidebar()
 
     # Load favorites on first run

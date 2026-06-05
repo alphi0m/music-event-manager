@@ -181,3 +181,30 @@ def list_user_favorites(user_id: str, limit: int = 50) -> list[dict[str, Any]]:
     payload = request_json("GET", f"/api/users/{user_id}/favorites", params={"limit": limit})
     return payload if isinstance(payload, list) else []
 
+
+def login_user(username: str, password_hash: str) -> dict[str, Any]:
+    payload = request_json(
+        "POST",
+        "/api/users/login",
+        json={
+            "username": username,
+            "password_hash": password_hash,
+        },
+    )
+    return payload if isinstance(payload, dict) else {}
+
+
+def register_user(user_id: str, username: str, email: str, password_hash: str, role: str = "user") -> dict[str, Any]:
+    payload = request_json(
+        "POST",
+        "/api/users",
+        json={
+            "_id": user_id,
+            "username": username,
+            "email": email,
+            "password_hash": password_hash,
+            "role": role,
+        },
+    )
+    return payload if isinstance(payload, dict) else {}
+
