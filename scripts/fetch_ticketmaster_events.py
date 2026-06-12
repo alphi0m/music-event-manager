@@ -213,9 +213,11 @@ def map_images(images: list[dict]) -> list[dict]:
 
 
 def parse_coordinate(value: str | None) -> float | None:
+    if value is None:
+        return None
     try:
         return float(value)
-    except (TypeError, ValueError):
+    except ValueError:
         return None
 
 

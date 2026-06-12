@@ -805,13 +805,13 @@ def render_top_header(title: str) -> None:
         st.markdown(f'<div class="header-title-text">{title}</div>', unsafe_allow_html=True)
         
     with col_cart:
-        if st.button(f"🛒 Carrello{cart_badge}", key="top-header-cart-btn", width="stretch"):
+        if st.button(f"🛒 Carrello{cart_badge}", key="top-header-cart-btn", use_container_width=True):
             st.session_state["_nav_to"] = "tickets"
             st.rerun()
             
     with col_notif:
         notif_label = f"🔔 Notifiche ({unread_count})" if unread_count > 0 else "🔔 Notifiche"
-        if st.button(notif_label, key="top-header-notif-btn", width="stretch"):
+        if st.button(notif_label, key="top-header-notif-btn", use_container_width=True):
             st.session_state["_nav_to"] = "notifications"
             st.rerun()
             
@@ -857,7 +857,7 @@ def render_altair_bar_chart(df, x_col: str, y_col: str, title_x: str, title_y: s
         opacity=0.9
     )
     
-    st.altair_chart(chart, width='stretch')
+    st.altair_chart(chart, use_container_width=True)
 
 
 # ─────────────────────────────────────────────
@@ -1102,7 +1102,7 @@ def render_sidebar() -> str:
 
         # Logout button
         st.markdown("<div style='margin-top:40px;'></div>", unsafe_allow_html=True)
-        if st.button("🚪 Esci", key="logout-btn", width='stretch'):
+        if st.button("🚪 Esci", key="logout-btn", use_container_width=True):
             st.session_state["logged_in"] = False
             st.session_state["active_user_id"] = None
             st.session_state["active_username"] = None
@@ -1207,7 +1207,7 @@ def _render_admin_dashboard(user_id: str) -> None:
                         format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                width='stretch',
+                use_container_width=True,
                 hide_index=True
             )
         else:
@@ -1249,7 +1249,7 @@ def _render_admin_dashboard(user_id: str) -> None:
                         "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                width='stretch',
+                use_container_width=True,
                 hide_index=True
             )
         else:
@@ -1289,7 +1289,7 @@ def _render_admin_dashboard(user_id: str) -> None:
                         "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
                     )
                 },
-                width='stretch',
+                use_container_width=True,
                 hide_index=True
             )
         else:
@@ -1316,7 +1316,7 @@ def _render_user_dashboard(user_id: str) -> None:
         st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
         col_cta = st.columns([1, 2, 1])[1]
         with col_cta:
-            if st.button("🎶 Esplora gli Eventi", width='stretch'):
+            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
                 st.session_state["_nav_to"] = "events"
                 st.rerun()
         return
@@ -1389,7 +1389,7 @@ def render_event_card(event: dict) -> None:
         if poster_url:
             poster_col, info_col = st.columns([1, 3])
             with poster_col:
-                st.image(poster_url, width='stretch')
+                st.image(poster_url, use_container_width=True)
             with info_col:
                 _render_event_card_info(title, artists, status, date_str, city, venue_name, available, event_id)
         else:
@@ -1472,7 +1472,7 @@ def render_events_page() -> None:
     saved_limit = int(st.session_state.get("events_limit", 10))
 
     # Date defaults
-    default_date_val = []
+    default_date_val: list = []
     if st.session_state.get("events_date_from"):
         try:
             d_from = dt_module.datetime.fromisoformat(st.session_state["events_date_from"]).date()
@@ -1511,7 +1511,7 @@ def render_events_page() -> None:
                 result_limit = st.number_input("Limite risultati", min_value=1, max_value=50, value=saved_limit, step=1)
             with col_submit:
                 st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
-                submitted = st.form_submit_button("🔍 Cerca", width='stretch')
+                submitted = st.form_submit_button("🔍 Cerca", use_container_width=True)
 
     if submitted:
         st.session_state["events_city"] = (city_filter or "").strip()
@@ -1562,7 +1562,7 @@ def render_events_page() -> None:
                 badges.append(f"🏟️ **{events_venue_filter}**")
             st.markdown("Filtri attivi: " + " · ".join(badges))
         with cols[1]:
-            if st.button("✕ Resetta", width='stretch'):
+            if st.button("✕ Resetta", use_container_width=True):
                 st.session_state["events_city"] = ""
                 st.session_state["events_artist"] = ""
                 st.session_state["events_genre"] = "Tutti"
@@ -1624,7 +1624,7 @@ def render_event_detail(event_id: str) -> None:
     poster_url = get_event_poster_url(event)
 
     render_top_header("🎵 Dettaglio Evento")
-    if st.button("← Torna alla lista", key="back-to-events-list", width='stretch'):
+    if st.button("← Torna alla lista", key="back-to-events-list", use_container_width=True):
         st.session_state.pop("selected_event_id", None)
         st.rerun()
 
@@ -1669,7 +1669,7 @@ def render_event_detail(event_id: str) -> None:
             buyable = is_event_buyable(event)
             if buyable:
                 st.success("✅ Questo evento è acquistabile!")
-                if st.button("🎫 Procedi all'acquisto", width='stretch', key="detail-buy-btn"):
+                if st.button("🎫 Procedi all'acquisto", use_container_width=True, key="detail-buy-btn"):
                     st.session_state["ticket_event_id"] = event_id
                     st.session_state["ticket_event_title"] = title
                     st.session_state["_nav_to"] = "tickets"
@@ -1772,7 +1772,7 @@ def render_favorites_page() -> None:
         )
         col_cta = st.columns([1, 2, 1])[1]
         with col_cta:
-            if st.button("🎶 Esplora gli Eventi", width='stretch'):
+            if st.button("🎶 Esplora gli Eventi", use_container_width=True):
                 st.session_state["_nav_to"] = "events"
                 st.rerun()
         return
@@ -1882,7 +1882,7 @@ def render_venues_page() -> None:
                 custom_lat = st.number_input("Latitudine", min_value=-90.0, max_value=90.0, value=saved_lat, step=0.01, format="%.4f")
             custom_inputs = (custom_lng, custom_lat)
 
-        submitted = st.form_submit_button("🔍 Trova Luoghi Vicini", width='stretch')
+        submitted = st.form_submit_button("🔍 Trova Luoghi Vicini", use_container_width=True)
 
     if submitted:
         if selected_city_preset in CITY_PRESETS:
@@ -1971,7 +1971,7 @@ def render_venues_page() -> None:
 
             # Action button on each venue card
             st.markdown("<div style='margin-top:8px;'></div>", unsafe_allow_html=True)
-            if st.button(f"🎶 Vedi Eventi presso {venue_name}", key=f"btn-events-at-{venue.get('_id', venue_name)}", width='stretch'):
+            if st.button(f"🎶 Vedi Eventi presso {venue_name}", key=f"btn-events-at-{venue.get('_id', venue_name)}", use_container_width=True):
                 st.session_state["events_city"] = city if city != "—" else ""
                 st.session_state["events_venue_filter"] = venue_name
                 st.session_state["_nav_to"] = "events"
@@ -2007,7 +2007,7 @@ def render_ticket_purchase_form() -> None:
         )
         col_cta = st.columns([1, 2, 1])[1]
         with col_cta:
-            if st.button("🎶 Esplora gli Eventi", key="cart-empty-explore-btn", width='stretch'):
+            if st.button("🎶 Esplora gli Eventi", key="cart-empty-explore-btn", use_container_width=True):
                 st.session_state["_nav_to"] = "events"
                 st.rerun()
         return
@@ -2036,7 +2036,7 @@ def render_ticket_purchase_form() -> None:
         st.markdown("### 🎫 Riepilogo Evento")
         with st.container(border=True):
             if poster_url:
-                st.image(poster_url, width='stretch')
+                st.image(poster_url, use_container_width=True)
             st.markdown(f"### **{title}**")
             st.markdown(f"**📅 Data:** {date_str}")
             st.markdown(f"**📍 Luogo:** {venue_name} — {city}")
@@ -2070,7 +2070,7 @@ def render_ticket_purchase_form() -> None:
             st.caption(f"Acquisto a nome di: **{active_username}**")
             
             # Action button
-            submitted = st.form_submit_button("🛒 Completa Acquisto", width='stretch')
+            submitted = st.form_submit_button("🛒 Completa Acquisto", use_container_width=True)
 
         if submitted:
             section_clean = (section or "").strip()
@@ -2140,7 +2140,7 @@ def render_ticket_history() -> None:
             limit = st.number_input("Risultati da mostrare", min_value=1, max_value=50, value=saved_limit, step=1)
         with col_submit:
             st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
-            submitted = st.form_submit_button("📋 Carica storico", width='stretch')
+            submitted = st.form_submit_button("📋 Carica storico", use_container_width=True)
 
     if submitted:
         st.session_state["ticket_history_limit"] = int(limit)
@@ -2259,7 +2259,7 @@ def render_admin_event_status_form() -> None:
         with col_status:
             status = st.selectbox("Nuovo stato", EVENT_STATUSES, index=status_index)
 
-        submitted = st.form_submit_button("📊 Aggiorna stato", width='stretch')
+        submitted = st.form_submit_button("📊 Aggiorna stato", use_container_width=True)
 
     if not submitted:
         return
@@ -2295,9 +2295,9 @@ def render_admin_event_poster_form() -> None:
 
         col_update, col_remove = st.columns(2)
         with col_update:
-            submitted_update = st.form_submit_button("🖼️ Aggiorna locandina", width='stretch')
+            submitted_update = st.form_submit_button("🖼️ Aggiorna locandina", use_container_width=True)
         with col_remove:
-            submitted_remove = st.form_submit_button("🗑️ Rimuovi locandina", width='stretch')
+            submitted_remove = st.form_submit_button("🗑️ Rimuovi locandina", use_container_width=True)
 
     if not submitted_update and not submitted_remove:
         return
@@ -2325,7 +2325,7 @@ def render_admin_event_poster_form() -> None:
 
         poster_display = get_event_poster_url(event)
         if poster_display:
-            st.image(poster_display, caption=get_event_title(event), width='stretch')
+            st.image(poster_display, caption=get_event_title(event), use_container_width=True)
 
     elif submitted_remove:
         try:
@@ -2357,7 +2357,7 @@ def render_admin_event_delete_form() -> None:
     with st.form("admin-event-delete-form"):
         event_id = st.text_input("ID Evento da eliminare", value=saved_event_id, placeholder="Z59rmIYnyZae6")
         confirm = st.checkbox("Confermo di voler eliminare definitivamente questo evento.")
-        submitted = st.form_submit_button("💥 Elimina Evento", width='stretch')
+        submitted = st.form_submit_button("💥 Elimina Evento", use_container_width=True)
 
     if submitted:
         event_id = event_id.strip()
@@ -2453,7 +2453,7 @@ def render_notifications_page() -> None:
             with cols[1]:
                 if is_unread:
                     st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
-                    if st.button("👁️ Letta", key=f"read-{notif.get('_id')}", width='stretch'):
+                    if st.button("👁️ Letta", key=f"read-{notif.get('_id')}", use_container_width=True):
                         try:
                             mark_notification_read(active_uid, notif["_id"])
                             st.rerun()
@@ -2485,7 +2485,7 @@ def render_login_register_page() -> None:
             with st.form("login-form", clear_on_submit=False):
                 username = st.text_input("Username", placeholder="Es. alfio")
                 password = st.text_input("Password", type="password", placeholder="Inserisci la tua password")
-                submitted = st.form_submit_button("Accedi", width='stretch')
+                submitted = st.form_submit_button("Accedi", use_container_width=True)
                 
             if submitted:
                 username = username.strip()
@@ -2515,7 +2515,7 @@ def render_login_register_page() -> None:
                 new_password = st.text_input("Password", type="password", placeholder="Crea una password")
                 confirm_password = st.text_input("Conferma Password", type="password", placeholder="Ripeti la password")
                 role = st.selectbox("Ruolo desiderato", ["user", "admin"], format_func=lambda x: "👤 Utente normale" if x == "user" else "🔑 Amministratore")
-                submitted_reg = st.form_submit_button("Registrati", width='stretch')
+                submitted_reg = st.form_submit_button("Registrati", use_container_width=True)
                 
             if submitted_reg:
                 new_username = new_username.strip()

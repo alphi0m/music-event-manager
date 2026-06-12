@@ -1,0 +1,6 @@
+# pyrefly.toml
+
+search-path = [
+    ".",
+    "frontend"
+]

@@ -35,6 +35,8 @@ def main() -> None:
     pprint(ticket)
 
     updated_event = db.Events.find_one({"_id": event["_id"]})
+    if updated_event is None:
+        raise RuntimeError("Updated event not found.")
     after = updated_event["available_tickets"]
 
     print("\nAvailability:")

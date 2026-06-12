@@ -491,7 +491,7 @@ def create_app() -> Flask:
         assert body is not None
 
         status = body.get("status")
-        if status not in TICKET_STATUSES:
+        if not isinstance(status, str) or status not in TICKET_STATUSES:
             return api_error("Field 'status' must be one of: cancelled, paid, reserved.", 400)
 
         try:
