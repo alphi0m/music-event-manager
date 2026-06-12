@@ -3,6 +3,7 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from .serialization import serialize_document
 from database.config import DB_NAME, get_client, get_database
+from database.utils.password import hash_password, verify_password
 from database.queries.crud_queries import (
     add_favorite,
     create_user,
@@ -285,6 +286,16 @@ def create_app() -> Flask:
             return error_response
         assert body is not None
 
+        # Accept either 'password' (plaintext) or 'password_hash' (legacy)
+        password_plain = body.get("password")
+        password_hash_legacy = body.get("password_hash")
+
+        if password_plain:
+            body["password_hash"] = hash_password(password_plain)
+        elif password_hash_legacy and not password_hash_legacy.startswith("$2"):
+            # Legacy plaintext value — hash it
+            body["password_hash"] = hash_password(password_hash_legacy)
+
         validation_error = validate_required_fields(body, {"_id", "username", "email", "password_hash"})
         if validation_error:
             return validation_error
@@ -315,18 +326,28 @@ def create_app() -> Flask:
             return error_response
         assert body is not None
 
-        validation_error = validate_required_fields(body, {"username", "password_hash"})
-        if validation_error:
-            return validation_error
+        # Accept either 'password' (plaintext) or 'password_hash' (legacy)
+        password_plain = body.get("password") or body.get("password_hash", "")
+        username = body.get("username", "")
+
+        if not username or not password_plain:
+            return api_error("Missing required fields.", 400, fields=["username", "password"])
 
         try:
             db = get_database()
-            user = db.Users.find_one({"username": body["username"]})
+            user = db.Users.find_one({"username": username})
             if user is None:
                 return api_error("User not found.", 404)
 
-            if user.get("password_hash") != body["password_hash"]:
-                return api_error("Invalid credentials.", 401)
+            stored_hash = user.get("password_hash", "")
+            if stored_hash.startswith("$2"):
+                # bcrypt hash — verify properly
+                if not verify_password(password_plain, stored_hash):
+                    return api_error("Invalid credentials.", 401)
+            else:
+                # Legacy plaintext comparison (for backward compat before re-seed)
+                if stored_hash != password_plain:
+                    return api_error("Invalid credentials.", 401)
 
             return jsonify(serialize_user(user)), 200
         except PyMongoError as error:
@@ -729,8 +750,13 @@ def create_app() -> Flask:
         if poster_url is not None and not isinstance(poster_url, str):
             return api_error("Field 'poster_url' must be a string or null.", 400)
 
-        if isinstance(poster_url, str) and not poster_url.strip():
-            return api_error("Field 'poster_url' cannot be empty.", 400)
+        if isinstance(poster_url, str):
+            url_clean = poster_url.strip()
+            if not url_clean:
+                return api_error("Field 'poster_url' cannot be empty.", 400)
+            if not url_clean.lower().startswith(("http://", "https://")):
+                return api_error("Field 'poster_url' must be a valid HTTP/HTTPS URL.", 400)
+            poster_url = url_clean
 
         try:
             db = get_database()

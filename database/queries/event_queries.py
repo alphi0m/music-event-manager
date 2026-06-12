@@ -52,6 +52,7 @@ def find_event_details_by_id(db, event_id: str):
                     "genre": 1,
                     "sub_genre": 1,
                     "images": 1,
+                    "poster_url": 1,
                     "external_links": 1,
                     "artists.name": 1,
                     "artists.genres": 1,

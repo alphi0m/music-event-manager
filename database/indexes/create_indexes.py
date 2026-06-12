@@ -26,6 +26,20 @@ def create_indexes(db) -> None:
 
     db.Tickets.create_index([("event_id", ASCENDING), ("status", ASCENDING)], name="idx_tickets_event_status")
     db.Tickets.create_index([("user_id", ASCENDING), ("purchased_at", ASCENDING)], name="idx_tickets_user_date")
+    db.Tickets.create_index(
+        [
+            ("event_id", ASCENDING),
+            ("seat_info.section", ASCENDING),
+            ("seat_info.row", ASCENDING),
+            ("seat_info.seat", ASCENDING),
+        ],
+        unique=True,
+        partialFilterExpression={
+            "status": "paid",
+            "seat_info.seat": {"$exists": True}
+        },
+        name="ux_tickets_event_seat_non_cancelled"
+    )
 
     try:
         db.command("ping")

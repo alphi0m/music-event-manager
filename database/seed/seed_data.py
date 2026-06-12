@@ -5,6 +5,7 @@ from pathlib import Path
 from pymongo import ReplaceOne
 
 from database.config import DATASET_DIR, DB_NAME, get_client
+from database.utils.password import hash_password
 
 
 def main() -> None:
@@ -193,13 +194,14 @@ def normalize_status(status: str | None) -> str:
 
 def build_demo_users(events: list[dict]) -> list[dict]:
     favorite_ids = [event["_id"] for event in events[:3]]
+    demo_password_hash = hash_password("password123")
 
     return [
         {
             "_id": "user_demo_001",
             "username": "alfio",
             "email": "alfio@example.com",
-            "password_hash": "demo_hash_not_for_production",
+            "password_hash": demo_password_hash,
             "role": "admin",
             "favorites": favorite_ids[:2],
         },
@@ -207,15 +209,15 @@ def build_demo_users(events: list[dict]) -> list[dict]:
             "_id": "user_demo_002",
             "username": "andrea",
             "email": "andrea@example.com",
-            "password_hash": "demo_hash_not_for_production",
+            "password_hash": demo_password_hash,
             "role": "user",
             "favorites": favorite_ids[1:],
         },
         {
             "_id": "user_demo_003",
-            "username": "matteo",
-            "email": "matteo@example.com",
-            "password_hash": "demo_hash_not_for_production",
+            "username": "matteo_demo",
+            "email": "matteo_demo@example.com",
+            "password_hash": demo_password_hash,
             "role": "user",
             "favorites": favorite_ids[:1],
         },

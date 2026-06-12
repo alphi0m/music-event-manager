@@ -168,7 +168,7 @@ def list_users(limit: int = 10) -> list[dict[str, Any]]:
 
 
 def add_favorite(user_id: str, event_id: str) -> dict[str, Any]:
-    payload = request_json("POST", f"/api/users/{user_id}/favorites/{event_id}")
+    payload = request_json("POST", f"/api/users/{user_id}/favorites", json={"event_id": event_id})
     return payload if isinstance(payload, dict) else {}
 
 
@@ -182,19 +182,19 @@ def list_user_favorites(user_id: str, limit: int = 50) -> list[dict[str, Any]]:
     return payload if isinstance(payload, list) else []
 
 
-def login_user(username: str, password_hash: str) -> dict[str, Any]:
+def login_user(username: str, password: str) -> dict[str, Any]:
     payload = request_json(
         "POST",
         "/api/users/login",
         json={
             "username": username,
-            "password_hash": password_hash,
+            "password": password,
         },
     )
     return payload if isinstance(payload, dict) else {}
 
 
-def register_user(user_id: str, username: str, email: str, password_hash: str, role: str = "user") -> dict[str, Any]:
+def register_user(user_id: str, username: str, email: str, password: str, role: str = "user") -> dict[str, Any]:
     payload = request_json(
         "POST",
         "/api/users",
@@ -202,7 +202,7 @@ def register_user(user_id: str, username: str, email: str, password_hash: str, r
             "_id": user_id,
             "username": username,
             "email": email,
-            "password_hash": password_hash,
+            "password": password,
             "role": role,
         },
     )
