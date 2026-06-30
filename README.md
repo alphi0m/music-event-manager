@@ -148,8 +148,8 @@ Il sistema segue un approccio ibrido:
    pip install -r requirements.txt
    ```
 3. Esegui gli script:
-   - `python3 -m database.indexes.create_indexes`
-   - `python3 -m database.seed.seed_data`
+   - `python -m database.indexes.create_indexes`
+   - `python -m database.seed.seed_data`
 4. Testa le query nella cartella:
    - database/queries/  
 
@@ -238,9 +238,9 @@ curl -X PATCH "http://127.0.0.1:5000/api/admin/events/Z59rmIYnyZae6/status" \
 Prima prepara il database e avvia Flask:
 
 ```bash
-python3 -m database.setup_database
-python3 -m database.seed.seed_data
-python3 -m api.app
+python -m database.setup_database
+python -m database.seed.seed_data
+python -m api.app
 ```
 
 In un altro terminale verifica le route principali:
@@ -281,13 +281,13 @@ MONGODB_TIMEOUT_MS=3000
 Esegui una demo di acquisto ticket atomico:
 
 ```bash
-python3 -m database.tickets.demo_purchase_ticket
+python -m database.tickets.demo_purchase_ticket
 ```
 
 Esegui il benchmark degli indici:
 
 ```bash
-python3 -m database.benchmark.benchmark_indexes
+python -m database.benchmark.benchmark_indexes
 ```
 
 ### Scaricare dati da Ticketmaster
@@ -307,7 +307,7 @@ TICKETMASTER_API_KEY=la_tua_api_key
 3. Esegui lo script per scaricare eventi musicali:
 
 ```bash
-python3 scripts/fetch_ticketmaster_events.py --country IT --pages 2 --size 50
+python scripts/fetch_ticketmaster_events.py --country IT --pages 2 --size 50
 ```
 
 Lo script genera questi file nella cartella `dataset/`:
@@ -320,7 +320,7 @@ Lo script genera questi file nella cartella `dataset/`:
 4. Importa i dati scaricati nel database locale MongoDB:
 
 ```bash
-python3 -m database.seed.seed_data
+python -m database.seed.seed_data
 ```
 
 Lo script eseguirà automaticamente un wipe delle collezioni esistenti (`Artists`, `Venues`, `Events`, `Users`, `Tickets`) prima del caricamento, così da avere un ambiente pulito e allineato agli eventi live correnti.
