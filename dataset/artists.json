@@ -1,25 +1,53 @@
 [
   {
-    "_id": "K8vZ917hT4f",
-    "name": "Archers",
-    "ticketmaster_url": "https://www.ticketmaster.com/archers-tickets/artist/3083650",
-    "genre": "Metal",
-    "sub_genre": "Metalcore",
+    "_id": "K8vZ917KbX0",
+    "name": "Aldous Harding",
+    "ticketmaster_url": "https://www.ticketmaster.com/aldous-harding-tickets/artist/2113180",
+    "genre": "Folk",
+    "sub_genre": "Folk",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/91b/98e1b688-a230-4de5-b586-7a627f7a691b_SOURCE",
-        "width": 2426,
-        "height": 1365,
+        "url": "https://s1.ticketm.net/dam/a/b92/61e5ecb4-255f-42dc-af2a-e5a429a4cb92_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/1d4/4b0e5371-1ebc-410b-91b5-d1b4c129a1d4_ARTIST_PAGE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/b92/61e5ecb4-255f-42dc-af2a-e5a429a4cb92_CUSTOM.jpg",
         "width": 305,
-        "height": 203,
-        "ratio": "3_2"
+        "height": 225,
+        "ratio": "4_3"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/1d4/4b0e5371-1ebc-410b-91b5-d1b4c129a1d4_TABLET_LANDSCAPE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/b92/61e5ecb4-255f-42dc-af2a-e5a429a4cb92_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZfZ7E1nk",
+    "name": "Madame",
+    "ticketmaster_url": "https://www.ticketmaster.com/madame-tickets/artist/2801378",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/a0e/092c9cc6-c900-4d7b-ad0f-0905b22c9a0e_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a0e/092c9cc6-c900-4d7b-ad0f-0905b22c9a0e_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a0e/092c9cc6-c900-4d7b-ad0f-0905b22c9a0e_TABLET_LANDSCAPE_3_2.jpg",
         "width": 1024,
         "height": 683,
         "ratio": "3_2"
@@ -28,502 +56,54 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ917jniV",
-    "name": "okgiorgio",
-    "ticketmaster_url": "https://www.ticketmaster.com/okgiorgio-tickets/artist/3141674",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/cd7/8e92aeaa-ec8f-47af-b5a8-3159a796acd7_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LkU7",
-    "name": "Vidia Club",
-    "ticketmaster_url": "https://www.ticketmaster.com/vidia-club-tickets/artist/4163393",
+    "_id": "K8vZ917LBUf",
+    "name": "..MA LA NOTTE SI' festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/ma-la-notte-si-festival-tickets/artist/4389539",
     "genre": "Undefined",
     "sub_genre": "Undefined",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/913/0b9c0380-9efa-44fb-a3f7-191d1e612913_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Q1Nf",
-    "name": "Chiello",
-    "ticketmaster_url": "https://www.ticketmaster.com/chiello-tickets/artist/2862984",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/8c6/a3a7de98-dd8e-4e4d-9324-77c5b47568c6_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917L520",
-    "name": "Gianni Bismark",
-    "ticketmaster_url": "https://www.ticketmaster.com/gianni-bismark-tickets/artist/4202964",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_SOURCE",
+        "url": "https://s1.ticketm.net/dam/a/ef4/9e0adb30-0c73-4912-831e-b05c5af3cef4_TABLET_LANDSCAPE_LARGE_16_9.jpg",
         "width": 2048,
         "height": 1152,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/e7d/cb056d83-427d-430b-951d-d276821e1e7d_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917olhV",
-    "name": "Pippo Pollina",
-    "ticketmaster_url": "https://www.ticketmaster.com/pippo-pollina-tickets/artist/1911655",
-    "genre": "Rock",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/99d/bce9dfcc-05ba-4b22-85dd-5bbd1908199d_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Qbuf",
-    "name": "Random Una Festa a Caso",
-    "ticketmaster_url": "https://www.ticketmaster.com/random-una-festa-a-caso-tickets/artist/2882806",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_RETINA_PORTRAIT_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/ef4/9e0adb30-0c73-4912-831e-b05c5af3cef4_RETINA_PORTRAIT_16_9.jpg",
         "width": 640,
         "height": 360,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/271/ce0899bf-e6ad-4020-b9cc-07687de3a271_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Lx-7",
-    "name": "Gegè Telesforo",
-    "ticketmaster_url": "https://www.ticketmaster.com/gege-telesforo-tickets/artist/4313214",
-    "genre": "Jazz",
-    "sub_genre": "Jazz",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_EVENT_DETAIL_PAGE_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/ef4/9e0adb30-0c73-4912-831e-b05c5af3cef4_EVENT_DETAIL_PAGE_16_9.jpg",
         "width": 205,
         "height": 115,
         "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e56/7bcfd111-3aff-4968-b091-b313e56bce56_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
       }
     ],
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ917QY7f",
-    "name": "CENTRODARTE22",
-    "ticketmaster_url": "https://www.ticketmaster.com/centrodarte22-tickets/artist/2931488",
-    "genre": "Jazz",
-    "sub_genre": "Jazz",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/121/d3b55143-c047-40ca-b9d4-d7c2d3934121_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917bSN7",
-    "name": "Shiva",
-    "ticketmaster_url": "https://www.ticketmaster.com/shiva-tickets/artist/2733545",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f1/448962f5-656b-49b9-8594-583b5bbda0f1_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Q0G7",
-    "name": "Tredici Pietro",
-    "ticketmaster_url": "https://www.ticketmaster.com/tredici-pietro-tickets/artist/2904337",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/f43/41b52cc4-0245-42fb-a15b-7b5c02d5df43_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917p8R0",
-    "name": "Ermal Meta",
-    "ticketmaster_url": "https://www.ticketmaster.com/ermal-meta-tickets/artist/2406781",
-    "genre": "Rock",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/683/95100454-7f2e-465d-ae17-3681e959c683_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/148/c5b32d58-c9f8-402b-9aa1-d13c8c3c1148_SOURCE",
-        "width": 2426,
-        "height": 1365,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LQuV",
-    "name": "Alle Origini - Orange County Season",
-    "ticketmaster_url": "https://www.ticketmaster.com/alle-origini-orange-county-season-tickets/artist/4264269",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/974/8fe58793-132c-4a6c-88e4-6e9cab08e974_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917L5uf",
-    "name": "rob",
-    "ticketmaster_url": "https://www.ticketmaster.com/rob-tickets/artist/4202504",
-    "genre": "Rock",
-    "sub_genre": "Punk",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/a7e/8cbac7c6-ac66-4e3e-b486-3f947d967a7e_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917QhfV",
-    "name": "Febbre a 90",
-    "ticketmaster_url": "https://www.ticketmaster.com/febbre-a-90-tickets/artist/2890684",
+    "_id": "K8vZ917bdi0",
+    "name": "Marco Masini",
+    "ticketmaster_url": "https://www.ticketmaster.com/marco-masini-tickets/artist/2635535",
     "genre": "Pop",
-    "sub_genre": "Pop",
+    "sub_genre": "Italian Pop",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/92f/ea13a7c2-a35f-4461-844a-67fdd927892f_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917rkl7",
-    "name": "Bambole Di Pezza",
-    "ticketmaster_url": "https://www.ticketmaster.com/bambole-di-pezza-tickets/artist/3632489",
-    "genre": "Rock",
-    "sub_genre": "Punk",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/06a/1b2c38a9-3e05-45ae-8ac1-7d4555dd706a_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9171_UV",
-    "name": "Mad Caddies",
-    "ticketmaster_url": "https://www.ticketmaster.com/mad-caddies-tickets/artist/844446",
-    "genre": "Rock",
-    "sub_genre": "Alternative Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_SOURCE",
-        "width": 2426,
-        "height": 1365,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b78/d55cf3df-63b0-4892-86eb-201f65f73b78_TABLET_LANDSCAPE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/c1d/5307d4e5-d483-4080-a7d5-4bebae892c1d_TABLET_LANDSCAPE_3_2.jpg",
         "width": 1024,
         "height": 683,
         "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917hoTf",
-    "name": "Tony Boy",
-    "ticketmaster_url": "https://www.ticketmaster.com/tony-boy-tickets/artist/2997059",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Alternative Rap",
-    "images": [
+      },
       {
-        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_ARTIST_PAGE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/c1d/5307d4e5-d483-4080-a7d5-4bebae892c1d_ARTIST_PAGE_3_2.jpg",
         "width": 305,
         "height": 203,
         "ratio": "3_2"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/9b9/86fa538c-76cf-4617-83a7-ed1d5ce219b9_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ91715p7",
-    "name": "KRS-One",
-    "ticketmaster_url": "https://www.ticketmaster.com/krsone-tickets/artist/769792",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Urban",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_SOURCE",
-        "width": 2427,
-        "height": 1365,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/4fb/edf6706c-4a00-4c4d-9455-86318eb594fb_EVENT_DETAIL_PAGE_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/c1d/5307d4e5-d483-4080-a7d5-4bebae892c1d_EVENT_DETAIL_PAGE_16_9.jpg",
         "width": 205,
         "height": 115,
         "ratio": "16_9"
@@ -532,673 +112,29 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ917Oea0",
-    "name": "Non Farcela Party",
-    "ticketmaster_url": "https://www.ticketmaster.com/non-farcela-party-tickets/artist/4380339",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/41e/b01e350b-2107-4f80-84eb-98b9f621041e_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917brhf",
-    "name": "Silvana Estrada",
-    "ticketmaster_url": "https://www.ticketmaster.com/silvana-estrada-tickets/artist/2682342",
-    "genre": "Latin",
-    "sub_genre": "Latin",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/927/50111353-0572-47d9-bf75-33fbdf9d6927_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917hW2f",
-    "name": "Chris Grey",
-    "ticketmaster_url": "https://www.ticketmaster.com/chris-grey-tickets/artist/3080147",
+    "_id": "K8vZ917L8ZV",
+    "name": "Laura Y Brenda",
+    "ticketmaster_url": "https://www.ticketmaster.com/laura-y-brenda-tickets/artist/4212382",
     "genre": "Pop",
-    "sub_genre": "Pop",
+    "sub_genre": "Latin Pop",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2fd/8155a272-099c-44b4-8750-49d1cc09e2fd_TABLET_LANDSCAPE_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/3c2/f271af1a-56ac-4b4e-b077-ab04681e03c2_TABLET_LANDSCAPE_16_9.jpg",
         "width": 1024,
         "height": 576,
         "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917rO4f",
-    "name": "Pacifica",
-    "ticketmaster_url": "https://www.ticketmaster.com/pacifica-tickets/artist/3878414",
-    "genre": "Alternative",
-    "sub_genre": "Adult Alternative Pop/Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
+        "url": "https://s1.ticketm.net/dam/a/3c2/f271af1a-56ac-4b4e-b077-ab04681e03c2_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/781/3d40714e-61f7-48b9-aa0f-fc145290f781_RETINA_PORTRAIT_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/3c2/f271af1a-56ac-4b4e-b077-ab04681e03c2_RETINA_PORTRAIT_16_9.jpg",
         "width": 640,
         "height": 360,
         "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917L9Uf",
-    "name": "K-POP The Live Experience",
-    "ticketmaster_url": "https://www.ticketmaster.com/kpop-the-live-experience-tickets/artist/4243874",
-    "genre": "Pop",
-    "sub_genre": "K-Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/00b/217d9ed8-7793-443d-9fd4-7be5abeaa00b_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Lxo7",
-    "name": "Jesto",
-    "ticketmaster_url": "https://www.ticketmaster.com/jesto-tickets/artist/4305309",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e28/e8261daf-ee96-4a55-b116-4aefef3f1e28_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9175S80",
-    "name": "Fatboy Slim",
-    "ticketmaster_url": "https://www.ticketmaster.com/fatboy-slim-tickets/artist/806786",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Club Dance",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fd3/b298626c-8dde-4b6c-9f1b-9e196f469fd3_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LzNf",
-    "name": "TRAIETTORIE IMPERCETTIBILI - Viaggio attraverso la musica di Franco Battiato con FEDERICO MECOZZI",
-    "ticketmaster_url": "https://www.ticketmaster.com/traiettorie-impercettibili-viaggio-attraverso-la-musica-tickets/artist/4375804",
-    "genre": "Other",
-    "sub_genre": "Other",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b41/f73816c5-6fbb-4912-acf5-73b6a5ae0b41_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917_bU0",
-    "name": "Gianluca Grignani",
-    "ticketmaster_url": "https://www.ticketmaster.com/gianluca-grignani-tickets/artist/773295",
-    "genre": "Rock",
-    "sub_genre": "Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/c66/785bd2b3-b1f4-4487-b2f4-ee035b1c7c66_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9171Fz0",
-    "name": "Public Image Ltd",
-    "ticketmaster_url": "https://www.ticketmaster.com/public-image-ltd-tickets/artist/241",
-    "genre": "Rock",
-    "sub_genre": "Alternative Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2f6/d5c6137a-626d-4fef-8215-09593ac172f6_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917_d10",
-    "name": "Omar Pedrini",
-    "ticketmaster_url": "https://www.ticketmaster.com/omar-pedrini-tickets/artist/2765175",
-    "genre": "Alternative",
-    "sub_genre": "Alternative Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/6c4/52a7a794-9b0a-43f3-bcd9-77de9eb556c4_1379011_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/6c4/52a7a794-9b0a-43f3-bcd9-77de9eb556c4_1379011_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/6c4/52a7a794-9b0a-43f3-bcd9-77de9eb556c4_1379011_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9172abV",
-    "name": "Black Coffee",
-    "ticketmaster_url": "https://www.ticketmaster.com/black-coffee-tickets/artist/1661182",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Club Dance",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/e88/fb9c2427-054c-4e60-8a8f-325dd3327e88_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917pKZ7",
-    "name": "Westside Gunn",
-    "ticketmaster_url": "https://www.ticketmaster.com/westside-gunn-tickets/artist/2413957",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Hip-Hop/Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/d09/bdcd0549-ecbc-4979-81f3-ffce12d62d09_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9178ssV",
-    "name": "Slam Dunk",
-    "ticketmaster_url": "https://www.ticketmaster.com/slam-dunk-tickets/artist/1825931",
-    "genre": "Rock",
-    "sub_genre": "Pop Punk",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/646/0eff86a9-deac-4e2a-9cb8-a7221cd05646_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917KFS0",
-    "name": "Knocked Loose",
-    "ticketmaster_url": "https://www.ticketmaster.com/knocked-loose-tickets/artist/2082357",
-    "genre": "Metal",
-    "sub_genre": "Heavy Metal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/1cf/26ae18ca-855a-475e-8377-71634a70e1cf_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/1cf/26ae18ca-855a-475e-8377-71634a70e1cf_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b0a/7b2fc4c9-d154-43a8-b2b7-c00bf2e17b0a_SOURCE",
-        "width": 2426,
-        "height": 1360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917hL9V",
-    "name": "Paleface Swiss",
-    "ticketmaster_url": "https://www.ticketmaster.com/paleface-swiss-tickets/artist/3032966",
-    "genre": "Metal",
-    "sub_genre": "Metal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/080/6d8f8677-8696-4bd4-9c2a-198db6e06080_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/080/6d8f8677-8696-4bd4-9c2a-198db6e06080_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/080/6d8f8677-8696-4bd4-9c2a-198db6e06080_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917GdU7",
-    "name": "Gorilla Biscuits",
-    "ticketmaster_url": "https://www.ticketmaster.com/gorilla-biscuits-tickets/artist/740990",
-    "genre": "Rock",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/5e6/2d967bc6-e3f2-4700-a807-4ea8148c25e6_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/5e6/2d967bc6-e3f2-4700-a807-4ea8148c25e6_SOURCE",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/5e6/2d967bc6-e3f2-4700-a807-4ea8148c25e6_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9179d0f",
-    "name": "Stand Atlantic",
-    "ticketmaster_url": "https://www.ticketmaster.com/stand-atlantic-tickets/artist/2505552",
-    "genre": "Rock",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/529/5e853130-349b-4139-a29c-393145637529_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/529/5e853130-349b-4139-a29c-393145637529_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/529/5e853130-349b-4139-a29c-393145637529_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9175ww7",
-    "name": "Hawthorne Heights",
-    "ticketmaster_url": "https://www.ticketmaster.com/hawthorne-heights-tickets/artist/949561",
-    "genre": "Rock",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/574/6217fa98-67c5-405a-9666-cb4386af9574_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/574/6217fa98-67c5-405a-9666-cb4386af9574_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/574/6217fa98-67c5-405a-9666-cb4386af9574_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917by4f",
-    "name": "Static Dress",
-    "ticketmaster_url": "https://www.ticketmaster.com/static-dress-tickets/artist/2756887",
-    "genre": "Metal",
-    "sub_genre": "Metalcore",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/760/58760e1a-3efc-408d-92af-aacf9dc8a760_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/760/58760e1a-3efc-408d-92af-aacf9dc8a760_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/760/58760e1a-3efc-408d-92af-aacf9dc8a760_SOURCE",
-        "width": 2426,
-        "height": 1364,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917qVef",
-    "name": "Holywatr",
-    "ticketmaster_url": "https://www.ticketmaster.com/holywatr-tickets/artist/3452574",
-    "genre": "Rock",
-    "sub_genre": "Alternative Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/0dc/f320a4eb-1be7-495c-9ad9-ee49637780dc_SOURCE",
-        "width": 4930,
-        "height": 3287,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0dc/f320a4eb-1be7-495c-9ad9-ee49637780dc_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0dc/f320a4eb-1be7-495c-9ad9-ee49637780dc_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917QNEf",
-    "name": "Sweet Pill",
-    "ticketmaster_url": "https://www.ticketmaster.com/sweet-pill-tickets/artist/2902193",
-    "genre": "Rock",
-    "sub_genre": "Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/61a/e6aa9131-dfc7-4e18-865c-3f568255761a_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/61a/e6aa9131-dfc7-4e18-865c-3f568255761a_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/61a/e6aa9131-dfc7-4e18-865c-3f568255761a_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917p6kV",
-    "name": "Shoreline",
-    "ticketmaster_url": "https://www.ticketmaster.com/shoreline-tickets/artist/2387463",
-    "genre": "Alternative",
-    "sub_genre": "Alternative Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/c/797/5e693c26-2881-4776-8f0c-3aa94bfa3797_106511_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/c/f50/96fa13be-e395-429b-8558-a51bb9054f50_105951_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/c/797/5e693c26-2881-4776-8f0c-3aa94bfa3797_106511_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917jPg0",
-    "name": "COSMO",
-    "ticketmaster_url": "https://www.ticketmaster.com/cosmo-tickets/artist/3134495",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
       }
     ],
     "source": "ticketmaster"
@@ -1232,472 +168,54 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ917rD87",
-    "name": "TonyPitony",
-    "ticketmaster_url": "https://www.ticketmaster.com/tonypitony-tickets/artist/4109074",
-    "genre": "Pop",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917bV3f",
-    "name": "Hayley Williams",
-    "ticketmaster_url": "https://www.ticketmaster.com/hayley-williams-tickets/artist/2733627",
-    "genre": "Pop",
-    "sub_genre": "Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/8e0/a85aee98-50e5-471f-9824-e197069578e0_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917QfvV",
-    "name": "Immanuel Casto",
-    "ticketmaster_url": "https://www.ticketmaster.com/immanuel-casto-tickets/artist/2869664",
-    "genre": "Pop",
-    "sub_genre": "Adult Alternative Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_TABLET_LANDSCAPE_3_2.jpg",
-        "width": 1024,
-        "height": 683,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/2a1/470f9009-a248-40ea-b0c8-2b0b523322a1_1640681_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LhS0",
-    "name": "Rassegna Amaranta",
-    "ticketmaster_url": "https://www.ticketmaster.com/rassegna-amaranta-tickets/artist/4268074",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917_wz0",
-    "name": "Dobrawa Czocher",
-    "ticketmaster_url": "https://www.ticketmaster.com/dobrawa-czocher-tickets/artist/2836352",
-    "genre": "Classical",
-    "sub_genre": "Classical/Vocal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/d07/112cf671-0347-4cd4-ae39-8ea8d63a6d07_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/d07/112cf671-0347-4cd4-ae39-8ea8d63a6d07_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/d07/112cf671-0347-4cd4-ae39-8ea8d63a6d07_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9175maV",
-    "name": "Robert Cray",
-    "ticketmaster_url": "https://www.ticketmaster.com/robert-cray-tickets/artist/950865",
-    "genre": "Blues",
-    "sub_genre": "Blues",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/0f5/ac5f9ccd-b436-45f5-9ae1-6246881510f5_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917GJC0",
-    "name": "Black Veil Brides",
-    "ticketmaster_url": "https://www.ticketmaster.com/black-veil-brides-tickets/artist/1469883",
-    "genre": "Metal",
-    "sub_genre": "Heavy Metal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/f30/c88b5c58-14dd-4673-88eb-e55672fcef30_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/f30/c88b5c58-14dd-4673-88eb-e55672fcef30_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/f7d/82a26e44-b08e-45d4-8b4a-99afa558ff7d_SOURCE",
-        "width": 2426,
-        "height": 1800,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917hjc0",
-    "name": "Xdinary Heroes",
-    "ticketmaster_url": "https://www.ticketmaster.com/xdinary-heroes-tickets/artist/3023731",
-    "genre": "Pop",
-    "sub_genre": "K-Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/0da/6f192dbc-5ab7-4dc1-b202-1e2a09e280da_SOURCE",
-        "width": 2426,
-        "height": 1365,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/cc1/ffc76dcf-ae0d-4392-8a19-a5814bb1bcc1_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/cc1/ffc76dcf-ae0d-4392-8a19-a5814bb1bcc1_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LqK0",
-    "name": "Pippo Sowlo",
-    "ticketmaster_url": "https://www.ticketmaster.com/pippo-sowlo-tickets/artist/4283469",
-    "genre": "Alternative",
-    "sub_genre": "Indie Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fc7/0165f327-d157-4152-8204-0476454d8fc7_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917qPeV",
-    "name": "Chroma Festival",
-    "ticketmaster_url": "https://www.ticketmaster.com/chroma-festival-tickets/artist/3398149",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/304/f2a0f6ea-d5a3-4e7c-bea6-5d40a19d9304_SOURCE",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917rn1V",
-    "name": "Adriatic Sound Festival",
-    "ticketmaster_url": "https://www.ticketmaster.com/adriatic-sound-festival-tickets/artist/3960379",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_SOURCE",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/7fc/c588cf94-de9f-4dbc-aebf-695a26ae47fc_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917QF4f",
-    "name": "Artbat",
-    "ticketmaster_url": "https://www.ticketmaster.com/artbat-tickets/artist/2699189",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/52a/54a8addd-9e56-42a8-91a5-6a594f0fc52a_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/52a/54a8addd-9e56-42a8-91a5-6a594f0fc52a_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/52a/54a8addd-9e56-42a8-91a5-6a594f0fc52a_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917f2A0",
-    "name": "MARLENE KUNTZ",
-    "ticketmaster_url": "https://www.ticketmaster.com/marlene-kuntz-tickets/artist/2197094",
-    "genre": "Alternative",
-    "sub_genre": "Adult Alternative Pop/Rock",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/154/ec27ec15-88f5-4b1f-923d-0e36e0a95154_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917bdu0",
-    "name": "Grupo 5",
-    "ticketmaster_url": "https://www.ticketmaster.com/grupo-5-tickets/artist/2388122",
+    "_id": "K8vZ9179We7",
+    "name": "Gipsy Kings featuring Nicolas Reyes",
+    "ticketmaster_url": "https://www.ticketmaster.com/gipsy-kings-featuring-nicolas-reyes-tickets/artist/2613937",
     "genre": "World",
-    "sub_genre": "Cumbia",
+    "sub_genre": "Latin",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_CUSTOM.jpg",
+        "url": "https://s1.ticketm.net/dam/a/3de/ce16ea36-e91c-4ed1-b25e-30578ff9a3de_ARTIST_PAGE_3_2.jpg",
         "width": 305,
-        "height": 225,
-        "ratio": "4_3"
+        "height": 203,
+        "ratio": "3_2"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/1d2/33fdd168-c234-4eef-ae87-723d22b351d2_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9179Xe0",
-    "name": "ANOTR",
-    "ticketmaster_url": "https://www.ticketmaster.com/anotr-tickets/artist/2618830",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/460/04009e50-7ec4-40a0-8f08-eb5086cf5460_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/ab6/0b7967d5-0b86-4ade-8914-0147cc380ab6_SOURCE",
-        "width": 2426,
-        "height": 3002
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/460/04009e50-7ec4-40a0-8f08-eb5086cf5460_RETINA_PORTRAIT_16_9.jpg",
-        "width": 640,
-        "height": 360,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Q0d7",
-    "name": "Noyz Narcos",
-    "ticketmaster_url": "https://www.ticketmaster.com/noyz-narcos-tickets/artist/2903556",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Alternative Rap",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_SOURCE",
-        "width": 1333,
-        "height": 828
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/a85/da69d7d3-8954-4b2c-a67d-3b69dc92da85_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917L957",
-    "name": "K-Pop is coming",
-    "ticketmaster_url": "https://www.ticketmaster.com/kpop-is-coming-tickets/artist/4230439",
-    "genre": "Pop",
-    "sub_genre": "K-Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_EVENT_DETAIL_PAGE_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/3de/ce16ea36-e91c-4ed1-b25e-30578ff9a3de_EVENT_DETAIL_PAGE_16_9.jpg",
         "width": 205,
         "height": 115,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_RETINA_PORTRAIT_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/3de/ce16ea36-e91c-4ed1-b25e-30578ff9a3de_RETINA_PORTRAIT_3_2.jpg",
         "width": 640,
         "height": 427,
         "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rkV0",
+    "name": "Festival Villa Arconati",
+    "ticketmaster_url": "https://www.ticketmaster.com/festival-villa-arconati-tickets/artist/3635724",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9dc/627145c9-482a-41bd-9383-920d705409dc_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/4a2/5ba3c2a3-d8f2-41cb-90c5-2ec72c5d24a2_RETINA_LANDSCAPE_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/9dc/627145c9-482a-41bd-9383-920d705409dc_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9dc/627145c9-482a-41bd-9383-920d705409dc_RETINA_LANDSCAPE_16_9.jpg",
         "width": 1136,
         "height": 639,
         "ratio": "16_9"
@@ -1706,307 +224,252 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ9178ZT0",
-    "name": "Texas Is the Reason",
-    "ticketmaster_url": "https://www.ticketmaster.com/texas-is-the-reason-tickets/artist/1073400",
+    "_id": "K8vZ917b6qV",
+    "name": "Sexto 'Nplugged",
+    "ticketmaster_url": "https://www.ticketmaster.com/sexto-nplugged-tickets/artist/2645430",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/542/8b3724bb-e42f-48dd-9e4f-6652c5483542_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/542/8b3724bb-e42f-48dd-9e4f-6652c5483542_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/542/8b3724bb-e42f-48dd-9e4f-6652c5483542_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Cvq7",
+    "name": "Wu Lyf",
+    "ticketmaster_url": "https://www.ticketmaster.com/wu-lyf-tickets/artist/1555397",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/639/36a7fb2c-85f2-47cf-9f81-625489e4b639_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/639/36a7fb2c-85f2-47cf-9f81-625489e4b639_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/639/36a7fb2c-85f2-47cf-9f81-625489e4b639_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GA_V",
+    "name": "These New Puritans",
+    "ticketmaster_url": "https://www.ticketmaster.com/these-new-puritans-tickets/artist/1211811",
     "genre": "Rock",
     "sub_genre": "Alternative Rock",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_SOURCE",
-        "width": 2048,
-        "height": 1321
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/6ad/bf61e971-6598-41f8-a405-8646170ab6ad_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ9171mPf",
-    "name": "Fisher",
-    "ticketmaster_url": "https://www.ticketmaster.com/fisher-tickets/artist/847492",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/bbc/87803d57-d4af-4c0b-8313-7b0fc0280bbc_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/bbc/87803d57-d4af-4c0b-8313-7b0fc0280bbc_EVENT_DETAIL_PAGE_16_9.jpg",
-        "width": 205,
-        "height": 115,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/bbc/87803d57-d4af-4c0b-8313-7b0fc0280bbc_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917QwVV",
-    "name": "Escuela Grind",
-    "ticketmaster_url": "https://www.ticketmaster.com/escuela-grind-tickets/artist/2942194",
-    "genre": "Metal",
-    "sub_genre": "Metal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/fca/68606b89-c69c-4dbc-9df2-1992d86a7fca_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917rPt0",
-    "name": "Kety Fusco",
-    "ticketmaster_url": "https://www.ticketmaster.com/kety-fusco-tickets/artist/3922469",
-    "genre": "Dance/Electronic",
-    "sub_genre": "Dance/Electronic",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/72d/953e6160-d10b-448c-a697-1341421a872d_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/72d/953e6160-d10b-448c-a697-1341421a872d_RETINA_PORTRAIT_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/33e/949f294d-c027-452e-ab8c-2c15f623833e_1041151_RETINA_PORTRAIT_16_9.jpg",
         "width": 640,
         "height": 360,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/72d/953e6160-d10b-448c-a697-1341421a872d_SOURCE",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917boF0",
-    "name": "Kneecap",
-    "ticketmaster_url": "https://www.ticketmaster.com/kneecap-tickets/artist/2661733",
-    "genre": "Hip-Hop/Rap",
-    "sub_genre": "Urban",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_SOURCE",
-        "width": 2050,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/7e2/c6636d1f-782b-4cfa-b58e-c9ecd14247e2_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/933/7ddad2cb-140c-4c3f-a6d5-03fca1e2e933_SOURCE",
-        "width": 2426,
-        "height": 1365,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917b6jV",
-    "name": "Unaltrofestival",
-    "ticketmaster_url": "https://www.ticketmaster.com/unaltrofestival-tickets/artist/2645425",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/b12/84707ba0-db82-4c34-b3a4-707e88210b12_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b12/84707ba0-db82-4c34-b3a4-707e88210b12_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/b12/84707ba0-db82-4c34-b3a4-707e88210b12_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LNJ7",
-    "name": "Iron Maiden Warm Up Party: Children of the Damned with Dennis Stratton",
-    "ticketmaster_url": "https://www.ticketmaster.com/iron-maiden-warm-up-party-children-tickets/artist/4320734",
-    "genre": "Rock",
-    "sub_genre": "Punk Metal",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/4c3/e12e9fd7-2d21-4207-91c5-4c4cd028d4c3_RECOMENDATION_16_9.jpg",
-        "width": 100,
-        "height": 56,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917LtJV",
-    "name": "Sequoie Music Park",
-    "ticketmaster_url": "https://www.ticketmaster.com/sequoie-music-park-tickets/artist/4349954",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_SOURCE",
-        "width": 2048,
-        "height": 1152,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_RETINA_LANDSCAPE_16_9.jpg",
-        "width": 1136,
-        "height": 639,
-        "ratio": "16_9"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917b6OV",
-    "name": "Roma Summer Fest",
-    "ticketmaster_url": "https://www.ticketmaster.com/roma-summer-fest-tickets/artist/2645509",
-    "genre": "Undefined",
-    "sub_genre": "Undefined",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_CUSTOM.jpg",
-        "width": 305,
-        "height": 225,
-        "ratio": "4_3"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_ARTIST_PAGE_3_2.jpg",
-        "width": 305,
-        "height": 203,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917Qnjf",
-    "name": "Naïka",
-    "ticketmaster_url": "https://www.ticketmaster.com/naika-tickets/artist/2918849",
-    "genre": "World",
-    "sub_genre": "French Pop",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/b60/e0c31e82-38ba-4183-9044-434f9aa23b60_SOURCE",
-        "width": 2426,
-        "height": 1365,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/7d6/cf1d8c71-cda1-4f59-9216-2a964365a7d6_TABLET_LANDSCAPE_16_9.jpg",
-        "width": 1024,
-        "height": 576,
-        "ratio": "16_9"
-      },
-      {
-        "url": "https://s1.ticketm.net/dam/a/7d6/cf1d8c71-cda1-4f59-9216-2a964365a7d6_RETINA_PORTRAIT_3_2.jpg",
-        "width": 640,
-        "height": 427,
-        "ratio": "3_2"
-      }
-    ],
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "K8vZ917r7XV",
-    "name": "Serena Brancale",
-    "ticketmaster_url": "https://www.ticketmaster.com/serena-brancale-tickets/artist/3613334",
-    "genre": "Jazz",
-    "sub_genre": "Jazz",
-    "images": [
-      {
-        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_TABLET_LANDSCAPE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/33e/949f294d-c027-452e-ab8c-2c15f623833e_1041151_TABLET_LANDSCAPE_3_2.jpg",
         "width": 1024,
         "height": 683,
         "ratio": "3_2"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_RECOMENDATION_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/33e/949f294d-c027-452e-ab8c-2c15f623833e_1041151_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917h2mf",
+    "name": "Max Angioni",
+    "ticketmaster_url": "https://www.ticketmaster.com/max-angioni-tickets/artist/2992959",
+    "genre": "Theatre",
+    "sub_genre": "Comedy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/980/aba20d70-65c3-4adb-abe6-608f527fb980_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/980/aba20d70-65c3-4adb-abe6-608f527fb980_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/980/aba20d70-65c3-4adb-abe6-608f527fb980_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9175dIf",
+    "name": "Converge",
+    "ticketmaster_url": "https://www.ticketmaster.com/converge-tickets/artist/800140",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/eec7d856-b0ef-4e13-96d7-50d140f1b9b9_SOURCE",
+        "width": 2426,
+        "height": 1636,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fac/43dcb4e0-5c54-4a43-884d-0493edc16fac_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fac/43dcb4e0-5c54-4a43-884d-0493edc16fac_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917qThV",
+    "name": "Abbabula festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/abbabula-festival-tickets/artist/3577709",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/206/31734b13-113d-43be-af3f-cc2551dee206_RECOMENDATION_16_9.jpg",
         "width": 100,
         "height": 56,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/fdc/61e3bd9a-32ec-4248-be96-57a4f04b0fdc_RETINA_PORTRAIT_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/206/31734b13-113d-43be-af3f-cc2551dee206_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/206/31734b13-113d-43be-af3f-cc2551dee206_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_hc7",
+    "name": "Sergio Cammariere",
+    "ticketmaster_url": "https://www.ticketmaster.com/sergio-cammariere-tickets/artist/2795723",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fda/1dbdb67f-84e9-4a90-8702-e71347006fda_1458201_RETINA_PORTRAIT_16_9.jpg",
         "width": 640,
         "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fda/1dbdb67f-84e9-4a90-8702-e71347006fda_1458201_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fda/1dbdb67f-84e9-4a90-8702-e71347006fda_1458201_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_bpf",
+    "name": "Frah Quintale",
+    "ticketmaster_url": "https://www.ticketmaster.com/frah-quintale-tickets/artist/2785554",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/1c1/c018de1a-dce1-4656-914c-c2a0387df1c1_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1c1/c018de1a-dce1-4656-914c-c2a0387df1c1_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1c1/c018de1a-dce1-4656-914c-c2a0387df1c1_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917oaof",
+    "name": "BEAT",
+    "ticketmaster_url": "https://www.ticketmaster.com/beat-tickets/artist/1860703",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/079/95917639-b459-4d0a-9d95-e52e140e7079_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd6/7fb9a1f7-a37a-41a7-b264-264e2a7b2cd6_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/cd6/7fb9a1f7-a37a-41a7-b264-264e2a7b2cd6_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
         "ratio": "16_9"
       }
     ],
@@ -2069,28 +532,2772 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "K8vZ917r5PV",
-    "name": "MILLE",
-    "ticketmaster_url": "https://www.ticketmaster.com/mille-tickets/artist/3692559",
-    "genre": "Pop",
+    "_id": "K8vZ917uCG7",
+    "name": "Giovanni Allevi",
+    "ticketmaster_url": "https://www.ticketmaster.com/giovanni-allevi-tickets/artist/1497882",
+    "genre": "Classical",
+    "sub_genre": "Classical/Vocal",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/af7/7fa776a8-1f36-4975-a682-2ca3674a2af7_1540711_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/af7/7fa776a8-1f36-4975-a682-2ca3674a2af7_1540711_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/af7/7fa776a8-1f36-4975-a682-2ca3674a2af7_1540711_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Othf",
+    "name": "Lisa Agnelli",
+    "ticketmaster_url": "https://www.ticketmaster.com/lisa-agnelli-tickets/artist/4515413",
+    "genre": "Rock",
     "sub_genre": "Pop",
     "images": [
       {
-        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_RECOMENDATION_16_9.jpg",
+        "url": "https://s1.ticketm.net/dam/a/e02/96c60182-87de-4fb5-ac87-90293bab6e02_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e02/96c60182-87de-4fb5-ac87-90293bab6e02_RECOMENDATION_16_9.jpg",
         "width": 100,
         "height": 56,
         "ratio": "16_9"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_RETINA_PORTRAIT_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/e02/96c60182-87de-4fb5-ac87-90293bab6e02_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917p8Of",
+    "name": "Altin Gün",
+    "ticketmaster_url": "https://www.ticketmaster.com/altin-gun-tickets/artist/2405710",
+    "genre": "Folk",
+    "sub_genre": "Folk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/05e36207-8888-4f08-aa01-9784f55d09b9_RETINA_PORTRAIT_3_2.jpg",
         "width": 640,
         "height": 427,
         "ratio": "3_2"
       },
       {
-        "url": "https://s1.ticketm.net/dam/a/0b1/75f35bdb-7394-4eb9-bbcc-0fd55fbba0b1_TABLET_LANDSCAPE_3_2.jpg",
+        "url": "https://s1.ticketm.net/dam/a/9b9/05e36207-8888-4f08-aa01-9784f55d09b9_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/9b9/05e36207-8888-4f08-aa01-9784f55d09b9_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917qezf",
+    "name": "Il Mago Del Gelato",
+    "ticketmaster_url": "https://www.ticketmaster.com/il-mago-del-gelato-tickets/artist/3181854",
+    "genre": "Rock",
+    "sub_genre": "Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/5c9/07e2d055-7773-414d-8769-fa2d7ae7f5c9_TABLET_LANDSCAPE_3_2.jpg",
         "width": 1024,
         "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5c9/07e2d055-7773-414d-8769-fa2d7ae7f5c9_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5c9/07e2d055-7773-414d-8769-fa2d7ae7f5c9_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9173kf7",
+    "name": "Stefano Bollani",
+    "ticketmaster_url": "https://www.ticketmaster.com/stefano-bollani-tickets/artist/1954296",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/562/95964182-41c3-4bf0-99fb-330447088562_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/562/95964182-41c3-4bf0-99fb-330447088562_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/562/95964182-41c3-4bf0-99fb-330447088562_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917r6k0",
+    "name": "Monfortinjazz",
+    "ticketmaster_url": "https://www.ticketmaster.com/monfortinjazz-tickets/artist/3644584",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c23/e0763d2c-0628-420e-8af8-521bfdb17c23_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c23/e0763d2c-0628-420e-8af8-521bfdb17c23_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c23/e0763d2c-0628-420e-8af8-521bfdb17c23_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917ClMf",
+    "name": "Il Volo",
+    "ticketmaster_url": "https://www.ticketmaster.com/il-volo-tickets/artist/1613798",
+    "genre": "Classical",
+    "sub_genre": "Classical/Vocal",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/caf/d472fc5f-1cdb-42d0-996f-f9fd0fc74caf_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/caf/d472fc5f-1cdb-42d0-996f-f9fd0fc74caf_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/caf/d472fc5f-1cdb-42d0-996f-f9fd0fc74caf_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L4S7",
+    "name": "Pulse of Gaia Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/pulse-of-gaia-festival-tickets/artist/4221649",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/ec6/3ffa7075-77cd-4d5c-9ed6-e653d8622ec6_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ec6/3ffa7075-77cd-4d5c-9ed6-e653d8622ec6_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ec6/3ffa7075-77cd-4d5c-9ed6-e653d8622ec6_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9179DM7",
+    "name": "Offset",
+    "ticketmaster_url": "https://www.ticketmaster.com/offset-tickets/artist/2611838",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/080/cd345cef-814c-4215-bcd7-bc22421ae080_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/080/cd345cef-814c-4215-bcd7-bc22421ae080_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/080/cd345cef-814c-4215-bcd7-bc22421ae080_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L4d0",
+    "name": "Poison Beatz",
+    "ticketmaster_url": "https://www.ticketmaster.com/poison-beatz-tickets/artist/4221694",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/bae/d29979b1-95ee-401d-ae50-980c9bbf8bae_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/bae/d29979b1-95ee-401d-ae50-980c9bbf8bae_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/bae/d29979b1-95ee-401d-ae50-980c9bbf8bae_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917j510",
+    "name": "Baby Gang",
+    "ticketmaster_url": "https://www.ticketmaster.com/baby-gang-tickets/artist/3089544",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/d24/89b8a15a-edd7-4901-bb7e-a140d46e4d24_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d24/89b8a15a-edd7-4901-bb7e-a140d46e4d24_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d24/89b8a15a-edd7-4901-bb7e-a140d46e4d24_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917fo4V",
+    "name": "Lost Frequencies",
+    "ticketmaster_url": "https://www.ticketmaster.com/lost-frequencies-tickets/artist/2201287",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/a9d/2ed5e832-4a20-4056-85a9-eae47a8b9a9d_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a9d/2ed5e832-4a20-4056-85a9-eae47a8b9a9d_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a9d/2ed5e832-4a20-4056-85a9-eae47a8b9a9d_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917owjf",
+    "name": "Martin Garrix",
+    "ticketmaster_url": "https://www.ticketmaster.com/martin-garrix-tickets/artist/1923024",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/abc/c5e0aa4f-7959-49d6-a14a-74befd293abc_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/abc/c5e0aa4f-7959-49d6-a14a-74befd293abc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/abc/c5e0aa4f-7959-49d6-a14a-74befd293abc_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Qi2V",
+    "name": "Ice Spice",
+    "ticketmaster_url": "https://www.ticketmaster.com/ice-spice-tickets/artist/2924075",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/104/62e3c5a2-28ee-4e9f-8f9b-aa7ea2246104_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/104/62e3c5a2-28ee-4e9f-8f9b-aa7ea2246104_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/104/62e3c5a2-28ee-4e9f-8f9b-aa7ea2246104_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GEEf",
+    "name": "Wiz Khalifa",
+    "ticketmaster_url": "https://www.ticketmaster.com/wiz-khalifa-tickets/artist/1256402",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/ece/d35b8672-b901-45a8-a530-7b6665083ece_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ece/d35b8672-b901-45a8-a530-7b6665083ece_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ece/d35b8672-b901-45a8-a530-7b6665083ece_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917ozIV",
+    "name": "Ty Dolla $ign",
+    "ticketmaster_url": "https://www.ticketmaster.com/ty-dolla-ign-tickets/artist/1932449",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Urban",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/a4b/4f34c7c2-71e7-4389-856b-6336a0f43a4b_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a4b/4f34c7c2-71e7-4389-856b-6336a0f43a4b_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/a4b/4f34c7c2-71e7-4389-856b-6336a0f43a4b_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171qI0",
+    "name": "Melanie C",
+    "ticketmaster_url": "https://www.ticketmaster.com/melanie-c-tickets/artist/712360",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e80/9b44418a-f33c-4e89-a167-7c9409e6fe80_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e80/9b44418a-f33c-4e89-a167-7c9409e6fe80_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e80/9b44418a-f33c-4e89-a167-7c9409e6fe80_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917b6U7",
+    "name": "Pistoia Blues Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/pistoia-blues-festival-tickets/artist/2645488",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/be5/f42a7801-adff-4c5f-be02-4fcc8938bbe5_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/be5/f42a7801-adff-4c5f-be02-4fcc8938bbe5_1580671_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/be5/f42a7801-adff-4c5f-be02-4fcc8938bbe5_1580671_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9178Gl7",
+    "name": "Eric Steckel",
+    "ticketmaster_url": "https://www.ticketmaster.com/eric-steckel-tickets/artist/1188302",
+    "genre": "Blues",
+    "sub_genre": "Blues",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/9c1/fe77f2d8-839d-48ae-a8b2-5bece3d589c1_1559682_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/7be/4e1e9428-29ec-401f-aa45-f1577614b7be_105421_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/7be/4e1e9428-29ec-401f-aa45-f1577614b7be_105421_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Kpu7",
+    "name": "Fantastic Negrito",
+    "ticketmaster_url": "https://www.ticketmaster.com/fantastic-negrito-tickets/artist/2107646",
+    "genre": "Blues",
+    "sub_genre": "Blues",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c13/083bcb60-f589-4b35-a692-61534f5a7c13_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c13/083bcb60-f589-4b35-a692-61534f5a7c13_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c13/083bcb60-f589-4b35-a692-61534f5a7c13_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rD6V",
+    "name": "Riccardo Cocciante",
+    "ticketmaster_url": "https://www.ticketmaster.com/riccardo-cocciante-tickets/artist/4106604",
+    "genre": "Pop",
+    "sub_genre": "Italian Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/133/7d396a74-0329-430a-8d70-ec1e49718133_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/133/7d396a74-0329-430a-8d70-ec1e49718133_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/133/7d396a74-0329-430a-8d70-ec1e49718133_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L1-0",
+    "name": "Beats Of Pompeii",
+    "ticketmaster_url": "https://www.ticketmaster.com/beats-of-pompeii-tickets/artist/4209289",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/22d/93d21f75-d588-4264-acee-c0b555a3822d_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/22d/93d21f75-d588-4264-acee-c0b555a3822d_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/22d/93d21f75-d588-4264-acee-c0b555a3822d_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Q4W7",
+    "name": "Geolier",
+    "ticketmaster_url": "https://www.ticketmaster.com/geolier-tickets/artist/2875238",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/5fa/e241210c-7b32-4327-ad81-9fbfb64615fa_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5fa/e241210c-7b32-4327-ad81-9fbfb64615fa_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5fa/e241210c-7b32-4327-ad81-9fbfb64615fa_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917CoHV",
+    "name": "Apparat",
+    "ticketmaster_url": "https://www.ticketmaster.com/apparat-tickets/artist/1578207",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/23b/50d8f395-ca97-44bc-a7d5-1fb9b856c23b_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/23b/50d8f395-ca97-44bc-a7d5-1fb9b856c23b_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/23b/50d8f395-ca97-44bc-a7d5-1fb9b856c23b_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917oRsV",
+    "name": "Joycut",
+    "ticketmaster_url": "https://www.ticketmaster.com/joycut-tickets/artist/1918868",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/c/fbc/b293c0ad-c904-4215-bc59-8d7f2414dfbc_106141_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/fbc/b293c0ad-c904-4215-bc59-8d7f2414dfbc_106141_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/fbc/b293c0ad-c904-4215-bc59-8d7f2414dfbc_106141_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917jPFV",
+    "name": "Gio Evan",
+    "ticketmaster_url": "https://www.ticketmaster.com/gio-evan-tickets/artist/3131059",
+    "genre": "Pop",
+    "sub_genre": "Indie Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/65c/c0de3310-3630-41c9-8584-8a9d66f2565c_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/65c/c0de3310-3630-41c9-8584-8a9d66f2565c_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/65c/c0de3310-3630-41c9-8584-8a9d66f2565c_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_b67",
+    "name": "Villafranca Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/villafranca-festival-tickets/artist/2789101",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/939/0ee77d60-703e-4f59-9496-a0bdba0bc939_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/939/0ee77d60-703e-4f59-9496-a0bdba0bc939_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/939/0ee77d60-703e-4f59-9496-a0bdba0bc939_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917qMj0",
+    "name": "Contaminazioni Musicali",
+    "ticketmaster_url": "https://www.ticketmaster.com/contaminazioni-musicali-tickets/artist/3490549",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/6a4/6a40e1c8-08fa-4783-b4e0-2922905a96a4_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6a4/6a40e1c8-08fa-4783-b4e0-2922905a96a4_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6a4/6a40e1c8-08fa-4783-b4e0-2922905a96a4_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917fS07",
+    "name": "Niccolo Fabi",
+    "ticketmaster_url": "https://www.ticketmaster.com/niccolo-fabi-tickets/artist/723960",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/47a/18b97d83-bf82-4d7c-830e-b6454f46a47a_1801801_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/47a/18b97d83-bf82-4d7c-830e-b6454f46a47a_1801801_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/47a/18b97d83-bf82-4d7c-830e-b6454f46a47a_1801801_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917bsZV",
+    "name": "Acieloaperto",
+    "ticketmaster_url": "https://www.ticketmaster.com/acieloaperto-tickets/artist/2728786",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e62/20b8fcca-f1fe-4af6-9cce-b2a3c37e4e62_1281421_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e62/20b8fcca-f1fe-4af6-9cce-b2a3c37e4e62_1281421_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e62/20b8fcca-f1fe-4af6-9cce-b2a3c37e4e62_1281421_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917jPg0",
+    "name": "COSMO",
+    "ticketmaster_url": "https://www.ticketmaster.com/cosmo-tickets/artist/3134495",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance/Electronic",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/567/492ed1f2-7558-4fd1-95d1-387a864b7567_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91759T7",
+    "name": "JET",
+    "ticketmaster_url": "https://www.ticketmaster.com/jet-tickets/artist/866802",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/547/9719b49a-2d54-4d03-bdbd-9437dcbf5547_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/547/9719b49a-2d54-4d03-bdbd-9437dcbf5547_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/547/9719b49a-2d54-4d03-bdbd-9437dcbf5547_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rav7",
+    "name": "i cani",
+    "ticketmaster_url": "https://www.ticketmaster.com/i-cani-tickets/artist/3652914",
+    "genre": "Alternative",
+    "sub_genre": "Indie Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/32b/1bba6bcc-ffb9-41db-bec2-7ecb2b69d32b_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/32b/1bba6bcc-ffb9-41db-bec2-7ecb2b69d32b_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/32b/1bba6bcc-ffb9-41db-bec2-7ecb2b69d32b_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rD87",
+    "name": "TonyPitony",
+    "ticketmaster_url": "https://www.ticketmaster.com/tonypitony-tickets/artist/4109074",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/458/65248bd3-8d4e-496f-a9de-d5c15791e458_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rkh0",
+    "name": "LacMus Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/lacmus-festival-tickets/artist/3628744",
+    "genre": "Classical",
+    "sub_genre": "Classical/Vocal",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/879/5f8a242f-cd1e-49f5-ad71-1f46a1cff879_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/879/5f8a242f-cd1e-49f5-ad71-1f46a1cff879_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/879/5f8a242f-cd1e-49f5-ad71-1f46a1cff879_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917KMt7",
+    "name": "Edoardo Bennato",
+    "ticketmaster_url": "https://www.ticketmaster.com/edoardo-bennato-tickets/artist/1390130",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/59e/16c45021-297d-4cd9-b84c-f9af64cef59e_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/59e/16c45021-297d-4cd9-b84c-f9af64cef59e_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/59e/16c45021-297d-4cd9-b84c-f9af64cef59e_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917rCX0",
+    "name": "Festival della Bellezza",
+    "ticketmaster_url": "https://www.ticketmaster.com/festival-della-bellezza-tickets/artist/3731679",
+    "genre": "Cultural",
+    "sub_genre": "Cultural",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/ea9/fe8dd2cb-cf43-44b9-a63e-8bc3f46ffea9_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ea9/fe8dd2cb-cf43-44b9-a63e-8bc3f46ffea9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ea9/fe8dd2cb-cf43-44b9-a63e-8bc3f46ffea9_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_dNf",
+    "name": "Arisa",
+    "ticketmaster_url": "https://www.ticketmaster.com/arisa-tickets/artist/2766460",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/fbb/2e3ba85b-7735-4b9d-930a-a3f3dfe8dfbb_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fbb/2e3ba85b-7735-4b9d-930a-a3f3dfe8dfbb_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/fbb/2e3ba85b-7735-4b9d-930a-a3f3dfe8dfbb_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LvlV",
+    "name": "December 10",
+    "ticketmaster_url": "https://www.ticketmaster.com/december-10-tickets/artist/4132334",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/508/c7376fba-be9f-49bd-bddc-fb8572051508_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/508/c7376fba-be9f-49bd-bddc-fb8572051508_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/508/c7376fba-be9f-49bd-bddc-fb8572051508_SOURCE",
+        "width": 5100,
+        "height": 7650,
+        "ratio": null
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LpHV",
+    "name": "Luca Carboni",
+    "ticketmaster_url": "https://www.ticketmaster.com/luca-carboni-tickets/artist/4243799",
+    "genre": "Pop",
+    "sub_genre": "Italian Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/8cc/b4936d29-01e3-4f49-94dc-bb2a27ff08cc_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8cc/b4936d29-01e3-4f49-94dc-bb2a27ff08cc_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8cc/b4936d29-01e3-4f49-94dc-bb2a27ff08cc_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LsE0",
+    "name": "Live in Genova Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/live-in-genova-festival-tickets/artist/4359209",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/14f/27b8289a-c286-4054-add6-872e1ced714f_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/14f/27b8289a-c286-4054-add6-872e1ced714f_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/14f/27b8289a-c286-4054-add6-872e1ced714f_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L9b7",
+    "name": "Quartolato Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/quartolato-festival-tickets/artist/4233854",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e14/f933a714-587a-47b3-ae3e-8d0338646e14_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e14/f933a714-587a-47b3-ae3e-8d0338646e14_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e14/f933a714-587a-47b3-ae3e-8d0338646e14_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917h26V",
+    "name": "LA LOM",
+    "ticketmaster_url": "https://www.ticketmaster.com/la-lom-tickets/artist/2989238",
+    "genre": "Alternative",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e32/faf7f4a3-7822-490f-bfec-eba1041dfe32_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/e32/faf7f4a3-7822-490f-bfec-eba1041dfe32_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2ef/0328fcb1-7a6a-4183-b203-e2f7ca1f12ef_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GuKV",
+    "name": "Mumford & Sons",
+    "ticketmaster_url": "https://www.ticketmaster.com/mumford-sons-tickets/artist/1388154",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/588/4cece953-d672-47dd-93d9-2db0126fe588_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/588/4cece953-d672-47dd-93d9-2db0126fe588_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/588/4cece953-d672-47dd-93d9-2db0126fe588_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917bAH0",
+    "name": "Rock In Roma",
+    "ticketmaster_url": "https://www.ticketmaster.com/rock-in-roma-tickets/artist/2642020",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/f0d/d0e74bf5-1825-415c-aa23-3a82e7bb3f0d_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f0d/d0e74bf5-1825-415c-aa23-3a82e7bb3f0d_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/f0d/d0e74bf5-1825-415c-aa23-3a82e7bb3f0d_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171BHf",
+    "name": "The Darkness",
+    "ticketmaster_url": "https://www.ticketmaster.com/the-darkness-tickets/artist/890404",
+    "genre": "Metal",
+    "sub_genre": "Heavy Metal",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/dab/17dffa3c-8a4b-4b8a-b474-79263ed00dab_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dab/17dffa3c-8a4b-4b8a-b474-79263ed00dab_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dab/17dffa3c-8a4b-4b8a-b474-79263ed00dab_SOURCE",
+        "width": 2796,
+        "height": 2097,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LhS0",
+    "name": "Rassegna Amaranta",
+    "ticketmaster_url": "https://www.ticketmaster.com/rassegna-amaranta-tickets/artist/4268074",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dd9/5ae8faeb-673b-4d3d-9926-db4e74673dd9_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Ljsf",
+    "name": "Sofi Paez",
+    "ticketmaster_url": "https://www.ticketmaster.com/sofi-paez-tickets/artist/4271744",
+    "genre": "Alternative",
+    "sub_genre": "Indie Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/6d5/152c9d84-b0a6-4818-bc6a-7163e15e66d5_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6d5/152c9d84-b0a6-4818-bc6a-7163e15e66d5_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6d5/152c9d84-b0a6-4818-bc6a-7163e15e66d5_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171_27",
+    "name": "Strung Out",
+    "ticketmaster_url": "https://www.ticketmaster.com/strung-out-tickets/artist/786827",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4f8/709dcd7d-d5d5-4b77-a91c-a50d4f6284f8_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4f8/709dcd7d-d5d5-4b77-a91c-a50d4f6284f8_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4f8/709dcd7d-d5d5-4b77-a91c-a50d4f6284f8_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171CaV",
+    "name": "Eric Johnson",
+    "ticketmaster_url": "https://www.ticketmaster.com/eric-johnson-tickets/artist/735397",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/403/f3293d88-8d43-440d-8dcb-4f74dcbe2403_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/403/f3293d88-8d43-440d-8dcb-4f74dcbe2403_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/403/f3293d88-8d43-440d-8dcb-4f74dcbe2403_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9172cjf",
+    "name": "Paolo Fresu",
+    "ticketmaster_url": "https://www.ticketmaster.com/paolo-fresu-tickets/artist/768871",
+    "genre": "Jazz",
+    "sub_genre": "Jazz",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b55/797530e6-ef85-4eb4-8b23-7b2f6ddbcb55_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b55/797530e6-ef85-4eb4-8b23-7b2f6ddbcb55_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b55/797530e6-ef85-4eb4-8b23-7b2f6ddbcb55_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917jlK0",
+    "name": "Tyler Ballgame",
+    "ticketmaster_url": "https://www.ticketmaster.com/tyler-ballgame-tickets/artist/3141612",
+    "genre": "Pop",
+    "sub_genre": "Indie Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/1cc/c864d7e9-9253-4fdc-876e-95fd017b71cc_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1cc/c864d7e9-9253-4fdc-876e-95fd017b71cc_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1cc/c864d7e9-9253-4fdc-876e-95fd017b71cc_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L9q7",
+    "name": "Pisa Summer Knights",
+    "ticketmaster_url": "https://www.ticketmaster.com/pisa-summer-knights-tickets/artist/4237004",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6d/4338e233-1261-497a-b4c8-3f1fb6cd2c6d_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6d/4338e233-1261-497a-b4c8-3f1fb6cd2c6d_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6d/4338e233-1261-497a-b4c8-3f1fb6cd2c6d_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Qzs7",
+    "name": "Enrico Brignano",
+    "ticketmaster_url": "https://www.ticketmaster.com/enrico-brignano-tickets/artist/2949626",
+    "genre": "Theatre",
+    "sub_genre": "Comedy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/bd1/e65b5bed-6b71-49b2-a7ff-66702d77cbd1_1835351_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/bd1/e65b5bed-6b71-49b2-a7ff-66702d77cbd1_1835351_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/bd1/e65b5bed-6b71-49b2-a7ff-66702d77cbd1_1835351_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917uRt0",
+    "name": "David Morales",
+    "ticketmaster_url": "https://www.ticketmaster.com/david-morales-tickets/artist/1534697",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Dance Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b8f/0e0cec3d-2c14-482a-897d-f999be729b8f_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b8f/0e0cec3d-2c14-482a-897d-f999be729b8f_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b8f/0e0cec3d-2c14-482a-897d-f999be729b8f_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9178vw7",
+    "name": "Bold",
+    "ticketmaster_url": "https://www.ticketmaster.com/bold-tickets/artist/1753078",
+    "genre": "Rock",
+    "sub_genre": "Punk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/aa3/78f7e570-f70b-454c-9ce4-677d076fbaa3_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/aa3/78f7e570-f70b-454c-9ce4-677d076fbaa3_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/aa3/78f7e570-f70b-454c-9ce4-677d076fbaa3_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Ltf0",
+    "name": "Alberto Fortis",
+    "ticketmaster_url": "https://www.ticketmaster.com/alberto-fortis-tickets/artist/718541",
+    "genre": "Pop",
+    "sub_genre": "Singer-Songwriter",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/c/4f2/0109888a-61b5-4525-8432-b026ef04f4f2_105631_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/4f2/0109888a-61b5-4525-8432-b026ef04f4f2_105631_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/c/4f2/0109888a-61b5-4525-8432-b026ef04f4f2_105631_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91719PV",
+    "name": "Tricky",
+    "ticketmaster_url": "https://www.ticketmaster.com/tricky-tickets/artist/806788",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b3a/20272861-5dfd-49bc-b947-8b89a2072b3a_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b3a/20272861-5dfd-49bc-b947-8b89a2072b3a_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b3a/20272861-5dfd-49bc-b947-8b89a2072b3a_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_wT0",
+    "name": "Fiorella Mannoia",
+    "ticketmaster_url": "https://www.ticketmaster.com/fiorella-mannoia-tickets/artist/2836756",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/322/de7a1f36-01c8-42f3-a83b-5673402f3322_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/322/de7a1f36-01c8-42f3-a83b-5673402f3322_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/322/de7a1f36-01c8-42f3-a83b-5673402f3322_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917j05V",
+    "name": "Lake Sound Park Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/lake-sound-park-festival-tickets/artist/3130283",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c80/98292114-375f-4bc6-bddb-79bea800ec80_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c80/98292114-375f-4bc6-bddb-79bea800ec80_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c80/98292114-375f-4bc6-bddb-79bea800ec80_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Lhs0",
+    "name": "Brescia Summer Music",
+    "ticketmaster_url": "https://www.ticketmaster.com/brescia-summer-music-tickets/artist/4267974",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/ac5/7e77df50-9d4f-4bea-9b0d-8ff816efdac5_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ac5/7e77df50-9d4f-4bea-9b0d-8ff816efdac5_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ac5/7e77df50-9d4f-4bea-9b0d-8ff816efdac5_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171Ca7",
+    "name": "Europe",
+    "ticketmaster_url": "https://www.ticketmaster.com/europe-tickets/artist/899275",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/8d5/4892b5c5-3051-46bc-84a8-7634f5fa78d5_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8d5/4892b5c5-3051-46bc-84a8-7634f5fa78d5_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/8d5/4892b5c5-3051-46bc-84a8-7634f5fa78d5_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917qP00",
+    "name": "Villa Bertelli Live",
+    "ticketmaster_url": "https://www.ticketmaster.com/villa-bertelli-live-tickets/artist/3410304",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/d1d/b5e419a8-a693-42ea-bcd4-945805a0fd1d_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d1d/b5e419a8-a693-42ea-bcd4-945805a0fd1d_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d1d/b5e419a8-a693-42ea-bcd4-945805a0fd1d_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917jUC7",
+    "name": "Beky Bay",
+    "ticketmaster_url": "https://www.ticketmaster.com/beky-bay-tickets/artist/3163735",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/6c0/11d0fad8-f185-4e72-b953-638db8e2c6c0_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6c0/11d0fad8-f185-4e72-b953-638db8e2c6c0_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6c0/11d0fad8-f185-4e72-b953-638db8e2c6c0_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917__b0",
+    "name": "Bay Fest",
+    "ticketmaster_url": "https://www.ticketmaster.com/bay-fest-tickets/artist/2792172",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/dae/a24f1674-4620-4731-80b0-36ac3d63bdae_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dae/a24f1674-4620-4731-80b0-36ac3d63bdae_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/dae/a24f1674-4620-4731-80b0-36ac3d63bdae_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917b6OV",
+    "name": "Roma Summer Fest",
+    "ticketmaster_url": "https://www.ticketmaster.com/roma-summer-fest-tickets/artist/2645509",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/12a/f43fa03b-9b3b-4fe5-bc04-1246a161812a_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_4H0",
+    "name": "Bresh",
+    "ticketmaster_url": "https://www.ticketmaster.com/bresh-tickets/artist/2780289",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c52/943244ef-2b05-4f50-bf8e-f805223cbc52_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c52/943244ef-2b05-4f50-bf8e-f805223cbc52_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c52/943244ef-2b05-4f50-bf8e-f805223cbc52_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9171277",
+    "name": "Jethro Tull",
+    "ticketmaster_url": "https://www.ticketmaster.com/jethro-tull-tickets/artist/735387",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/5a2/ee700188-146c-460b-bd40-fc12fbb605a2_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5a2/ee700188-146c-460b-bd40-fc12fbb605a2_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5a2/ee700188-146c-460b-bd40-fc12fbb605a2_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917b6S0",
+    "name": "Sherwood Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/sherwood-festival-tickets/artist/2645431",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/3a4/b0cd3cb5-7d70-4a17-a385-bd01fe7da3a4_1050401_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3a4/b0cd3cb5-7d70-4a17-a385-bd01fe7da3a4_1050401_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3a4/b0cd3cb5-7d70-4a17-a385-bd01fe7da3a4_1050401_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917h3If",
+    "name": "Rugby Sound",
+    "ticketmaster_url": "https://www.ticketmaster.com/rugby-sound-tickets/artist/2999256",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0cc/f1d60922-dc61-47d2-aeb8-ef34c76070cc_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0cc/f1d60922-dc61-47d2-aeb8-ef34c76070cc_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0cc/f1d60922-dc61-47d2-aeb8-ef34c76070cc_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917L-HV",
+    "name": "TÄRA",
+    "ticketmaster_url": "https://www.ticketmaster.com/tara-tickets/artist/4320199",
+    "genre": "R&B",
+    "sub_genre": "R&B",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/b68/2b8f05ce-e63e-409c-a5a0-be1b6299ab68_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b68/2b8f05ce-e63e-409c-a5a0-be1b6299ab68_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/b68/2b8f05ce-e63e-409c-a5a0-be1b6299ab68_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917COF0",
+    "name": "Casino Royale",
+    "ticketmaster_url": "https://www.ticketmaster.com/casino-royale-tickets/artist/1596813",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6e/c0612a15-fb6e-499e-a99c-ba7e269dcc6e_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6e/c0612a15-fb6e-499e-a99c-ba7e269dcc6e_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c6e/c0612a15-fb6e-499e-a99c-ba7e269dcc6e_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917K7of",
+    "name": "Subsonica",
+    "ticketmaster_url": "https://www.ticketmaster.com/subsonica-tickets/artist/2071574",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a7/a06afd16-9b02-44d8-82b3-36bf607184a7_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a7/a06afd16-9b02-44d8-82b3-36bf607184a7_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4a7/a06afd16-9b02-44d8-82b3-36bf607184a7_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GuIV",
+    "name": "Goran Bregovic",
+    "ticketmaster_url": "https://www.ticketmaster.com/goran-bregovic-tickets/artist/1241939",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e2/a6819a03-acb6-4ae0-8756-e77891daa4e2_SOURCE",
+        "width": 2362,
+        "height": 1574,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e2/a6819a03-acb6-4ae0-8756-e77891daa4e2_1665101_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e2/a6819a03-acb6-4ae0-8756-e77891daa4e2_1665101_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917bxk7",
+    "name": "Salmo",
+    "ticketmaster_url": "https://www.ticketmaster.com/salmo-tickets/artist/2690555",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/192/1f452095-cc69-4cd3-bdba-4a7846efd192_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/192/1f452095-cc69-4cd3-bdba-4a7846efd192_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/192/1f452095-cc69-4cd3-bdba-4a7846efd192_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917j0iV",
+    "name": "Francesco Gabbani",
+    "ticketmaster_url": "https://www.ticketmaster.com/francesco-gabbani-tickets/artist/3132265",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/002/f8eae6be-c579-4f8e-ab42-f2e313a13002_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/002/f8eae6be-c579-4f8e-ab42-f2e313a13002_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/002/f8eae6be-c579-4f8e-ab42-f2e313a13002_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917hKTf",
+    "name": "Pordenone Blues Festival",
+    "ticketmaster_url": "https://www.ticketmaster.com/pordenone-blues-festival-tickets/artist/3002026",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/594/211051de-62bb-456a-b83e-442e2ee17594_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/594/211051de-62bb-456a-b83e-442e2ee17594_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/594/211051de-62bb-456a-b83e-442e2ee17594_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91711UV",
+    "name": "Earth, Wind & Fire",
+    "ticketmaster_url": "https://www.ticketmaster.com/earth-wind-fire-tickets/artist/734980",
+    "genre": "R&B",
+    "sub_genre": "R&B",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/3ac/b544eaeb-11e2-4b33-964f-73612d6c33ac_SOURCE",
+        "width": 8533,
+        "height": 4800,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3ac/b544eaeb-11e2-4b33-964f-73612d6c33ac_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3ac/b544eaeb-11e2-4b33-964f-73612d6c33ac_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917G0e0",
+    "name": "SWEDISH HOUSE MAFIA",
+    "ticketmaster_url": "https://www.ticketmaster.com/swedish-house-mafia-tickets/artist/1429693",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/980/81b959a0-c73d-4e42-8c7f-310c311ff980_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c5a/aba4aa29-1f7d-4780-9606-0eecabf89c5a_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c5a/aba4aa29-1f7d-4780-9606-0eecabf89c5a_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GZOV",
+    "name": "Benny Benassi",
+    "ticketmaster_url": "https://www.ticketmaster.com/benny-benassi-tickets/artist/944107",
+    "genre": "Dance/Electronic",
+    "sub_genre": "Club Dance",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/e8a/74084c1c-a93b-4554-bb27-3323bc03ae8a_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c36/8733ec28-de55-4ed1-84ff-7399149b8c36_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c36/8733ec28-de55-4ed1-84ff-7399149b8c36_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917op2V",
+    "name": "Clean Bandit",
+    "ticketmaster_url": "https://www.ticketmaster.com/clean-bandit-tickets/artist/1880108",
+    "genre": "Rock",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/d4d/2ee718aa-1381-4d0b-9e1c-0d80751a8d4d_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d4d/2ee718aa-1381-4d0b-9e1c-0d80751a8d4d_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/d4d/2ee718aa-1381-4d0b-9e1c-0d80751a8d4d_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917_-x7",
+    "name": "ALOK",
+    "ticketmaster_url": "https://www.ticketmaster.com/alok-tickets/artist/2811713",
+    "genre": "Comedy",
+    "sub_genre": "Comedy",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/365/2ed4d0bf-fbd5-4429-a335-75e84f5d7365_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/365/2ed4d0bf-fbd5-4429-a335-75e84f5d7365_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/6a9/6a353c38-7157-44c9-bb97-a63476a4e6a9_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9174i20",
+    "name": "Elio e le Storie Tese",
+    "ticketmaster_url": "https://www.ticketmaster.com/elio-e-le-storie-tese-tickets/artist/2322821",
+    "genre": "Pop",
+    "sub_genre": "Pop Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/941/8a32460d-a2ac-42dd-a00a-8d6e3fc12941_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/941/8a32460d-a2ac-42dd-a00a-8d6e3fc12941_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/941/8a32460d-a2ac-42dd-a00a-8d6e3fc12941_TABLET_LANDSCAPE_3_2.jpg",
+        "width": 1024,
+        "height": 683,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917bHDV",
+    "name": "Coez",
+    "ticketmaster_url": "https://www.ticketmaster.com/coez-tickets/artist/2759352",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Alternative Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/de1/ef2c4343-215e-4744-8aef-ae66ecd9bde1_1579181_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/de1/ef2c4343-215e-4744-8aef-ae66ecd9bde1_1579181_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/de1/ef2c4343-215e-4744-8aef-ae66ecd9bde1_1579181_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Lp00",
+    "name": "Men/Go Music Fest",
+    "ticketmaster_url": "https://www.ticketmaster.com/mengo-music-fest-tickets/artist/4236919",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/356/2df340c4-5160-4453-ac2a-1c5f94084356_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/356/2df340c4-5160-4453-ac2a-1c5f94084356_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/356/2df340c4-5160-4453-ac2a-1c5f94084356_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZfZ7IFlk",
+    "name": "Emma Marrone",
+    "ticketmaster_url": "https://www.ticketmaster.com/emma-marrone-tickets/artist/2801374",
+    "genre": "Pop",
+    "sub_genre": "Italian Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/c2a/44ab9c95-866c-4145-b944-f4b755469c2a_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c2a/44ab9c95-866c-4145-b944-f4b755469c2a_RETINA_PORTRAIT_16_9.jpg",
+        "width": 640,
+        "height": 360,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/c2a/44ab9c95-866c-4145-b944-f4b755469c2a_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917qJYf",
+    "name": "Mannarino",
+    "ticketmaster_url": "https://www.ticketmaster.com/mannarino-tickets/artist/3416074",
+    "genre": "World",
+    "sub_genre": "Italian Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/315/4559491e-414d-4aef-b7b8-4853ce9b5315_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/315/4559491e-414d-4aef-b7b8-4853ce9b5315_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/315/4559491e-414d-4aef-b7b8-4853ce9b5315_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LJB0",
+    "name": "Pacifico",
+    "ticketmaster_url": "https://www.ticketmaster.com/pacifico-tickets/artist/3131881",
+    "genre": "Pop",
+    "sub_genre": "Italian Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/52a/c9c20282-feb8-4518-98c7-97e68d9a852a_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/52a/c9c20282-feb8-4518-98c7-97e68d9a852a_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/52a/c9c20282-feb8-4518-98c7-97e68d9a852a_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91713x0",
+    "name": "Dogstar",
+    "ticketmaster_url": "https://www.ticketmaster.com/dogstar-tickets/artist/779702",
+    "genre": "Rock",
+    "sub_genre": "Alternative Rock",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/19c/6284f1ea-ea97-48f5-b054-88b6931c719c_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/19c/6284f1ea-ea97-48f5-b054-88b6931c719c_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/19c/6284f1ea-ea97-48f5-b054-88b6931c719c_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91792s7",
+    "name": "Sfera Ebbasta",
+    "ticketmaster_url": "https://www.ticketmaster.com/sfera-ebbasta-tickets/artist/2519719",
+    "genre": "Hip-Hop/Rap",
+    "sub_genre": "Hip-Hop/Rap",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e3/94f27840-8d4d-4d52-b550-a40f273ba4e3_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e3/94f27840-8d4d-4d52-b550-a40f273ba4e3_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/4e3/94f27840-8d4d-4d52-b550-a40f273ba4e3_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91718P7",
+    "name": "Burning Spear",
+    "ticketmaster_url": "https://www.ticketmaster.com/burning-spear-tickets/artist/733877",
+    "genre": "Reggae",
+    "sub_genre": "Reggae",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a8/66d6bbc2-a9a7-42a9-abdb-f9f53ab322a8_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a8/66d6bbc2-a9a7-42a9-abdb-f9f53ab322a8_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/2a8/66d6bbc2-a9a7-42a9-abdb-f9f53ab322a8_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917LtJV",
+    "name": "Sequoie Music Park",
+    "ticketmaster_url": "https://www.ticketmaster.com/sequoie-music-park-tickets/artist/4349954",
+    "genre": "Undefined",
+    "sub_genre": "Undefined",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_SOURCE",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/1a9/05303f38-3ea1-47aa-bbae-efa910c6d1a9_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917jOj7",
+    "name": "Davide Van De Sfroos",
+    "ticketmaster_url": "https://www.ticketmaster.com/davide-van-de-sfroos-tickets/artist/3125647",
+    "genre": "Folk",
+    "sub_genre": "Folk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/623/b1fd4167-f435-4cd9-aa39-0be36f3eb623_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/623/b1fd4167-f435-4cd9-aa39-0be36f3eb623_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/623/b1fd4167-f435-4cd9-aa39-0be36f3eb623_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91714d0",
+    "name": "Marilyn Manson",
+    "ticketmaster_url": "https://www.ticketmaster.com/marilyn-manson-tickets/artist/766825",
+    "genre": "Metal",
+    "sub_genre": "Heavy Metal",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/4af/cc237a20-4d53-49e4-8f1b-30f38caec4af_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7d8/238d345f-dde7-4abf-a505-361d6876f7d8_ARTIST_PAGE_3_2.jpg",
+        "width": 305,
+        "height": 203,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/7d8/238d345f-dde7-4abf-a505-361d6876f7d8_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ9172PeV",
+    "name": "Vinicio Capossela",
+    "ticketmaster_url": "https://www.ticketmaster.com/vinicio-capossela-tickets/artist/1399244",
+    "genre": "Folk",
+    "sub_genre": "Folk",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/ef9/3a4c0424-bb29-4531-aa01-bf4896f3aef9_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/515/fb2a2c92-308c-4643-b4c2-2c61c07ff515_SOURCE",
+        "width": 1021,
+        "height": 681,
+        "ratio": "3_2"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/ef9/3a4c0424-bb29-4531-aa01-bf4896f3aef9_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917GJc7",
+    "name": "Bruno Mars",
+    "ticketmaster_url": "https://www.ticketmaster.com/bruno-mars-tickets/artist/1466801",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/386/bdd143e5-4726-49af-9523-7927682c9386_SOURCE",
+        "width": 2426,
+        "height": 1365,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/386/bdd143e5-4726-49af-9523-7927682c9386_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/386/bdd143e5-4726-49af-9523-7927682c9386_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917Ljs7",
+    "name": "Lauryyn",
+    "ticketmaster_url": "https://www.ticketmaster.com/lauryyn-tickets/artist/4271739",
+    "genre": "R&B",
+    "sub_genre": "Soul",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/5f4/a6a8bb71-93c8-4e83-9407-a7d2aff735f4_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5f4/a6a8bb71-93c8-4e83-9407-a7d2aff735f4_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/5f4/a6a8bb71-93c8-4e83-9407-a7d2aff735f4_TABLET_LANDSCAPE_16_9.jpg",
+        "width": 1024,
+        "height": 576,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ91745QV",
+    "name": "Jacob Collier",
+    "ticketmaster_url": "https://www.ticketmaster.com/jacob-collier-tickets/artist/2264779",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/3e9/d60922c9-a7c9-43be-a91b-6fdc948aa3e9_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+        "width": 2048,
+        "height": 1152,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3e9/d60922c9-a7c9-43be-a91b-6fdc948aa3e9_CUSTOM.jpg",
+        "width": 305,
+        "height": 225,
+        "ratio": "4_3"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/3e9/d60922c9-a7c9-43be-a91b-6fdc948aa3e9_RECOMENDATION_16_9.jpg",
+        "width": 100,
+        "height": 56,
+        "ratio": "16_9"
+      }
+    ],
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "K8vZ917bHeV",
+    "name": "Tommaso Paradiso",
+    "ticketmaster_url": "https://www.ticketmaster.com/tommaso-paradiso-tickets/artist/2759356",
+    "genre": "Pop",
+    "sub_genre": "Pop",
+    "images": [
+      {
+        "url": "https://s1.ticketm.net/dam/a/0a5/e784703c-53ae-46af-aa6c-e28d8a9fb0a5_RETINA_LANDSCAPE_16_9.jpg",
+        "width": 1136,
+        "height": 639,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0a5/e784703c-53ae-46af-aa6c-e28d8a9fb0a5_EVENT_DETAIL_PAGE_16_9.jpg",
+        "width": 205,
+        "height": 115,
+        "ratio": "16_9"
+      },
+      {
+        "url": "https://s1.ticketm.net/dam/a/0a5/e784703c-53ae-46af-aa6c-e28d8a9fb0a5_RETINA_PORTRAIT_3_2.jpg",
+        "width": 640,
+        "height": 427,
         "ratio": "3_2"
       }
     ],

@@ -1,787 +1,17 @@
 [
   {
-    "_id": "ZG9rmIYnyZevAv",
-    "name": "Legend Club",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale Enrico Fermi 98",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe7vF",
-    "name": "Duel Club",
-    "city": "Pozzuoli",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Antiniana",
-    "postal_code": "80124",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        14.154731,
-        40.827777
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe666",
-    "name": "Eremo Club",
-    "city": "Molfetta",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "S.P. Molfetta, Via Giovinazzo, Km 779",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        16.60969,
-        41.19943
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdA11",
-    "name": "Vidia Club",
-    "city": "Cesena",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via S. Vittore, 1128",
-    "postal_code": "47522",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        12.200673,
-        44.109532
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ1aF",
-    "name": "Alcatraz",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Valtellina, 25",
-    "postal_code": "20159",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.182377,
-        45.494744
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZevkv",
-    "name": "Magazzini Generali",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeeAk",
-    "name": "Teatro della Concordia di Venaria Reale",
-    "city": "Venaria Reale",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Corso Puccini",
-    "postal_code": "10078",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        7.623183,
-        45.116422
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeaFe",
-    "name": "Teatro LaBolla",
-    "city": "Bollate",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Piazza della Resistenza, 32",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.112871,
-        45.546547
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeeaa",
-    "name": "VOX Club",
-    "city": "Nonantola",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Vittorio Veneto 13",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZea6F",
-    "name": "Circolo ADMR Chiari",
-    "city": "Chiari (Brescia)",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via del Lavoro Artigiano, 10",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.916033,
-        45.532487
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZee1d",
-    "name": "Sala dei Giganti al Liviano - Padova (PD)",
-    "city": "Padova",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Piazza Capitaniato, senza numero civico",
-    "postal_code": "35125",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.871887,
-        45.408029
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZevvF",
-    "name": "Palaunical (Ex Grana Padano Arena)",
-    "city": "Mantova",
-    "country": "Italy",
-    "country_code": "IT",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeeAF",
-    "name": "Teatro Cartiere Carrara (ex Tuscany Hall)",
-    "city": "Firenze",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "via Fabrizio de André angolo, Lungarno Aldo Moro, 3",
-    "postal_code": "50019",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.21167,
-        43.827612
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev67",
-    "name": "Estragon",
-    "city": "Bologna",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Stalingrado, 83",
-    "postal_code": "40128",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.370966,
-        44.521897
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev7e",
-    "name": "Santeria Toscana 31",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale Toscana, 31",
-    "postal_code": "20136",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.18835,
-        45.445641
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev7d",
-    "name": "Palazzo dello Sport",
+    "_id": "ZG9rmIYnyZedAe",
+    "name": "MONK Club",
     "city": "Roma",
     "country": "Italy",
     "country_code": "IT",
-    "address": "Piazzale Pier Luigi Nervi, 1",
-    "postal_code": "00144",
+    "address": "Via Giuseppe Mirri, 35",
+    "postal_code": "00159",
     "location": {
       "type": "Point",
       "coordinates": [
-        12.465788,
-        41.823863
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZedAv",
-    "name": "Casa Della Musica Federico I",
-    "city": "Napoli",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Corrado Barbagallo, 155",
-    "postal_code": "80124",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        14.176898,
-        40.820622
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZevk1",
-    "name": "Mandela Forum",
-    "city": "Firenze",
-    "country": "Italy",
-    "country_code": "IT",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeeA6",
-    "name": "Atlantico",
-    "city": "Roma",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale dell'Oceano Atlantico, 271D",
-    "postal_code": "00144",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        12.464741,
-        41.81917
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev7F",
-    "name": "Fabrique",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev16",
-    "name": "Palapartenope",
-    "city": "Napoli",
-    "country": "Italy",
-    "country_code": "IT",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdk7a",
-    "name": "Main Club",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Carlo Boncompagni 44",
-    "postal_code": "20139",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.228692,
-        45.440532
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev71",
-    "name": "Hall",
-    "city": "Padova",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Nona Strada 11b",
-    "postal_code": "35129",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.93423,
-        45.41262
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe1kk",
-    "name": "Fuori Orario",
-    "city": "Taneto di Gattatico (RE)",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Don Minzoni, 96",
-    "postal_code": "43043",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        10.437503,
-        44.770143
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe1ke",
-    "name": "Hacienda",
-    "city": "Roma",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via dei Cluniacensi, 68",
-    "postal_code": "00157",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        12.545648,
-        41.906227
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ1a6",
-    "name": "Unipol Arena",
-    "city": "Casalecchio di Reno",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Gino Cervi 2",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdAaA",
-    "name": "Teatro Hype",
-    "city": "Castel Volturno",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Mezzagni, 40",
-    "postal_code": "81030",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        13.977359,
-        40.998178
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ11A",
-    "name": "Teatro Clerici",
-    "city": "Brescia",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via S. Zeno, 168",
-    "postal_code": "25124",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        10.21349,
-        45.513876
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ117",
-    "name": "Gran Teatro GEOX",
-    "city": "Padova",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Tassinari, 1",
-    "postal_code": "35142",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.855294,
-        45.412188
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ1ak",
-    "name": "Unipol Forum",
-    "city": "Assago",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Giuseppe di Vittorio, 6",
-    "postal_code": "20057",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.139273,
-        45.402496
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe1d6",
-    "name": "Parco della Musica Maria Carolina",
-    "city": "Caserta\r\n",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale Giulio Douhet, 2014",
-    "postal_code": "81100",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        14.328418,
-        41.072278
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZe66e",
-    "name": "Inalpi Arena",
-    "city": "Torino",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Corso Sebastopoli, 123",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        7.651973,
-        45.042484
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZed17",
-    "name": "Anfiteatro delle Cascine Ernesto Pascale",
-    "city": "Firenze",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Del Pegaso, 3",
-    "postal_code": "50144",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.249456,
-        43.779175
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZeFae",
-    "name": "Teatro Menotti",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Ciro Menotti, 11",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.213266,
-        45.471727
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "Z59rmIYnyZ1F1",
-    "name": "Circolo Magnolia",
-    "city": "Segrate (Milano)",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Circonvallazione Idroscalo, 41",
-    "postal_code": "20054",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.275754,
-        45.462916
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZevA7",
-    "name": "Arena Spettacoli - Fiera di Padova",
-    "city": "Padova",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Niccolò Tommaseo, 59",
-    "postal_code": "35131",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.893828,
-        45.411731
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZev6v",
-    "name": "Kozel Carroponte",
-    "city": "Sesto San Giovanni",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Luigi Granelli, 1",
-    "postal_code": "20099",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.224215,
-        45.5283
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZee61",
-    "name": "Gate Milano",
-    "city": "Milano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Valtellina, 21",
-    "postal_code": "20159",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        9.182612,
-        45.494388
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdkva",
-    "name": "Stadio Comunale Santi Tiezzi",
-    "city": "Cortona (Arezzo)",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Italo Scotoni",
-    "postal_code": "52044",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        11.980155,
-        43.266982
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZFr9jZaFd7",
-    "name": "Alcatraz",
-    "city": "Milan",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Valtellina 25/27",
-    "postal_code": "20159",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdkve",
-    "name": "Sale Apollinee del Teatro La Fenice",
-    "city": "Venezia",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Campo S. Fantin, 1965",
-    "postal_code": "30124",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        12.3334,
-        45.433572
-      ]
-    },
-    "ticketmaster_url": "https://www.ticketmaster.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZee1A",
-    "name": "Istituto Salesiano San Bernardino",
-    "city": "Chiari",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Via Palazzolo 1",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZea7F",
-    "name": "Umbriafiere",
-    "city": "Bastia Umbra (Perugia)",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Piazza Moncada, ",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdvvk",
-    "name": "Aeroporto di Fano",
-    "city": "Fano",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale Enrico Mattei 50",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        0,
-        0
-      ]
-    },
-    "ticketmaster_url": "http://www.mticket.it",
-    "source": "ticketmaster"
-  },
-  {
-    "_id": "ZG9rmIYnyZdkdA",
-    "name": "Eur Social Park",
-    "city": "Roma",
-    "country": "Italy",
-    "country_code": "IT",
-    "address": "Viale di Val Fiorita",
-    "postal_code": "00144",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        12.466006,
-        41.840412
+        12.539368,
+        41.903625
       ]
     },
     "ticketmaster_url": "https://www.ticketmaster.it",
@@ -806,60 +36,404 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZed7k",
-    "name": "Rock Planet",
-    "city": "Cervia",
+    "_id": "ZG9rmIYnyZdkAe",
+    "name": "La Cittadella",
+    "city": "Alessandria",
     "country": "Italy",
     "country_code": "IT",
-    "address": "Viale Tritone, 77",
-    "postal_code": "48015",
+    "address": "Via Pavia 2",
+    "postal_code": "15121",
     "location": {
       "type": "Point",
       "coordinates": [
-        12.364925,
-        44.241785
+        8.606129,
+        44.921601
       ]
     },
     "ticketmaster_url": "https://www.ticketmaster.it",
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZdkAk",
-    "name": "Centrale Rock Pub",
-    "city": "Erba",
+    "_id": "Z59rmIYnyZ1ak",
+    "name": "Unipol Forum",
+    "city": "Assago",
     "country": "Italy",
     "country_code": "IT",
-    "address": "Via Cascina California",
-    "postal_code": "22036",
+    "address": "Via Giuseppe di Vittorio, 6",
+    "postal_code": "20057",
     "location": {
       "type": "Point",
       "coordinates": [
-        9.238858,
-        45.801773
+        9.139273,
+        45.402496
       ]
     },
     "ticketmaster_url": "https://www.ticketmaster.it",
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZea1A",
-    "name": "Q-HUB",
-    "city": "Milano",
+    "_id": "ZG9rmIYnyZevA7",
+    "name": "Arena Spettacoli - Fiera di Padova",
+    "city": "Padova",
     "country": "Italy",
     "country_code": "IT",
+    "address": "Via Niccolò Tommaseo, 59",
+    "postal_code": "35131",
     "location": {
       "type": "Point",
       "coordinates": [
-        0,
-        0
+        11.893828,
+        45.411731
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7dF",
+    "name": "Villa Arconati",
+    "city": "Bollate (Milano)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "via dei Leoni",
+    "postal_code": "20021",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.94438,
+        45.47371
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevAk",
+    "name": "Piazza Castello",
+    "city": "Sesto Al Reghena",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Castello",
+    "postal_code": "33079",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.815568,
+        45.848237
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevee",
+    "name": "Piazza del Duomo di Pistoia",
+    "city": "Pistoia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza del Duomo",
+    "postal_code": "51100",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.917409,
+        43.933641
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z59rmIYnyZ1F1",
+    "name": "Circolo Magnolia",
+    "city": "Segrate (Milano)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Circonvallazione Idroscalo, 41",
+    "postal_code": "20054",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.275754,
+        45.462916
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeaak",
+    "name": "Piazza Moretti",
+    "city": "Sassari",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Moretti",
+    "postal_code": "07100",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.568953,
+        40.717285
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe77d",
+    "name": "Parco San Valentino",
+    "city": "Pordenone",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Entrata da Via Interna 1",
+    "postal_code": "33170",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.664445,
+        45.964678
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe6FF",
+    "name": "Fiera del Levante",
+    "city": "Bari",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Lungomare Starita, 4",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.844992,
+        41.139669
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZd6vA",
+    "name": "Cinema Teatro Marmolada",
+    "city": "Canazei",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Roma 38",
+    "postal_code": "38032",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.766562,
+        46.476774
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe1ea",
+    "name": "Auditorium Horszowski",
+    "city": "\tMonforte d'Alba",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via del Carretto, 16",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        7.968358,
+        44.584732
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedvA",
+    "name": "RCF ARENA REGGIO EMILIA",
+    "city": "Reggio Emilia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via dell'Aeronautica, 17",
+    "postal_code": "42100",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.653644,
+        44.700083
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkk1",
+    "name": "Ex Cava di Tufo",
+    "city": "Sennori",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Brigata Sassari",
+    "postal_code": "07036",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.596161,
+        40.788496
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe6Fe",
+    "name": "Anfiteatro degli Scavi",
+    "city": "Pompei (NA)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Immacolata",
+    "postal_code": "80045",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.502717,
+        40.746251
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevad",
+    "name": "Castello Scaligero di Villafranca",
+    "city": "Villafranca di Verona",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Castello",
+    "postal_code": "37066",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.843573,
+        45.407249
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevd7",
+    "name": "Teatro Romano di Verona",
+    "city": "Verona",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Rigaste Redentore, 2",
+    "postal_code": "37129",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.003184,
+        45.44631
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkdF",
+    "name": "Parco Ponente Cesenatico",
+    "city": "Cesenatico",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Viale Giuseppe Mazzini, 182",
+    "postal_code": "47042",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.381798,
+        44.21571
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeakA",
+    "name": "PORTO TURISTICO",
+    "city": "Pescara",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Lungomare Papa Giovanni XXIII, ",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
       ]
     },
     "ticketmaster_url": "http://www.mticket.it",
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZev6a",
-    "name": "Parco delle Caserme Rosse Sequoie Music Park",
+    "_id": "ZG9rmIYnyZe1eF",
+    "name": "Santuario Della Beata Vergine Del Soccorso",
+    "city": "Tremezzina (Como)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Sacro Monte della Beata Vergine del Soccorso",
+    "postal_code": "22010",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.174738,
+        45.974753
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeA66",
+    "name": "Piazza San Marco",
+    "city": "Venezia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza San Marco",
+    "postal_code": "30100",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.338672,
+        45.434257
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZea1F",
+    "name": "Piazza Alfieri",
+    "city": "Asti",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Alfieri",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.206927,
+        44.900732
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZed1e",
+    "name": "BOnsai",
     "city": "Bologna",
     "country": "Italy",
     "country_code": "IT",
@@ -870,6 +444,348 @@
       "coordinates": [
         11.356514,
         44.538821
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe1vF",
+    "name": "Villa del Balbianello",
+    "city": "Tremezzina",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Guido Monzino, 1",
+    "postal_code": "22016",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.042455,
+        45.837262
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZev7e",
+    "name": "Santeria Toscana 31",
+    "city": "Milano",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Viale Toscana, 31",
+    "postal_code": "20136",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.18835,
+        45.445641
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe7Fa",
+    "name": "Arena del Mare - Porto Antico",
+    "city": "Genova",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Area Porto Antico",
+    "postal_code": "16128",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.926859,
+        44.407619
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevAa",
+    "name": "Rocca Malatestiana di Cesena",
+    "city": "Cesena",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Cia degli Ordelaffi, 8",
+    "postal_code": "47023",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.24025,
+        44.1359
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeF1d",
+    "name": "Rock In Roma",
+    "city": "Roma",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Appia Nuova, 1245",
+    "postal_code": "00178",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.569694,
+        41.816553
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkve",
+    "name": "Sale Apollinee del Teatro La Fenice",
+    "city": "Venezia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Campo S. Fantin, 1965",
+    "postal_code": "30124",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.3334,
+        45.433572
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdk6v",
+    "name": "SPAZIO COMBO - SUONERIA",
+    "city": "Settimo Torinese",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Partigiani 4",
+    "postal_code": "10036",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        7.773697,
+        45.143918
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe1ev",
+    "name": "Castello Durini",
+    "city": "Alzate Brianza (Como)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Castello, 4",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.196765,
+        45.760284
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZee1A",
+    "name": "Istituto Salesiano San Bernardino",
+    "city": "Chiari",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Palazzolo, 1",
+    "postal_code": "25032",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.908745,
+        45.556991
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe6ak",
+    "name": "Castello Visconteo - Sforzesco",
+    "city": "Vigevano",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Ducale, 20",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.857967,
+        45.317238
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe761",
+    "name": "Piazza dei Cavalieri",
+    "city": "Pisa",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza dei Cavalieri",
+    "postal_code": "56126",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.400091,
+        43.719462
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkFk",
+    "name": "Parco del Museo Del Paesaggio",
+    "city": "Tremezzina",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Regina 22",
+    "postal_code": "22019",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe1eA",
+    "name": "Museo della Barca Lariana",
+    "city": "Pianello Del Lario (Como)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Regina, 1268",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.275901,
+        46.099682
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkvA",
+    "name": "Slaughter Club",
+    "city": "Paderno Dugnano (Milano)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Angelo Tagliabue, 4",
+    "postal_code": "20037",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdve7",
+    "name": "Giardino della Triennale",
+    "city": "Milano",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Viale Alemagna Emilio, 6",
+    "postal_code": "20121",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.173489,
+        45.472148
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe6a6",
+    "name": "Villa Erba",
+    "city": "Cernobbio (Como)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Largo Luchino Visconti, 4",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.077177,
+        45.838054
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevFd",
+    "name": "Arena Campo Marte",
+    "city": "Brescia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Ugo Foscolo",
+    "postal_code": "25128",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.217184,
+        45.546909
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZedAa",
+    "name": "Villa Bertelli - Forte dei Marmi",
+    "city": "Forte dei Marmi",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Viale Giuseppe Mazzini, 200",
+    "postal_code": "55042",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.157998,
+        43.96864
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeeAa",
+    "name": "Beky Bay",
+    "city": "Bellaria – Igea Marina (Rimini)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Alfonso Pinzon, 227",
+    "postal_code": "47813",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.495436,
+        44.121964
       ]
     },
     "ticketmaster_url": "https://www.ticketmaster.it",
@@ -894,34 +810,252 @@
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZe6FF",
-    "name": "Fiera del Levante",
-    "city": "Bari",
+    "_id": "ZG9rmIYnyZe1e7",
+    "name": "Villa Carlotta",
+    "city": "Tremezzina (Como)",
     "country": "Italy",
     "country_code": "IT",
-    "address": "Lungomare Starita 4",
+    "address": "Via Statale, 5605",
+    "postal_code": null,
     "location": {
       "type": "Point",
       "coordinates": [
-        0,
-        0
+        9.282502,
+        46.127066
       ]
     },
-    "ticketmaster_url": "http://www.mticket.it",
+    "ticketmaster_url": "https://www.ticketmaster.it",
     "source": "ticketmaster"
   },
   {
-    "_id": "ZG9rmIYnyZea76",
-    "name": "Castello di Udine",
-    "city": "Udine",
+    "_id": "ZG9rmIYnyZev6k",
+    "name": "Park Nord Stadio Euganeo",
+    "city": "Padova",
     "country": "Italy",
     "country_code": "IT",
-    "address": "Piazzale del Castello",
+    "address": "viale Nereo Rocco, snc",
+    "postal_code": "35142",
     "location": {
       "type": "Point",
       "coordinates": [
-        13.23607,
-        46.064409
+        11.860201,
+        45.42644
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeA71",
+    "name": "Isola del Castello di Legnano",
+    "city": "Legnano",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Castello, 1",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.921541,
+        45.587118
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeFA7",
+    "name": "Ex-Base Nato Piazza Centrale",
+    "city": "Napoli",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Ex-Base Nato",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.165323,
+        40.821647
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkk7",
+    "name": "Piazza XI Febbraio",
+    "city": "Tremezzina (Como)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza XI Febbraio",
+    "postal_code": "22016",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.198529,
+        45.9771
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdked",
+    "name": "Parco Il Prato",
+    "city": "Arezzo",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "viale Buozzi snc",
+    "postal_code": "52100",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZekeF",
+    "name": "Piazza Europa",
+    "city": "La Spezia",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Piazza Europa",
+    "postal_code": "19124",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.828508,
+        44.107707
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZdkkd",
+    "name": "Parco di Mezzegra",
+    "city": "Tremezzina",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Provinciale Regina, 96",
+    "postal_code": "22010",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.228819,
+        45.984862
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZevke",
+    "name": "Visarno Arena",
+    "city": "Firenze",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Viale del Visarno, 14",
+    "postal_code": "50144",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.225626,
+        43.782846
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZe666",
+    "name": "Eremo Club",
+    "city": "Molfetta (Bari)",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "S.P. Molfetta, Via Giovinazzo, Km 779",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.60969,
+        41.19943
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZev6a",
+    "name": "Parco delle Caserme Rosse Sequoie Music Park",
+    "city": "Bologna",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via di Corticella, 147",
+    "postal_code": "40128",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.356514,
+        44.538821
+      ]
+    },
+    "ticketmaster_url": "https://www.ticketmaster.it",
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZFr9jZ7a1d",
+    "name": "San Siro Stadium",
+    "city": "Milan",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": null,
+    "postal_code": "IT-MILA",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
+      ]
+    },
+    "ticketmaster_url": null,
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "Z7r9jZakpe",
+    "name": "Arena Alpe Adria",
+    "city": "Udine",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "33054 Ligano Sabbiadoro",
+    "postal_code": "331 00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        0.0,
+        0.0
+      ]
+    },
+    "ticketmaster_url": null,
+    "source": "ticketmaster"
+  },
+  {
+    "_id": "ZG9rmIYnyZeaea",
+    "name": "Bassano Music Park",
+    "city": "Bassano del Grappa",
+    "country": "Italy",
+    "country_code": "IT",
+    "address": "Via Santa Caterina",
+    "postal_code": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.736719,
+        45.769326
       ]
     },
     "ticketmaster_url": "https://www.ticketmaster.it",

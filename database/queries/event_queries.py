@@ -113,6 +113,9 @@ def search_events(
                 parsed_to = datetime.combine(parsed_to.date(), time.max)
             date_filter["$lte"] = parsed_to.replace(tzinfo=timezone.utc)
         match_criteria["date"] = date_filter
+    else:
+        # Default: only show upcoming events
+        match_criteria["date"] = {"$gte": datetime.now(timezone.utc)}
     if artist:
         match_criteria["artists.name"] = {"$regex": artist, "$options": "i"}
     if city:
