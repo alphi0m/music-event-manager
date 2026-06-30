@@ -317,6 +317,14 @@ Lo script genera questi file nella cartella `dataset/`:
 - `venues.json`
 - `events.json`
 
+4. Importa i dati scaricati nel database locale MongoDB:
+
+```bash
+python3 -m database.seed.seed_data
+```
+
+Lo script eseguirà automaticamente un wipe delle collezioni esistenti (`Artists`, `Venues`, `Events`, `Users`, `Tickets`) prima del caricamento, così da avere un ambiente pulito e allineato agli eventi live correnti.
+
 ---
 
 ## 📄 Documentazione
