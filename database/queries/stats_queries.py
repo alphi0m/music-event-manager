@@ -177,18 +177,18 @@ def get_admin_sales_stats(db: Database) -> dict:
         {"$sort": {"count": -1}},
     ]
 
-    # 5. Monthly Sales Trend
-    monthly_pipeline = [
+    # 5. Daily Sales Trend
+    daily_pipeline = [
         {"$match": {"status": {"$ne": "cancelled"}}},
         {
             "$group": {
-                "_id": {"$dateToString": {"format": "%Y-%m", "date": "$purchased_at"}},
+                "_id": {"$dateToString": {"format": "%Y-%m-%d", "date": "$purchased_at"}},
                 "tickets_sold": {"$sum": 1},
                 "revenue": {"$sum": "$price.amount"},
             }
         },
-        {"$project": {"_id": 0, "month": "$_id", "tickets_sold": 1, "revenue": 1}},
-        {"$sort": {"month": 1}},
+        {"$project": {"_id": 0, "date": "$_id", "tickets_sold": 1, "revenue": 1}},
+        {"$sort": {"date": 1}},
     ]
 
     # 6. Average Ticket Price
@@ -233,7 +233,7 @@ def get_admin_sales_stats(db: Database) -> dict:
         venues = list(db.Tickets.aggregate(venues_pipeline))
         artists = list(db.Tickets.aggregate(artists_pipeline))
         status_dist = list(db.Events.aggregate(status_pipeline))
-        monthly_sales = list(db.Tickets.aggregate(monthly_pipeline))
+        daily_sales = list(db.Tickets.aggregate(daily_pipeline))
         avg_result = list(db.Tickets.aggregate(avg_price_pipeline))
         avg_price = avg_result[0]["avg_price"] if avg_result else 0.0
         top_genres = list(db.Tickets.aggregate(genres_pipeline))
@@ -242,7 +242,7 @@ def get_admin_sales_stats(db: Database) -> dict:
         venues = []
         artists = []
         status_dist = []
-        monthly_sales = []
+        daily_sales = []
         avg_price = 0.0
         top_genres = []
 
@@ -251,7 +251,7 @@ def get_admin_sales_stats(db: Database) -> dict:
         "venues": venues,
         "artists": artists,
         "status_distribution": status_dist,
-        "monthly_sales": monthly_sales,
+        "daily_sales": daily_sales,
         "avg_ticket_price": round(avg_price, 2),
         "top_genres": top_genres,
     }

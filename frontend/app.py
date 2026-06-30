@@ -658,6 +658,104 @@ hr { border-color: rgba(139, 92, 246, 0.08) !important; }
     -webkit-text-fill-color: transparent;
     margin-bottom: 2px;
 }
+
+/* === Dashboard Section Titles === */
+.dash-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #FAFAFA;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash-chart-wrapper {
+    background: rgba(20, 20, 32, 0.5);
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    border-radius: 14px;
+    padding: 20px 16px 12px 16px;
+}
+
+/* === Remove from cart button === */
+.remove-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* === Payment Sandbox === */
+.payment-sandbox {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16162a 100%);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 16px;
+    padding: 28px 24px;
+}
+
+.payment-sandbox-header {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FAFAFA;
+    margin-bottom: 4px;
+}
+
+.payment-sandbox-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.payment-card-visual {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 50%, #4C1D95 100%);
+    border-radius: 14px;
+    padding: 24px 20px;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-card-visual::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+}
+
+.card-number {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 16px 0 20px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.card-details-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.card-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
 </style>
 """
 
@@ -853,7 +951,7 @@ def render_altair_bar_chart(df, x_col: str, y_col: str, title_x: str, title_y: s
         cornerRadiusTopLeft=6,
         cornerRadiusTopRight=6
     ).encode(
-        x=alt.X(f"{x_col}:N", sort="-y", title=title_x, axis=alt.Axis(labelAngle=-45, labelOverlap="parity", labelLimit=120, labelColor="#a1a1aa", titleColor="#ffffff")),
+        x=alt.X(f"{x_col}:N", sort=alt.EncodingSortField(field=y_col, order="descending"), title=title_x, axis=alt.Axis(labelAngle=-45, labelOverlap="parity", labelLimit=120, labelColor="#a1a1aa", titleColor="#ffffff")),
         y=alt.Y(f"{y_col}:Q", title=title_y, axis=alt.Axis(labelColor="#a1a1aa", titleColor="#ffffff", gridColor="rgba(255, 255, 255, 0.08)", format="d", tickMinStep=1)),
         tooltip=[alt.Tooltip(x_col, title=title_x), alt.Tooltip(y_col, title=title_y, type="quantitative")]
     ).properties(
@@ -1039,8 +1137,11 @@ def on_sidebar_change() -> None:
 
     selected_key = st.session_state.get("sidebar_radio")
     if selected_key in sidebar_pages:
-        st.session_state["active_page"] = sidebar_pages[selected_key]
+        page_val = sidebar_pages[selected_key]
+        st.session_state["active_page"] = page_val
         st.session_state.pop("_nav_to", None)
+        if page_val == "events":
+            st.session_state.pop("selected_event_id", None)
 
 
 def render_sidebar() -> str:
@@ -1156,20 +1257,31 @@ def _render_admin_dashboard(user_id: str) -> None:
     status_dist = stats.get("status_distribution", [])
     top_genres = stats.get("top_genres", [])
     avg_price = stats.get("avg_ticket_price", 0.0)
+    daily_sales = stats.get("daily_sales", [])
 
     total_tickets = sum(item.get("tickets_sold", 0) for item in events_data)
     total_revenue = sum(item.get("revenue", 0.0) for item in events_data)
+    total_venues = len(venues_data)
+    total_artists = len(artists_data)
 
-    # KPI Cards — 4 columns
-    col1, col2, col3, col4 = st.columns(4)
+    # KPI Cards — 6 columns (2 rows of 3)
+    col1, col2, col3 = st.columns(3)
     with col1:
         render_kpi_card("💰", f"€ {total_revenue:,.0f}", "Fatturato Totale")
     with col2:
         render_kpi_card("🎫", f"{total_tickets}", "Biglietti Venduti")
     with col3:
-        render_kpi_card("🎪", f"{len(events_data)}", "Eventi con Vendite")
-    with col4:
         render_kpi_card("💳", f"€ {avg_price:,.0f}", "Prezzo Medio Biglietto")
+
+    st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
+
+    col4, col5, col6 = st.columns(3)
+    with col4:
+        render_kpi_card("🎪", f"{len(events_data)}", "Eventi con Vendite")
+    with col5:
+        render_kpi_card("📍", f"{total_venues}", "Luoghi Attivi")
+    with col6:
+        render_kpi_card("🎤", f"{total_artists}", "Artisti con Vendite")
 
     st.markdown("<div style='margin:24px 0;'></div>", unsafe_allow_html=True)
 
@@ -1180,7 +1292,8 @@ def _render_admin_dashboard(user_id: str) -> None:
     col_status, col_genres = st.columns(2)
 
     with col_status:
-        st.markdown("##### 📊 Distribuzione Stato Eventi")
+        st.markdown('<div class="dash-section-title">📊 Distribuzione Stato Eventi</div>', unsafe_allow_html=True)
+        st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
         if status_dist:
             df_status = pd.DataFrame(status_dist)
             df_status["Stato"] = df_status["status"].map(
@@ -1209,9 +1322,11 @@ def _render_admin_dashboard(user_id: str) -> None:
             st.altair_chart(donut, use_container_width=True)
         else:
             render_empty_state("📊", "Nessun dato sullo stato")
+        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_genres:
-        st.markdown("##### 🎵 Top Generi per Vendite")
+        st.markdown('<div class="dash-section-title">🎵 Top Generi per Vendite</div>', unsafe_allow_html=True)
+        st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
         if top_genres:
             df_genres = pd.DataFrame(top_genres)
             df_genres = df_genres.rename(columns={"genre": "Genere", "tickets_sold": "Biglietti Venduti", "revenue": "Fatturato"})
@@ -1225,10 +1340,46 @@ def _render_admin_dashboard(user_id: str) -> None:
             st.altair_chart(chart, use_container_width=True)
         else:
             render_empty_state("🎵", "Nessun dato sui generi")
+        st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("<div style='margin:24px 0;'></div>", unsafe_allow_html=True)
 
-    # Charts and tables
+    # Daily Sales Trend Chart
+    if daily_sales:
+        st.markdown('<div class="dash-section-title" style="margin-top: 8px;">📈 Andamento Vendite Giornaliero</div>', unsafe_allow_html=True)
+        st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
+        import pandas as pd
+        df_daily = pd.DataFrame(daily_sales)
+        df_daily = df_daily.rename(columns={"date": "Giorno", "tickets_sold": "Biglietti Venduti", "revenue": "Fatturato (€)"})
+        # Sort by date
+        df_daily = df_daily.sort_values("Giorno")
+        
+        line = alt.Chart(df_daily).mark_line(
+            color='#8B5CF6',
+            strokeWidth=3,
+            interpolate='monotone'
+        ).encode(
+            x=alt.X('Giorno:N', sort=None, title='Giorno', axis=alt.Axis(labelColor='#a1a1aa', titleColor='#ffffff', labelAngle=-45)),
+            y=alt.Y('Fatturato (€):Q', title='Fatturato (€)', axis=alt.Axis(labelColor='#a1a1aa', titleColor='#ffffff', format=',.0f')),
+            tooltip=[alt.Tooltip('Giorno:N'), alt.Tooltip('Biglietti Venduti:Q'), alt.Tooltip('Fatturato (€):Q', format=',.0f')]
+        )
+        
+        points = alt.Chart(df_daily).mark_point(
+            color='#EC4899',
+            size=60,
+            filled=True
+        ).encode(
+            x=alt.X('Giorno:N'),
+            y=alt.Y('Fatturato (€):Q'),
+            tooltip=[alt.Tooltip('Giorno:N'), alt.Tooltip('Biglietti Venduti:Q'), alt.Tooltip('Fatturato (€):Q', format=',.0f')]
+        )
+        
+        daily_chart = (line + points).properties(height=280, width='container').configure_view(strokeWidth=0)
+        st.altair_chart(daily_chart, use_container_width=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("<div style='margin:24px 0;'></div>", unsafe_allow_html=True)
+
+    st.markdown('<div class="dash-section-title" style="margin-top: 8px;">📋 Dettaglio Vendite</div>', unsafe_allow_html=True)
     tab_events, tab_venues, tab_artists = st.tabs([
         "📅 Vendite per Evento",
         "📍 Vendite per Luogo",
@@ -1249,11 +1400,20 @@ def _render_admin_dashboard(user_id: str) -> None:
             df_events["Capacità Totale"] = df_events["total_tickets"].fillna(100).replace(0, 100).astype(int)
             df_events["Saturazione Evento (%)"] = (df_events["Ticket Venduti"] / df_events["Capacità Totale"] * 100).round(1)
             
-            st.markdown("##### 📈 Biglietti Venduti per Evento")
-            render_altair_bar_chart(df_events, "Titolo Evento", "Ticket Venduti", "Evento", "Biglietti Venduti", "#8B5CF6")
+            # Filter chart to active sales to avoid overcrowding
+            df_events_chart = df_events[df_events["Ticket Venduti"] > 0]
+            if df_events_chart.empty:
+                df_events_chart = df_events.head(10)
+            else:
+                df_events_chart = df_events_chart.head(15)
+
+            st.markdown('<div class="dash-section-title">📈 Biglietti Venduti per Evento (Top con vendite)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
+            render_altair_bar_chart(df_events_chart, "Titolo Evento", "Ticket Venduti", "Evento", "Biglietti Venduti", "#8B5CF6")
+            st.markdown('</div>', unsafe_allow_html=True)
             
             st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
-            st.markdown("##### 📋 Riepilogo Dati Eventi")
+            st.markdown('<div class="dash-section-title">📋 Riepilogo Dati Eventi (Tutti)</div>', unsafe_allow_html=True)
             
             st.dataframe(
                 df_events[["Titolo Evento", "Ticket Venduti", "Capacità Totale", "Saturazione Evento (%)", "Fatturato (€)"]].reset_index(drop=True),
@@ -1286,30 +1446,32 @@ def _render_admin_dashboard(user_id: str) -> None:
                 "revenue": "Fatturato (€)"
             })
             
-            total_t = df_venues["Ticket Venduti"].sum() or 1
-            total_r = df_venues["Fatturato (€)"].sum() or 1
-            df_venues["Quota Biglietti (%)"] = (df_venues["Ticket Venduti"] / total_t) * 100
-            df_venues["Quota Fatturato (%)"] = (df_venues["Fatturato (€)"] / total_r) * 100
+            # Calculate average ticket price per venue
+            df_venues["Prezzo Medio (€)"] = (df_venues["Fatturato (€)"] / df_venues["Ticket Venduti"].replace(0, 1)).round(2)
             
-            st.markdown("##### 📈 Biglietti Venduti per Luogo")
-            render_altair_bar_chart(df_venues, "Nome Luogo", "Ticket Venduti", "Luogo", "Biglietti Venduti", "#EC4899")
+            # Filter chart to active venues to avoid overcrowding
+            df_venues_chart = df_venues[df_venues["Ticket Venduti"] > 0]
+            if df_venues_chart.empty:
+                df_venues_chart = df_venues.head(10)
+            else:
+                df_venues_chart = df_venues_chart.head(15)
+
+            st.markdown('<div class="dash-section-title">📈 Biglietti Venduti per Luogo (Top con vendite)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
+            render_altair_bar_chart(df_venues_chart, "Nome Luogo", "Ticket Venduti", "Luogo", "Biglietti Venduti", "#EC4899")
+            st.markdown('</div>', unsafe_allow_html=True)
             
             st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
-            st.markdown("##### 📋 Riepilogo Dati Luogo")
+            st.markdown('<div class="dash-section-title">📋 Riepilogo Dati Luogo (Tutti)</div>', unsafe_allow_html=True)
             
             st.dataframe(
-                df_venues[["Nome Luogo", "Città", "Ticket Venduti", "Fatturato (€)", "Quota Biglietti (%)", "Quota Fatturato (%)"]].reset_index(drop=True),
+                df_venues[["Nome Luogo", "Città", "Ticket Venduti", "Fatturato (€)", "Prezzo Medio (€)"]].reset_index(drop=True),
                 column_config={
-                    "Nome Luogo": st.column_config.TextColumn("Luogo"),
-                    "Città": st.column_config.TextColumn("Città"),
+                    "Nome Luogo": st.column_config.TextColumn("📍 Luogo", help="Nome della venue"),
+                    "Città": st.column_config.TextColumn("🏙️ Città"),
                     "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
-                    "Quota Biglietti (%)": st.column_config.ProgressColumn(
-                        "Quota Biglietti", format="%.0f%%", min_value=0.0, max_value=100.0
-                    ),
                     "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %.2f"),
-                    "Quota Fatturato (%)": st.column_config.ProgressColumn(
-                        "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
-                    )
+                    "Prezzo Medio (€)": st.column_config.NumberColumn("Prezzo Medio", format="€ %.2f"),
                 },
                 use_container_width=True,
                 hide_index=True,
@@ -1328,29 +1490,31 @@ def _render_admin_dashboard(user_id: str) -> None:
                 "revenue": "Fatturato (€)"
             })
             
-            total_t = df_artists["Ticket Venduti"].sum() or 1
-            total_r = df_artists["Fatturato (€)"].sum() or 1
-            df_artists["Quota Biglietti (%)"] = (df_artists["Ticket Venduti"] / total_t) * 100
-            df_artists["Quota Fatturato (%)"] = (df_artists["Fatturato (€)"] / total_r) * 100
+            # Calculate average ticket price per artist
+            df_artists["Prezzo Medio (€)"] = (df_artists["Fatturato (€)"] / df_artists["Ticket Venduti"].replace(0, 1)).round(2)
             
-            st.markdown("##### 📈 Biglietti Venduti per Artista")
-            render_altair_bar_chart(df_artists, "Nome Artista", "Ticket Venduti", "Artista", "Biglietti Venduti", "#8B5CF6")
+            # Filter chart to active artists to avoid overcrowding
+            df_artists_chart = df_artists[df_artists["Ticket Venduti"] > 0]
+            if df_artists_chart.empty:
+                df_artists_chart = df_artists.head(10)
+            else:
+                df_artists_chart = df_artists_chart.head(15)
+
+            st.markdown('<div class="dash-section-title">📈 Biglietti Venduti per Artista (Top con vendite)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="dash-chart-wrapper">', unsafe_allow_html=True)
+            render_altair_bar_chart(df_artists_chart, "Nome Artista", "Ticket Venduti", "Artista", "Biglietti Venduti", "#8B5CF6")
+            st.markdown('</div>', unsafe_allow_html=True)
             
             st.markdown("<div style='margin:20px 0;'></div>", unsafe_allow_html=True)
-            st.markdown("##### 📋 Riepilogo Dati Artisti")
+            st.markdown('<div class="dash-section-title">📋 Riepilogo Dati Artisti (Tutti)</div>', unsafe_allow_html=True)
             
             st.dataframe(
-                df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)", "Quota Biglietti (%)", "Quota Fatturato (%)"]].reset_index(drop=True),
+                df_artists[["Nome Artista", "Ticket Venduti", "Fatturato (€)", "Prezzo Medio (€)"]].reset_index(drop=True),
                 column_config={
-                    "Nome Artista": st.column_config.TextColumn("Artista"),
+                    "Nome Artista": st.column_config.TextColumn("🎤 Artista", help="Nome dell'artista"),
                     "Ticket Venduti": st.column_config.NumberColumn("Biglietti Venduti", format="%d 🎫"),
-                    "Quota Biglietti (%)": st.column_config.ProgressColumn(
-                        "Quota Biglietti", format="%.0f%%", min_value=0.0, max_value=100.0
-                    ),
                     "Fatturato (€)": st.column_config.NumberColumn("Fatturato", format="€ %.2f"),
-                    "Quota Fatturato (%)": st.column_config.ProgressColumn(
-                        "Quota Fatturato", format="%.0f%%", min_value=0.0, max_value=100.0
-                    )
+                    "Prezzo Medio (€)": st.column_config.NumberColumn("Prezzo Medio", format="€ %.2f"),
                 },
                 use_container_width=True,
                 hide_index=True,
@@ -1385,23 +1549,41 @@ def _render_user_dashboard(user_id: str) -> None:
     next_concert_title = ""
     next_concert_date = ""
     future_tickets = []
+    past_tickets = []
+    now = datetime.now()
     for t in active_tickets:
         e = t.get("event")
-        if e and e.get("date"):
-            try:
-                dt = datetime.fromisoformat(e["date"])
-                if dt.tzinfo is None:
-                    if dt > datetime.now():
-                        future_tickets.append((dt, e.get("title", "Evento")))
-                else:
-                    if dt > datetime.now(timezone.utc):
-                        future_tickets.append((dt, e.get("title", "Evento")))
-            except Exception:
-                pass
+        if not e:
+            continue
+        raw_date = e.get("date", "")
+        event_name = e.get("name") or e.get("title") or "Evento"
+        if not raw_date:
+            continue
+        try:
+            date_str_clean = str(raw_date).replace("Z", "+00:00")
+            dt = datetime.fromisoformat(date_str_clean)
+            # If we got a date without time info, set to midnight for comparison
+            if not hasattr(dt, 'hour'):
+                dt = datetime(dt.year, dt.month, dt.day)
+            # Strip timezone for safe comparison with naive now
+            dt_naive = dt.replace(tzinfo=None) if dt.tzinfo else dt
+            if dt_naive > now:
+                future_tickets.append((dt_naive, event_name))
+            else:
+                past_tickets.append((dt_naive, event_name))
+        except Exception:
+            pass
+            
     if future_tickets:
         future_tickets.sort(key=lambda x: x[0])
-        next_dt, title = future_tickets[0]
-        next_concert_title = title
+        next_dt, next_name = future_tickets[0]
+        next_concert_title = next_name
+        next_concert_date = format_date_human(next_dt.isoformat())
+    elif past_tickets:
+        # Fallback for old simulation data: show the purchased concert closest to now
+        past_tickets.sort(key=lambda x: x[0], reverse=True)
+        next_dt, next_name = past_tickets[0]
+        next_concert_title = next_name
         next_concert_date = format_date_human(next_dt.isoformat())
         
     st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
@@ -2182,42 +2364,6 @@ def render_tickets_page() -> None:
         render_ticket_history()
 
 
-def render_ticket_purchase_form() -> None:
-    prepared_event_id = st.session_state.get("ticket_event_id", "")
-    active_user_id = get_active_user_id()
-    active_username = st.session_state.get("active_username", active_user_id)
-
-    if not prepared_event_id:
-        render_empty_state(
-            "🛒",
-            "Il tuo carrello è vuoto",
-            "Seleziona un evento per acquistare il tuo biglietto.",
-        )
-        col_cta = st.columns([1, 2, 1])[1]
-        with col_cta:
-            if st.button("🎶 Esplora gli Eventi", key="cart-empty-explore-btn", use_container_width=True):
-                st.session_state["_nav_to"] = "events"
-                st.rerun()
-        return
-
-    # Load event details
-    try:
-        with st.spinner("Caricamento dettagli evento..."):
-            event = get_event_details(prepared_event_id)
-    except ApiClientError as error:
-        st.error(f"Errore caricamento dettagli evento: {error}")
-        return
-
-    title = get_event_title(event)
-    poster_url = get_event_poster_url(event)
-    date_str = format_date_human(str(event.get("date") or ""))
-    venue_name = get_event_venue(event)
-    city = get_event_city(event)
-    price_tier = event.get("price_tiers", {}).get("standard", {})
-    base_price = float(price_tier.get("min", 25.0))
-    currency = str(price_tier.get("currency", "EUR"))
-    price_seated = base_price * 1.2
-    price_vip = base_price * 2.0
 
 def render_ticket_purchase_form() -> None:
     prepared_event_id = st.session_state.get("ticket_event_id", "")
@@ -2306,6 +2452,14 @@ def render_ticket_purchase_form() -> None:
             st.markdown(f"**📅 Data:** {date_str}")
             st.markdown(f"**📍 Luogo:** {venue_name} — {city}")
             st.markdown(f"**💰 Prezzo base:** {base_price:.0f} {currency}")
+        
+        # Remove from cart button
+        if st.button("🗑️ Rimuovi dal Carrello", key="btn-remove-from-cart", use_container_width=True):
+            st.session_state.pop("ticket_event_id", None)
+            st.session_state.pop("ticket_event_title", None)
+            st.session_state.pop("selected_sector", None)
+            st.session_state.pop("payment_sandbox_open", None)
+            st.rerun()
 
     with col_form:
         st.markdown("### 💳 Checkout Ordine")
@@ -2455,40 +2609,103 @@ def render_ticket_purchase_form() -> None:
 
         st.caption(f"Acquisto a nome di: **{active_username}**")
 
-        # Action button
-        submitted = st.button("🛒 Completa Acquisto", use_container_width=True, type="primary")
-
-        if submitted:
-            auto_ticket_id = generate_ticket_id()
-            seat_info = {"section": section}
-            if row is not None:
-                seat_info["row"] = str(row)
-            if seat is not None:
-                seat_info["seat"] = str(seat)
-
-            try:
-                with st.spinner("Registrazione biglietto..."):
-                    ticket = purchase_ticket(
-                        event_id=prepared_event_id,
-                        user_id=active_user_id,
-                        ticket_id=auto_ticket_id,
-                        seat_info=seat_info,
-                    )
-            except ApiClientError as error:
-                st.error(str(error))
-                return
-
-            st.success("🎉 Biglietto acquistato con successo!")
-            st.session_state["last_ticket_id"] = str(ticket.get("_id", auto_ticket_id))
-            st.session_state.pop("ticket_event_id", None)
-            st.session_state.pop("ticket_event_title", None)
-            render_ticket_summary(ticket)
-            
-            # Add a button to go back to events
-            if st.button("🎶 Torna agli Eventi", key="btn-back-to-events-after-purchase", use_container_width=True):
-                st.session_state["_nav_to"] = "events"
+        # Action button — opens payment sandbox
+        if not st.session_state.get("payment_sandbox_open", False):
+            if st.button("🛒 Procedi al Pagamento", use_container_width=True, type="primary"):
+                st.session_state["payment_sandbox_open"] = True
                 st.rerun()
-            return
+        
+        # Payment sandbox
+        if st.session_state.get("payment_sandbox_open", False):
+            st.markdown("---")
+            st.markdown(
+                """
+                <div class="payment-sandbox">
+                    <div class="payment-sandbox-sub">💳 Sandbox — Ambiente di Test</div>
+                    <div class="payment-sandbox-header">Pagamento Sicuro</div>
+                    <div class="payment-card-visual">
+                        <div style="font-size: 0.75rem; opacity: 0.7;">💳 VISA</div>
+                        <div class="card-number">4242 •••• •••• 4242</div>
+                        <div class="card-details-row">
+                            <div>
+                                <div class="card-label">Titolare</div>
+                                <div style="font-weight: 600;">DEMO USER</div>
+                            </div>
+                            <div>
+                                <div class="card-label">Scadenza</div>
+                                <div style="font-weight: 600;">12/28</div>
+                            </div>
+                            <div>
+                                <div class="card-label">CVV</div>
+                                <div style="font-weight: 600;">•••</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            
+            st.markdown("<div style='margin:12px 0;'></div>", unsafe_allow_html=True)
+            
+            # Payment form fields (editable)
+            pay_col1, pay_col2 = st.columns(2)
+            with pay_col1:
+                st.text_input("Numero Carta", value="4242 4242 4242 4242", key="pay-card-num", max_chars=19, placeholder="0000 0000 0000 0000")
+            with pay_col2:
+                st.text_input("Titolare", value=active_username.upper(), key="pay-card-holder", placeholder="NOME COGNOME")
+            
+            pay_col3, pay_col4 = st.columns(2)
+            with pay_col3:
+                st.text_input("Scadenza (MM/AA)", value="12/28", key="pay-card-exp", max_chars=5, placeholder="MM/AA")
+            with pay_col4:
+                st.text_input("CVV", value="123", type="password", key="pay-card-cvv", max_chars=4, placeholder="***")
+            
+            st.caption("🔒 Ambiente sandbox — nessun addebito reale verrà effettuato.")
+            st.markdown("<div style='margin:8px 0;'></div>", unsafe_allow_html=True)
+            
+            col_cancel_pay, col_confirm_pay = st.columns(2)
+            with col_cancel_pay:
+                if st.button("❌ Annulla", key="btn-cancel-payment", use_container_width=True):
+                    st.session_state["payment_sandbox_open"] = False
+                    st.rerun()
+            with col_confirm_pay:
+                confirmed = st.button("✅ Conferma Pagamento", key="btn-confirm-payment", use_container_width=True, type="primary")
+            
+            if confirmed:
+                auto_ticket_id = generate_ticket_id()
+                seat_info = {"section": section}
+                if row is not None:
+                    seat_info["row"] = str(row)
+                if seat is not None:
+                    seat_info["seat"] = str(seat)
+
+                try:
+                    with st.spinner("Elaborazione pagamento e registrazione biglietto..."):
+                        ticket = purchase_ticket(
+                            event_id=prepared_event_id,
+                            user_id=active_user_id,
+                            ticket_id=auto_ticket_id,
+                            seat_info=seat_info,
+                        )
+                except ApiClientError as error:
+                    st.error(str(error))
+                    return
+
+                st.session_state["payment_sandbox_open"] = False
+                st.success("🎉 Pagamento elaborato e biglietto acquistato con successo!")
+                st.balloons()
+                st.session_state["last_ticket_id"] = str(ticket.get("_id", auto_ticket_id))
+                st.session_state.pop("ticket_event_id", None)
+                st.session_state.pop("ticket_event_title", None)
+                st.session_state.pop("selected_sector", None)
+                render_ticket_summary(ticket)
+                
+                # Add a button to go back to events
+                if st.button("🎶 Torna agli Eventi", key="btn-back-to-events-after-purchase", use_container_width=True):
+                    st.session_state["_nav_to"] = "events"
+                    st.rerun()
+                return
 
 
 def render_ticket_summary(ticket: dict) -> None:

@@ -22,6 +22,13 @@ def main() -> None:
     users = build_demo_users(events)
     tickets = build_demo_tickets(events, users)
 
+    # Clear existing documents to ensure no old data remains
+    db.Artists.delete_many({})
+    db.Venues.delete_many({})
+    db.Events.delete_many({})
+    db.Users.delete_many({})
+    db.Tickets.delete_many({})
+
     upsert_many(db.Artists, artists)
     upsert_many(db.Venues, venues)
     upsert_many(db.Events, events)
